@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Paixão Por Páginas — Vitrine de Livros</title>
+  <style>
+    :root {
+      --bg-outer: #05050a;
+      --blue-edge: #0c18b8;
+      --purple-bar: #2b1256;
+      --purple-bar-hover: #3c1b75;
+      --purple-modal: #220e47;
+      --purple-text: #8b72be;
+      --purple-text-bright: #c5b1f0;
+      --border-black: #030306;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-outer);
+      color: #f3efff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-frame {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
+      background-color: #0b0b12;
+      border-left: 7px solid var(--blue-edge);
+      border-right: 7px solid var(--blue-edge);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .brand-header {
+      background: linear-gradient(180deg, #120829 0%, #1c0c40 100%);
+      border-bottom: 5px solid var(--border-black);
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-logo-wrap {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--border-black);
+      background: #170a33;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #e6dcff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sync-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border: 2px solid var(--border-black);
+      background: var(--purple-bar);
+      color: var(--purple-text-bright);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .top-search-row {
+      display: flex;
+      align-items: stretch;
+      border-top: 4px solid var(--border-black);
+      border-bottom: 5px solid var(--border-black);
+      background: var(--border-black);
+      height: 52px;
+    }
+
+    .search-input-box {
+      flex: 1;
+      background-color: var(--purple-bar);
+      border-right: 5px solid var(--border-black);
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+    }
+
+    .search-input-box input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+
+    .search-input-box input::placeholder {
+      color: var(--purple-text);
+      opacity: 1;
+    }
+
+    .search-btn {
+      width: 56px;
+      background-color: var(--purple-bar);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .search-btn:active {
+      background-color: var(--purple-bar-hover);
+    }
+
+    .workspace-body {
+      flex: 1;
+      display: flex;
+      align-items: stretch;
+      background-color: #0e1026;
+    }
+
+    .left-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border-right: 5px solid var(--border-black);
+      min-width: 0;
+    }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 5px solid var(--border-black);
+      background-color: var(--border-black);
+      gap: 5px;
+      height: 44px;
+    }
+
+    .filter-btn {
+      background-color: var(--purple-bar);
+      border: none;
+      color: var(--purple-text);
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 0 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .filter-btn.has-active {
+      color: #ffffff;
+      background-color: #3d1a78;
+    }
+
+    .filter-btn:active {
+      background-color: var(--purple-bar-hover);
+    }
+
+    .active-filter-strip {
+      display: none;
+      background: #170a33;
+      border-bottom: 4px solid var(--border-black);
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      color: #dfd4ff;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .active-filter-strip.visible {
+      display: flex;
+    }
+
+    .clear-filter-btn {
+      background: var(--purple-bar);
+      border: 2px solid var(--border-black);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .catalog-area {
+      flex: 1;
+      padding: 10px;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(84, 98, 150, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 80% 60%, rgba(110, 124, 175, 0.24) 0%, transparent 50%),
+        linear-gradient(155deg, #1b2244 0%, #2b345c 48%, #151b38 100%);
+      position: relative;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .book-card {
+      aspect-ratio: 3 / 4.1;
+      border: 4px solid var(--border-black);
+      background-color: #130b29;
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      transition: transform 0.12s ease;
+    }
+
+    .book-card:active {
+      transform: scale(0.97);
+    }
+
+    .book-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .book-card-caption {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(180deg, rgba(6, 4, 14, 0.15) 0%, rgba(6, 4, 14, 0.92) 65%);
+      padding: 14px 5px 5px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #ffffff;
+      text-align: center;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: rgba(15, 8, 34, 0.9);
+      border: 4px solid var(--border-black);
+      padding: 20px 14px;
+      text-align: center;
+      color: #dfd4ff;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .right-sidebar {
+      width: 58px;
+      background-color: var(--border-black);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .side-btn {
+      background-color: var(--purple-bar);
+      border: none;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #07050f;
+      padding: 8px 4px;
+    }
+
+    .side-btn:active {
+      background-color: var(--purple-bar-hover);
+    }
+
+    .side-btn-chat {
+      height: 62px;
+    }
+
+    .side-btn-notes {
+      flex: 1.15;
+      min-height: 110px;
+    }
+
+    .side-btn-profile {
+      flex: 1.25;
+      min-height: 120px;
+    }
+
+    .side-btn-font {
+      flex: 1.1;
+      min-height: 105px;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #05040a;
+      letter-spacing: -0.03em;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 2, 6, 0.72);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    /* Janela de Gêneros fiel à imagem 95571.jpg */
+    .genre-modal-box {
+      width: 100%;
+      max-width: 440px;
+      height: 84vh;
+      max-height: 720px;
+      background-color: var(--purple-modal);
+      border: 8px solid var(--border-black);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85);
+    }
+
+    .genre-modal-top {
+      display: flex;
+      align-items: stretch;
+      height: 52px;
+      border-bottom: 6px solid var(--border-black);
+      background: var(--border-black);
+      flex-shrink: 0;
+    }
+
+    .genre-search-wrap {
+      flex: 1;
+      background-color: var(--purple-bar);
+      border-right: 6px solid var(--border-black);
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+    }
+
+    .genre-search-wrap input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      text-align: center;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .genre-search-wrap input::placeholder {
+      color: #6a4fa3;
+      opacity: 1;
+    }
+
+    .genre-search-icon-btn {
+      width: 54px;
+      background-color: var(--purple-bar);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .genre-list-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 14px 18px;
+      scrollbar-width: thin;
+      scrollbar-color: #5b3c99 #170933;
+    }
+
+    .genre-all-btn {
+      width: 100%;
+      text-align: left;
+      background: #331666;
+      border: 3px solid var(--border-black);
+      color: #ffffff;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .genre-section-header {
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #c2aef0;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      padding-bottom: 3px;
+      border-bottom: 2px solid rgba(154, 126, 219, 0.25);
+    }
+
+    .genre-item-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 6px 4px;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #9e84d6;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+
+    .genre-item-btn:hover,
+    .genre-item-btn.selected {
+      color: #ffffff;
+      background: rgba(124, 88, 199, 0.24);
+    }
+
+    .standard-modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: 86vh;
+      background-color: var(--purple-modal);
+      border: 7px solid var(--border-black);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-header {
+      background: var(--purple-bar);
+      border-bottom: 5px solid var(--border-black);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .modal-close-btn {
+      background: #14072b;
+      border: 3px solid var(--border-black);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .detail-hero {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .detail-cover {
+      width: 108px;
+      aspect-ratio: 3 / 4.2;
+      border: 4px solid var(--border-black);
+      object-fit: cover;
+      background: #120829;
+      flex-shrink: 0;
+    }
+
+    .detail-meta h3 {
+      font-size: 1.05rem;
+      line-height: 1.25;
+      margin-bottom: 4px;
+      color: #ffffff;
+    }
+
+    .detail-meta p {
+      font-size: 0.82rem;
+      color: #cbbaf2;
+      margin-bottom: 6px;
+    }
+
+    .genre-pill {
+      display: inline-block;
+      background: var(--purple-bar);
+      border: 2px solid var(--border-black);
+      padding: 3px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #e6dcff;
+    }
+
+    .detail-desc {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: #ede6ff;
+      background: rgba(10, 5, 24, 0.55);
+      border: 3px solid var(--border-black);
+      padding: 10px;
+    }
+
+    .store-links-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .store-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 11px 12px;
+      border: 4px solid var(--border-black);
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .store-tiktok {
+      background: #14141f;
+      border-color: #000000;
+      box-shadow: inset 3px 0 0 #25f4ee, inset -3px 0 0 #fe2c55;
+    }
+
+    .store-amazon {
+      background: #b86b00;
+    }
+
+    .store-ml {
+      background: #9c8400;
+    }
+
+    .store-option-btn {
+      width: 100%;
+      background: var(--purple-bar);
+      border: 4px solid var(--border-black);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 11px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .store-option-btn.selected {
+      background: #471f8c;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #cbbaf2;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      background: #120726;
+      border: 3px solid var(--border-black);
+      color: #ffffff;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+
+    .action-btn {
+      background: #3d1a78;
+      border: 3px solid var(--border-black);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+
+    .comment-card {
+      background: #130829;
+      border: 3px solid var(--border-black);
+      padding: 8px 10px;
+      font-size: 0.82rem;
+    }
+
+    .comment-card strong {
+      display: block;
+      color: #cbbaf2;
+      margin-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-frame">
+    <header class="brand-header">
+      <div class="brand-left">
+        <div class="brand-logo-wrap">
+          <img id="siteLogoImg" alt="Paixão Por Páginas" />
+        </div>
+        <div class="brand-title" id="siteTitleText">Paixão Por Páginas</div>
+      </div>
+      <button type="button" class="sync-badge" id="syncStatusBtn" title="Atualizar catálogo da planilha">
+        Planilha conectada
+      </button>
+    </header>
+
+    <div class="top-search-row">
+      <div class="search-input-box">
+        <input type="text" id="bookSearchInput" placeholder="Buscar" aria-label="Buscar livros" />
+      </div>
+      <button type="button" class="search-btn" id="bookSearchBtn" aria-label="Pesquisar">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <circle cx="10.5" cy="10.5" r="6.5" fill="#c7cbd6" stroke="#181824" stroke-width="2"/>
+          <line x1="15.5" y1="15.5" x2="21" y2="21" stroke="#9e5a2b" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="workspace-body">
+      <div class="left-column">
+        <div class="filter-bar">
+          <button type="button" class="filter-btn" id="openGenreModalBtn">Gêneros</button>
+          <button type="button" class="filter-btn" id="openStoreModalBtn">Lojas</button>
+        </div>
+
+        <div class="active-filter-strip" id="activeFilterStrip">
+          <span id="activeFilterLabel">Filtro ativo</span>
+          <button type="button" class="clear-filter-btn" id="clearAllFiltersBtn">Limpar</button>
+        </div>
+
+        <main class="catalog-area">
+          <div class="books-grid" id="booksGrid"></div>
+        </main>
+      </div>
+
+      <aside class="right-sidebar" aria-label="Menu lateral">
+        <button type="button" class="side-btn side-btn-chat" id="openCommentsBtn" title="Comentários dos leitores">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="#ffffff">
+            <path d="M12 3C6.48 3 2 6.92 2 11.75c0 2.58 1.29 4.9 3.35 6.51L4.3 21.5l3.78-1.64c1.23.38 2.55.64 3.92.64 5.52 0 10-3.92 10-8.75S17.52 3 12 3z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="side-btn side-btn-notes" id="openSuggestBtn" title="Sugerir um livro">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#080612" stroke-width="2">
+            <rect x="4" y="3" width="13" height="17" rx="1"/>
+            <line x1="7" y1="7" x2="14" y2="7"/>
+            <line x1="7" y1="11" x2="14" y2="11"/>
+            <line x1="7" y1="15" x2="11" y2="15"/>
+            <path d="M14 19l6-6 2 2-6 6-3 1 1-3z" fill="#080612"/>
+          </svg>
+        </button>
+
+        <button type="button" class="side-btn side-btn-profile" id="openAdminBtn" title="Perfil e Planilha">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="#080612">
+            <circle cx="12" cy="8" r="4.2"/>
+            <path d="M4.5 20.5c0-4.1 3.35-7.2 7.5-7.2s7.5 3.1 7.5 7.2H4.5z"/>
+          </svg>
+        </button>
+
+        <button type="button" class="side-btn side-btn-font" id="toggleFontBtn" title="Ajustar tamanho da fonte">
+          Aa
+        </button>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Janela de 520 Gêneros Literários -->
+  <div class="modal-backdrop" id="genreModalBackdrop">
+    <div class="genre-modal-box" role="dialog" aria-modal="true" aria-label="Buscar gêneros">
+      <div class="genre-modal-top">
+        <div class="genre-search-wrap">
+          <input type="text" id="genreSearchInput" placeholder="Buscar gêneros" aria-label="Buscar gêneros" />
+        </div>
+        <button type="button" class="genre-search-icon-btn" id="closeGenreModalBtn" title="Fechar janela de gêneros">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+            <circle cx="10.5" cy="10.5" r="6.5" fill="#c7cbd6" stroke="#181824" stroke-width="2"/>
+            <line x1="15.5" y1="15.5" x2="21" y2="21" stroke="#9e5a2b" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="genre-list-scroll" id="genreListContainer"></div>
+    </div>
+  </div>
+
+  <!-- Filtro de Lojas -->
+  <div class="modal-backdrop" id="storeModalBackdrop">
+    <div class="standard-modal-box" role="dialog" aria-modal="true" aria-label="Filtrar por loja">
+      <div class="modal-header">
+        <span class="modal-title">Filtrar por Lojas</span>
+        <button type="button" class="modal-close-btn" data-close="storeModalBackdrop">X</button>
+      </div>
+      <div class="modal-body">
+        <button type="button" class="store-option-btn" data-store="">Todas as lojas</button>
+        <button type="button" class="store-option-btn" data-store="tiktokshop">TikTok Shop</button>
+        <button type="button" class="store-option-btn" data-store="amazon">Amazon</button>
+        <button type="button" class="store-option-btn" data-store="mercadolivre">Mercado Livre</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detalhes do Livro e Links de Afiliado -->
+  <div class="modal-backdrop" id="bookDetailBackdrop">
+    <div class="standard-modal-box" role="dialog" aria-modal="true" aria-label="Detalhes do livro">
+      <div class="modal-header">
+        <span class="modal-title" id="detailModalHeader">Detalhes da Obra</span>
+        <button type="button" class="modal-close-btn" data-close="bookDetailBackdrop">X</button>
+      </div>
+      <div class="modal-body" id="bookDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- Comentários -->
+  <div class="modal-backdrop" id="commentsBackdrop">
+    <div class="standard-modal-box" role="dialog" aria-modal="true" aria-label="Comentários">
+      <div class="modal-header">
+        <span class="modal-title">Mural de Leitores</span>
+        <button type="button" class="modal-close-btn" data-close="commentsBackdrop">X</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label for="commentNameInput">Seu nome</label>
+          <input type="text" id="commentNameInput" placeholder="Ex.: Leitor(a)" />
+        </div>
+        <div class="form-field">
+          <label for="commentTextInput">Comentário sobre os livros</label>
+          <textarea id="commentTextInput" rows="2" placeholder="Escreva sua opinião..."></textarea>
+        </div>
+        <button type="button" class="action-btn" id="saveCommentBtn">Publicar comentário</button>
+        <div id="commentsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sugerir Livro -->
+  <div class="modal-backdrop" id="suggestBackdrop">
+    <div class="standard-modal-box" role="dialog" aria-modal="true" aria-label="Sugerir leitura">
+      <div class="modal-header">
+        <span class="modal-title">Sugerir um Livro</span>
+        <button type="button" class="modal-close-btn" data-close="suggestBackdrop">X</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-field">
+          <label for="suggestBookInput">Título e Autor(a)</label>
+          <input type="text" id="suggestBookInput" placeholder="Ex.: O Pequeno Príncipe - Saint-Exupéry" />
+        </div>
+        <button type="button" class="action-btn" id="sendSuggestBtn">Enviar sugestão</button>
+        <p id="suggestFeedback" style="font-size:0.82rem;color:#8ef58e;display:none;">Sugestão salva na lista!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Painel da Planilha -->
+  <div class="modal-backdrop" id="adminBackdrop">
+    <div class="standard-modal-box" role="dialog" aria-modal="true" aria-label="Painel Paixão Por Páginas">
+      <div class="modal-header">
+        <span class="modal-title">Paixão Por Páginas — Planilha</span>
+        <button type="button" class="modal-close-btn" data-close="adminBackdrop">X</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.82rem;line-height:1.4;color:#dfd4ff;">
+          Seu site está conectado automaticamente à sua planilha do Google Sheets. Basta adicionar novos livros e links pelo app Google Planilhas no celular.
+        </p>
+        <div class="form-field">
+          <label for="csvUrlInput">Link CSV publicado da planilha</label>
+          <input type="text" id="csvUrlInput" />
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="action-btn" id="reloadCsvBtn">Recarregar Planilha Agora</button>
+          <button type="button" class="action-btn" id="copyHeadersBtn">Copiar Cabeçalhos</button>
+        </div>
+        <p id="adminFeedback" style="font-size:0.8rem;color:#8ef58e;display:none;"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG_SITE = {
+      nome: "Paixão Por Páginas",
+      LOGO_URL: "90915.png",
+      PLANILHA_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vR6YEb2NDWlwBg6ZTioFi2uO-_CQY0J6dHCXMU3GXjlarCCPOzev7VHkPuGGt1x2uduUjnnUL4cLUch/pub?output=csv",
+      CAPA_BORBOLETA_EMBUTIDA: "data:image/jpeg;base64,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"
+    };
+
+    const LOGO_SVG_FALLBACK = "data:image/svg+xml;utf8," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
+      '<rect width="64" height="64" fill="#1b0c3b"/>' +
+      '<path d="M14 18c8 0 14 3 18 7 4-4 10-7 18-7v28c-8 0-14 3-18 7-4-4-10-7-18-7V18z" fill="#9e84d6" stroke="#ffffff" stroke-width="2"/>' +
+      '<path d="M32 25v28" stroke="#1b0c3b" stroke-width="2.5"/>' +
+      '</svg>'
+    );
+
+    const CATALOGO_BASE = [
+      {
+        titulo: "A depressão é uma borboleta azul",
+        autor: "Sabrine Cantele",
+        genero: "Drama psicológico",
+        capa: CONFIG_SITE.CAPA_BORBOLETA_EMBUTIDA,
+        descricao: "Obra poética e reflexiva de Sabrine Cantele sobre saúde emocional, vulnerabilidade e recomeços.",
+        amazon: "",
+        mercadolivre: "",
+        tiktokshop: "https://vt.tiktok.com/ZS9PcvxEFEoGc-W9L1Y/"
+      }
+    ];
+
+    const GENEROS_CATALOGO = [["1. Fantasia", ["1. Fantasia — Fantasy", "Fantasia épica", "Alta fantasia (High Fantasy)", "Baixa fantasia (Low Fantasy)", "Fantasia medieval", "Fantasia urbana", "Fantasia sombria (Dark Fantasy)", "Fantasia heroica", "Fantasia histórica", "Fantasia contemporânea", "Fantasia romântica", "Fantasia erótica", "Fantasia mitológica", "Fantasia folclórica", "Fantasia de aventura", "Fantasia de guerra", "Fantasia política", "Fantasia oriental", "Fantasia ocidental", "Fantasia portal", "Fantasia de mundos paralelos", "Fantasia de academia mágica", "Fantasia de criaturas", "Fantasia de dragões", "Fantasia de fadas", "Fantasia de bruxas", "Fantasia de magia elemental", "Fantasia de magia proibida", "Fantasia de reencarnação", "Fantasia de progressão (Progression Fantasy)", "LitRPG Fantasy"]], ["2. Ficção científica", ["2. Ficção científica — Science Fiction", "Ficção científica clássica", "Ficção científica hard", "Ficção científica soft", "Ficção científica militar", "Ficção científica filosófica", "Ficção científica social", "Ficção científica especulativa", "Ficção científica distópica", "Ficção científica utópica", "Pós-apocalíptico", "Apocalíptico", "Cyberpunk", "Biopunk", "Nanopunk", "Solarpunk", "Steampunk", "Dieselpunk", "Clockpunk", "Atompunk", "Retrofuturismo", "Space Opera", "Space Western", "Ópera espacial militar", "Colonização espacial", "Exploração espacial", "Primeiro contato alienígena", "Invasão extraterrestre", "Ficção de inteligência artificial", "Ficção robótica", "Ficção de ciborgues", "Viagem no tempo", "Universos paralelos", "Multiverso", "Realidade virtual", "Simulação", "Transumanismo", "Ficção genética", "Ficção de clonagem", "Ficção sobre singularidade tecnológica", "Ficção científica pós-humanista"]], ["3. Romance", ["3. Romance — Romance Fiction", "Romance contemporâneo", "Romance histórico", "Romance de época", "Romance dramático", "Romance de aventura", "Romance juvenil", "Romance adulto", "Romance LGBTQ+", "Romance sáfico", "Romance gay", "Romance lésbico", "Romance bissexual", "Romance trans", "Romance paranormal", "Romance sobrenatural", "Romance fantástico", "Romance de fantasia", "Romance de ficção científica", "Romance de suspense", "Romance policial", "Romance de mistério", "Romance de guerra", "Romance de viagem", "Romance rural", "Romance urbano", "Romance familiar", "Romance psicológico", "Romance epistolar", "Romance de formação", "Romance de reencontro"]], ["4. Subgêneros românticos", ["4. Subgêneros românticos", "Romance proibido", "Amor à primeira vista", "Amigos que se apaixonam (Friends to Lovers)", "Inimigos que se apaixonam (Enemies to Lovers)", "Rivais que se apaixonam (Rivals to Lovers)", "De desconhecidos a amantes (Strangers to Lovers)", "Segunda chance no amor", "Casamento arranjado", "Casamento por conveniência", "Casamento falso", "Romance de contrato", "Romance de diferença de idade", "Romance de celebridades", "Romance de bilionários", "Romance de mafiosos", "Romance de atletas", "Romance de escritório", "Romance universitário", "Romance de férias", "Romance de cidade pequena", "Romance de triângulo amoroso", "Romance poliamoroso", "Romance de harém", "Romance de amor obsessivo"]], ["5. Terror", ["5. Terror — Horror", "Terror psicológico", "Terror sobrenatural", "Terror paranormal", "Terror gótico", "Terror cósmico", "Terror lovecraftiano", "Terror folclórico (Folk Horror)", "Terror rural", "Terror urbano", "Terror religioso", "Terror demoníaco", "Terror de possessão", "Terror de fantasmas", "Terror de vampiros", "Terror de lobisomens", "Terror de bruxas", "Terror de zumbis", "Terror de monstros", "Terror de criaturas", "Terror de sobrevivência", "Terror apocalíptico", "Terror pós-apocalíptico", "Terror corporal (Body Horror)", "Terror biológico", "Terror tecnológico", "Terror espacial", "Terror de epidemia", "Terror de experimentos", "Terror de seitas", "Terror de casas assombradas"]], ["6. Suspense e thriller", ["6. Suspense e thriller", "Suspense psicológico", "Thriller psicológico", "Thriller criminal", "Thriller policial", "Thriller político", "Thriller jurídico", "Thriller médico", "Thriller tecnológico", "Thriller cibernético", "Thriller de espionagem", "Thriller de conspiração", "Thriller de ação", "Thriller de sobrevivência", "Thriller sobrenatural", "Thriller doméstico", "Thriller erótico", "Thriller histórico", "Thriller militar", "Thriller financeiro", "Thriller de investigação"]], ["7. Crime, investigação e mistério", ["7. Crime, investigação e mistério", "Mistério clássico", "Mistério de assassinato", "Mistério de quarto fechado", "Mistério sobrenatural", "Mistério histórico", "Mistério policial", "Mistério psicológico", "Mistério juvenil", "Mistério de desaparecimento", "Mistério de identidade", "Mistério familiar", "Mistério de cidade pequena", "Detetive particular", "Detetive amador", "Investigação criminal", "Ficção policial", "Policial procedural", "Crime organizado", "Mafia fiction", "Gangster fiction", "Noir", "Neo-noir", "True crime", "Crime de colarinho branco", "Crime financeiro"]], ["8. Aventura e ação", ["8. Aventura e ação", "Aventura clássica", "Aventura épica", "Aventura marítima", "Aventura pirata", "Aventura arqueológica", "Aventura de exploração", "Aventura de sobrevivência", "Aventura na selva", "Aventura no deserto", "Aventura polar", "Aventura em montanhas", "Aventura subterrânea", "Aventura espacial", "Aventura fantástica", "Aventura histórica", "Aventura militar", "Aventura de caça ao tesouro", "Aventura de expedição", "Aventura de fuga", "Aventura de jornada"]], ["9. Drama e tragédia", ["9. Drama e tragédia", "Drama psicológico", "Drama familiar", "Drama social", "Drama histórico", "Drama romântico", "Drama criminal", "Drama político", "Drama de guerra", "Drama adolescente", "Drama escolar", "Drama universitário", "Drama médico", "Drama jurídico", "Drama de época", "Drama rural", "Drama urbano", "Drama existencial", "Drama de superação", "Tragédia clássica", "Tragédia moderna"]], ["10. Comédia e humor", ["10. Comédia e humor", "Comédia romântica", "Comédia dramática", "Comédia de costumes", "Comédia de situação", "Comédia absurda", "Comédia surreal", "Humor negro", "Sátira", "Paródia", "Farsa", "Comédia pastelão", "Comédia adolescente", "Comédia familiar", "Comédia política", "Comédia fantástica", "Comédia de fantasia", "Comédia de ficção científica", "Comédia de erros", "Humor irônico", "Humor sarcástico"]], ["11. História, guerra e ficção histórica", ["11. História, guerra e ficção histórica", "Ficção histórica", "História alternativa", "História contrafactual", "Ficção medieval", "Ficção renascentista", "Ficção da Antiguidade", "Ficção vitoriana", "Ficção do século XIX", "Ficção do século XX", "Ficção da Segunda Guerra Mundial", "Ficção da Primeira Guerra Mundial", "Ficção da Guerra Fria", "Ficção de guerras antigas", "Ficção de guerras futuristas", "Ficção de revoluções", "Ficção de impérios", "Ficção de reinos", "Ficção de civilizações antigas", "Ficção de samurais", "Ficção de vikings"]], ["12. Mitologia, folclore e lendas", ["12. Mitologia, folclore e lendas", "Mitologia grega", "Mitologia romana", "Mitologia nórdica", "Mitologia egípcia", "Mitologia celta", "Mitologia hindu", "Mitologia chinesa", "Mitologia japonesa", "Mitologia africana", "Mitologia indígena", "Folclore brasileiro", "Folclore europeu", "Folclore asiático", "Lendas arturianas", "Lendas medievais", "Lendas urbanas", "Reconto de mitos", "Reconto de contos de fadas", "Fantasia baseada em folclore", "Ficção de deuses e divindades"]], ["13. Literatura erótica e sensual", ["13. Literatura erótica e sensual", "Romance sensual", "Romance erótico", "Erotismo contemporâneo", "Erotismo histórico", "Erotismo paranormal", "Erotismo fantástico", "Erotismo sobrenatural", "Erotismo LGBTQ+", "Erotismo psicológico", "Erotismo romântico", "Erotismo de suspense", "Erotismo de fantasia", "Erotismo de ficção científica", "Literatura de desejo", "Romance adulto"]], ["14. Literatura infantil", ["14. Literatura infantil", "Contos infantis", "Fábulas", "Contos de fadas", "Histórias de animais", "Histórias educativas", "Histórias de aventura infantil", "Fantasia infantil", "Ficção científica infantil", "Mistério infantil", "Humor infantil", "Literatura ilustrada", "Livros de alfabetização", "Livros de imaginação", "Livros de amizade", "Livros de valores e comportamento"]], ["15. Literatura juvenil e Young Adult", ["15. Literatura juvenil e Young Adult", "Fantasia juvenil", "Romance juvenil", "Drama juvenil", "Terror juvenil", "Suspense juvenil", "Mistério juvenil", "Aventura juvenil", "Ficção científica juvenil", "Distopia juvenil", "Coming of Age", "Academia fantástica", "Academia sombria (Dark Academia)", "Academia romântica", "Ficção escolar", "Ficção universitária", "Super-heróis juvenis", "Slice of Life juvenil", "Ficção adolescente", "Juventude e amadurecimento", "Literatura New Adult"]], ["16. Não ficção", ["16. Não ficção", "Biografia", "Autobiografia", "Memórias", "História real", "Jornalismo literário", "Reportagem investigativa", "Documentário literário", "Ensaio", "Crônicas reais", "Relatos de viagem", "Relatos de sobrevivência", "Testemunhos", "Histórias de crimes reais", "História militar", "História política", "História cultural", "História da ciência", "História da humanidade", "História das religiões", "História das civilizações"]], ["17. Filosofia, psicologia e conhecimento", ["17. Filosofia, psicologia e conhecimento", "Filosofia", "Filosofia política", "Filosofia moral", "Filosofia existencial", "Ética", "Psicologia", "Psicanálise", "Neurociência", "Sociologia", "Antropologia", "Ciência popular", "Física", "Astronomia", "Biologia", "Tecnologia", "Inteligência artificial", "Educação", "Linguística", "Economia", "Política"]], ["18. Desenvolvimento pessoal e espiritualidade", ["18. Desenvolvimento pessoal e espiritualidade", "Autoajuda", "Autoconhecimento", "Desenvolvimento pessoal", "Motivação", "Produtividade", "Liderança", "Inteligência emocional", "Relacionamentos", "Comunicação", "Espiritualidade", "Religiosidade", "Meditação", "Mindfulness", "Filosofia de vida", "Finanças pessoais", "Empreendedorismo", "Sucesso profissional", "Hábitos", "Disciplina", "Bem-estar"]], ["19. Poesia e literatura lírica", ["19. Poesia e literatura lírica", "Poesia lírica", "Poesia épica", "Poesia dramática", "Poesia romântica", "Poesia simbolista", "Poesia modernista", "Poesia contemporânea", "Poesia experimental", "Poesia visual", "Poesia concreta", "Haicai", "Soneto", "Elegia", "Ode", "Balada poética", "Poema narrativo", "Poesia filosófica", "Poesia de amor", "Poesia de luto", "Poesia de natureza"]], ["20. Formatos literários", ["20. Formatos literários", "Romance (livro longo)", "Novela literária", "Conto", "Conto curto", "Microconto", "Crônica", "Ensaio", "Antologia", "Coletânea", "Série de livros", "Saga", "Trilogia", "Tetralogia", "Série episódica", "Livro interativo", "Livro epistolar", "Diário ficcional", "Narrativa em primeira pessoa", "Narrativa em terceira pessoa", "Narrativa experimental"]], ["21. Quadrinhos, mangás e narrativas gráficas", ["21. Quadrinhos, mangás e narrativas gráficas", "Mangá", "Shonen", "Shojo", "Seinen", "Josei", "Kodomo", "Webtoon", "Manhwa", "Manhua", "Graphic novel", "HQ de super-heróis", "HQ de fantasia", "HQ de terror", "HQ policial", "HQ de ficção científica", "HQ autobiográfica", "HQ histórica", "HQ independente", "HQ underground", "Quadrinhos de humor"]], ["22. Super-heróis e superpoderes", ["22. Super-heróis e superpoderes", "Super-heróis", "Supervilões", "Anti-heróis", "Superpoderes", "Mutantes", "Vigilantes", "Heróis urbanos", "Heróis cósmicos", "Heróis mitológicos", "Academia de super-heróis", "Origem de heróis", "Equipes de heróis", "Guerra entre super-heróis", "Universo de super-heróis", "Ficção de poderes sobrenaturais"]], ["23. Gêneros alternativos e experimentais", ["23. Gêneros alternativos e experimentais", "Literatura experimental", "Metaficção", "Ficção metafísica", "Ficção existencial", "Ficção filosófica", "Realismo mágico", "Surrealismo literário", "Absurdismo", "Alegoria", "Ficção alegórica", "Narrativa fragmentada", "Narrativa não linear", "Ficção minimalista", "Ficção maximalista", "Literatura pós-moderna"]], ["24. Outros nichos e subgêneros", ["24. Outros nichos e subgêneros", "Western", "Weird Fiction", "New Weird", "Slipstream", "Cli-fi (ficção climática)", "Ecoficção", "Ficção de catástrofes", "Ficção de pandemias", "Ficção de seitas", "Ficção de sociedades secretas", "Ficção de viagens", "Ficção de mundos perdidos", "Ficção de civilizações desaparecidas", "Ficção de gladiadores", "Ficção de ninjas", "Ficção de samurais", "Ficção de piratas", "Ficção de caçadores", "Ficção de mercenários", "Ficção de espionagem internacional"]], ["Categorias complementares — Temas", ["Vingança", "Traição", "Amizade", "Família", "Poder", "Guerra", "Liberdade", "Sobrevivência", "Amor", "Morte", "Redenção", "Ambição", "Sacrifício", "Destino", "Corrupção", "Justiça", "Segredos", "Identidade", "Política", "Religião"]], ["Categorias complementares — Ambientação", ["Medieval", "Contemporânea", "Pós-apocalíptica", "Escolar", "Universitária", "Futurista", "Antiga", "Urbana", "Rural", "Espacial", "Subterrânea", "Reino fictício", "Mundo paralelo", "Dimensão alternativa"]], ["Categorias complementares — Estilo narrativo", ["Primeira pessoa", "Terceira pessoa", "Narrador onisciente", "Narrador não confiável", "Múltiplos protagonistas", "Narrativa cronológica", "Narrativa não linear", "Narrativa epistolar", "Narrativa interativa"]], ["Categorias complementares — Público", ["Infantil", "Infantojuvenil", "Young Adult", "New Adult", "Adulto", "Maturidade", "Público geral"]]];
+
+    let produtosAtuais = [...CATALOGO_BASE];
+    let filtroBusca = "";
+    let filtroGenero = "";
+    let filtroLoja = "";
+    let fontStep = 0;
+
+    const logoImg = document.getElementById("siteLogoImg");
+    logoImg.src = CONFIG_SITE.LOGO_URL;
+    logoImg.onerror = () => {
+      logoImg.onerror = null;
+      logoImg.src = LOGO_SVG_FALLBACK;
+    };
+
+    function resolverCapa(item) {
+      const capaRaw = (item.capa || "").trim();
+      const tituloLower = (item.titulo || "").toLowerCase();
+      if (
+        tituloLower.includes("depressão é uma borboleta azul") ||
+        tituloLower.includes("depressao e uma borboleta azul")
+      ) {
+        if (!capaRaw || capaRaw === "95568.jpg" || capaRaw === "95698.jpg" || !capaRaw.startsWith("http")) {
+          return CONFIG_SITE.CAPA_BORBOLETA_EMBUTIDA;
+        }
+      }
+      if (!capaRaw) {
+        return CONFIG_SITE.CAPA_BORBOLETA_EMBUTIDA;
+      }
+      return capaRaw;
+    }
+
+    function parseCSV(texto) {
+      const linhas = [];
+      let linhaAtual = [];
+      let valorAtual = "";
+      let emAspas = false;
+
+      for (let i = 0; i < texto.length; i++) {
+        const char = texto[i];
+        const prox = texto[i + 1];
+
+        if (char === '"') {
+          if (emAspas && prox === '"') {
+            valorAtual += '"';
+            i++;
+          } else {
+            emAspas = !emAspas;
+          }
+        } else if (char === "," && !emAspas) {
+          linhaAtual.push(valorAtual.trim());
+          valorAtual = "";
+        } else if ((char === "\n" || (char === "\r" && prox === "\n")) && !emAspas) {
+          if (char === "\r") i++;
+          linhaAtual.push(valorAtual.trim());
+          if (linhaAtual.some(c => c !== "")) linhas.push(linhaAtual);
+          linhaAtual = [];
+          valorAtual = "";
+        } else {
+          valorAtual += char;
+        }
+      }
+
+      if (valorAtual.length > 0 || linhaAtual.length > 0) {
+        linhaAtual.push(valorAtual.trim());
+        if (linhaAtual.some(c => c !== "")) linhas.push(linhaAtual);
+      }
+
+      if (linhas.length < 2) return [];
+
+      const cabecalhos = linhas[0].map(h =>
+        h.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim()
+      );
+
+      const resultados = [];
+      for (let r = 1; r < linhas.length; r++) {
+        const cols = linhas[r];
+        const obj = {};
+        cabecalhos.forEach((cab, idx) => {
+          obj[cab] = (cols[idx] || "").trim();
+        });
+        if (obj.titulo) {
+          resultados.push({
+            titulo: obj.titulo,
+            autor: obj.autor || "Autor não informado",
+            genero: obj.genero || "Geral",
+            capa: obj.capa || "",
+            descricao: obj.descricao || "Confira os detalhes e links disponíveis abaixo.",
+            amazon: obj.amazon || "",
+            mercadolivre: obj.mercadolivre || "",
+            tiktokshop: obj.tiktokshop || ""
+          });
+        }
+      }
+      return resultados;
+    }
+
+    async function carregarPlanilha(urlCustom) {
+      const url = (urlCustom || localStorage.getItem("ppp_csv_url") || CONFIG_SITE.PLANILHA_CSV_URL || "").trim();
+      document.getElementById("csvUrlInput").value = url;
+      const syncBtn = document.getElementById("syncStatusBtn");
+
+      if (!url) {
+        produtosAtuais = [...CATALOGO_BASE];
+        renderizarLivros();
+        return;
+      }
+
+      syncBtn.textContent = "Sincronizando...";
+      try {
+        const sep = url.includes("?") ? "&" : "?";
+        const resp = await fetch(url + sep + "_t=" + Date.now());
+        if (!resp.ok) throw new Error("Falha HTTP " + resp.status);
+        const csvText = await resp.text();
+        const itens = parseCSV(csvText);
+        if (itens.length > 0) {
+          produtosAtuais = itens;
+          syncBtn.textContent = "Planilha ativa (" + itens.length + ")";
+        } else {
+          produtosAtuais = [...CATALOGO_BASE];
+          syncBtn.textContent = "Catálogo local";
+        }
+      } catch (err) {
+        produtosAtuais = [...CATALOGO_BASE];
+        syncBtn.textContent = "Catálogo offline";
+      }
+      renderizarLivros();
+    }
+
+    function normalizarTexto(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function renderizarLivros() {
+      const grid = document.getElementById("booksGrid");
+      grid.innerHTML = "";
+
+      const buscaNorm = normalizarTexto(filtroBusca);
+      const generoNorm = normalizarTexto(filtroGenero).replace(/^\d+\.\s*/, "");
+
+      const filtrados = produtosAtuais.filter(item => {
+        const matchBusca =
+          !buscaNorm ||
+          normalizarTexto(item.titulo).includes(buscaNorm) ||
+          normalizarTexto(item.autor).includes(buscaNorm) ||
+          normalizarTexto(item.genero).includes(buscaNorm);
+
+        const matchGenero =
+          !generoNorm ||
+          normalizarTexto(item.genero).includes(generoNorm) ||
+          generoNorm.includes(normalizarTexto(item.genero));
+
+        const matchLoja =
+          !filtroLoja ||
+          Boolean((item[filtroLoja] || "").trim());
+
+        return matchBusca && matchGenero && matchLoja;
+      });
+
+      atualizarBarraFiltros();
+
+      if (filtrados.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.innerHTML = "Nenhum livro encontrado com esse filtro.<br><small>Toque em Limpar para ver todo o catálogo.</small>";
+        grid.appendChild(empty);
+        return;
+      }
+
+      filtrados.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "book-card";
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+
+        const img = document.createElement("img");
+        img.src = resolverCapa(item);
+        img.alt = item.titulo;
+        img.loading = "lazy";
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = CONFIG_SITE.CAPA_BORBOLETA_EMBUTIDA;
+        };
+
+        const caption = document.createElement("div");
+        caption.className = "book-card-caption";
+        caption.textContent = item.titulo;
+
+        card.appendChild(img);
+        card.appendChild(caption);
+
+        card.addEventListener("click", () => abrirDetalhesLivro(item));
+        card.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") abrirDetalhesLivro(item);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function atualizarBarraFiltros() {
+      const strip = document.getElementById("activeFilterStrip");
+      const label = document.getElementById("activeFilterLabel");
+      const btnGenero = document.getElementById("openGenreModalBtn");
+      const btnLoja = document.getElementById("openStoreModalBtn");
+
+      btnGenero.textContent = filtroGenero ? filtroGenero : "Gêneros";
+      btnGenero.classList.toggle("has-active", Boolean(filtroGenero));
+
+      const nomesLojas = {
+        tiktokshop: "TikTok Shop",
+        amazon: "Amazon",
+        mercadolivre: "Mercado Livre"
+      };
+      btnLoja.textContent = filtroLoja ? nomesLojas[filtroLoja] : "Lojas";
+      btnLoja.classList.toggle("has-active", Boolean(filtroLoja));
+
+      const partes = [];
+      if (filtroGenero) partes.push("Gênero: " + filtroGenero);
+      if (filtroLoja) partes.push("Loja: " + nomesLojas[filtroLoja]);
+      if (filtroBusca) partes.push('Busca: "' + filtroBusca + '"');
+
+      if (partes.length > 0) {
+        label.textContent = partes.join(" • ");
+        strip.classList.add("visible");
+      } else {
+        strip.classList.remove("visible");
+      }
+    }
+
+    function abrirDetalhesLivro(item) {
+      document.getElementById("detailModalHeader").textContent = item.titulo;
+      const body = document.getElementById("bookDetailBody");
+
+      let botoesHtml = "";
+      if (item.tiktokshop) {
+        botoesHtml += `<a class="store-cta store-tiktok" href="${item.tiktokshop}" target="_blank" rel="noopener noreferrer">Comprar no TikTok Shop</a>`;
+      }
+      if (item.amazon) {
+        botoesHtml += `<a class="store-cta store-amazon" href="${item.amazon}" target="_blank" rel="noopener noreferrer">Comprar na Amazon</a>`;
+      }
+      if (item.mercadolivre) {
+        botoesHtml += `<a class="store-cta store-ml" href="${item.mercadolivre}" target="_blank" rel="noopener noreferrer">Comprar no Mercado Livre</a>`;
+      }
+      if (!botoesHtml) {
+        botoesHtml = `<p style="font-size:0.84rem;color:#cbbaf2;">Link de compra em breve.</p>`;
+      }
+
+      body.innerHTML = `
+        <div class="detail-hero">
+          <img class="detail-cover" src="${resolverCapa(item)}" alt="${item.titulo}" />
+          <div class="detail-meta">
+            <h3>${item.titulo}</h3>
+            <p>Por <strong>${item.autor}</strong></p>
+            <span class="genre-pill">${item.genero}</span>
+          </div>
+        </div>
+        <div class="detail-desc">${item.descricao}</div>
+        <div class="store-links-stack">${botoesHtml}</div>
+      `;
+
+      abrirModal("bookDetailBackdrop");
+    }
+
+    function renderizarListaGeneros(termo = "") {
+      const container = document.getElementById("genreListContainer");
+      container.innerHTML = "";
+      const termoNorm = normalizarTexto(termo);
+
+      if (!termoNorm) {
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "genre-all-btn";
+        allBtn.textContent = "✦ Mostrar todos os gêneros";
+        allBtn.addEventListener("click", () => {
+          filtroGenero = "";
+          fecharModal("genreModalBackdrop");
+          renderizarLivros();
+        });
+        container.appendChild(allBtn);
+      }
+
+      let totalEncontrados = 0;
+
+      GENEROS_CATALOGO.forEach(([secao, itens]) => {
+        const itensFiltrados = itens.filter(g => normalizarTexto(g).includes(termoNorm));
+        if (itensFiltrados.length === 0) return;
+
+        const secTitle = document.createElement("div");
+        secTitle.className = "genre-section-header";
+        secTitle.textContent = secao;
+        container.appendChild(secTitle);
+
+        itensFiltrados.forEach(generoNome => {
+          totalEncontrados++;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "genre-item-btn" + (filtroGenero === generoNome ? " selected" : "");
+          btn.textContent = generoNome;
+          btn.addEventListener("click", () => {
+            filtroGenero = generoNome;
+            fecharModal("genreModalBackdrop");
+            renderizarLivros();
+          });
+          container.appendChild(btn);
+        });
+      });
+
+      if (totalEncontrados === 0) {
+        const vazio = document.createElement("div");
+        vazio.style.cssText = "color:#cbbaf2;font-family:monospace;padding:14px 4px;font-size:0.88rem;";
+        vazio.textContent = 'Nenhum gênero encontrado para "' + termo + '".';
+        container.appendChild(vazio);
+      }
+    }
+
+    function abrirModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function fecharModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => fecharModal(btn.getAttribute("data-close")));
+    });
+
+    const bookSearchInput = document.getElementById("bookSearchInput");
+    bookSearchInput.addEventListener("input", () => {
+      filtroBusca = bookSearchInput.value;
+      renderizarLivros();
+    });
+    document.getElementById("bookSearchBtn").addEventListener("click", () => {
+      filtroBusca = bookSearchInput.value;
+      renderizarLivros();
+    });
+
+    document.getElementById("openGenreModalBtn").addEventListener("click", () => {
+      document.getElementById("genreSearchInput").value = "";
+      renderizarListaGeneros("");
+      abrirModal("genreModalBackdrop");
+      setTimeout(() => document.getElementById("genreSearchInput").focus(), 80);
+    });
+
+    document.getElementById("genreSearchInput").addEventListener("input", e => {
+      renderizarListaGeneros(e.target.value);
+    });
+
+    document.getElementById("closeGenreModalBtn").addEventListener("click", () => {
+      fecharModal("genreModalBackdrop");
+    });
+
+    document.getElementById("openStoreModalBtn").addEventListener("click", () => {
+      document.querySelectorAll(".store-option-btn").forEach(btn => {
+        btn.classList.toggle("selected", btn.getAttribute("data-store") === filtroLoja);
+      });
+      abrirModal("storeModalBackdrop");
+    });
+
+    document.querySelectorAll(".store-option-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        filtroLoja = btn.getAttribute("data-store");
+        fecharModal("storeModalBackdrop");
+        renderizarLivros();
+      });
+    });
+
+    document.getElementById("clearAllFiltersBtn").addEventListener("click", () => {
+      filtroBusca = "";
+      filtroGenero = "";
+      filtroLoja = "";
+      bookSearchInput.value = "";
+      renderizarLivros();
+    });
+
+    function carregarComentarios() {
+      const lista = document.getElementById("commentsList");
+      const salvos = JSON.parse(localStorage.getItem("ppp_comments") || "[]");
+      const padrao = [
+        { nome: "Andy Lee", texto: "Bem-vindos ao Paixão Por Páginas! Clique na capa para ver a sinopse e o link oficial." }
+      ];
+      const todos = [...salvos, ...padrao];
+      lista.innerHTML = todos.map(c => `<div class="comment-card"><strong>${c.nome}</strong>${c.texto}</div>`).join("");
+    }
+
+    document.getElementById("openCommentsBtn").addEventListener("click", () => {
+      carregarComentarios();
+      abrirModal("commentsBackdrop");
+    });
+
+    document.getElementById("saveCommentBtn").addEventListener("click", () => {
+      const nome = document.getElementById("commentNameInput").value.trim() || "Leitor(a)";
+      const texto = document.getElementById("commentTextInput").value.trim();
+      if (!texto) return;
+      const salvos = JSON.parse(localStorage.getItem("ppp_comments") || "[]");
+      salvos.unshift({ nome, texto });
+      localStorage.setItem("ppp_comments", JSON.stringify(salvos));
+      document.getElementById("commentTextInput").value = "";
+      carregarComentarios();
+    });
+
+    document.getElementById("openSuggestBtn").addEventListener("click", () => {
+      document.getElementById("suggestFeedback").style.display = "none";
+      abrirModal("suggestBackdrop");
+    });
+
+    document.getElementById("sendSuggestBtn").addEventListener("click", () => {
+      const val = document.getElementById("suggestBookInput").value.trim();
+      if (!val) return;
+      const sugestoes = JSON.parse(localStorage.getItem("ppp_sugestoes") || "[]");
+      sugestoes.push(val);
+      localStorage.setItem("ppp_sugestoes", JSON.stringify(sugestoes));
+      document.getElementById("suggestBookInput").value = "";
+      document.getElementById("suggestFeedback").style.display = "block";
+    });
+
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      document.getElementById("adminFeedback").style.display = "none";
+      abrirModal("adminBackdrop");
+    });
+
+    document.getElementById("reloadCsvBtn").addEventListener("click", async () => {
+      const novaUrl = document.getElementById("csvUrlInput").value.trim();
+      if (novaUrl) localStorage.setItem("ppp_csv_url", novaUrl);
+      await carregarPlanilha(novaUrl);
+      const fb = document.getElementById("adminFeedback");
+      fb.textContent = "Catálogo sincronizado com a planilha!";
+      fb.style.display = "block";
+    });
+
+    document.getElementById("copyHeadersBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText("titulo,autor,genero,capa,descricao,amazon,mercadolivre,tiktokshop");
+      const fb = document.getElementById("adminFeedback");
+      fb.textContent = "Cabeçalhos copiados!";
+      fb.style.display = "block";
+    });
+
+    document.getElementById("toggleFontBtn").addEventListener("click", () => {
+      fontStep = (fontStep + 1) % 3;
+      const scales = [1, 1.12, 1.24];
+      document.documentElement.style.setProperty("--font-scale", scales[fontStep]);
+    });
+
+    document.getElementById("syncStatusBtn").addEventListener("click", () => carregarPlanilha());
+
+    carregarPlanilha();
+  </script>
+</body>
+</html>
