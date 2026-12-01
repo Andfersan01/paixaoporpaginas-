@@ -264,7 +264,6 @@
         <p>Catálogo de livros, capas e links de afiliado</p>
       </div>
       <div class="topbar-actions">
-        <a class="btn" href="./admin-galeria.html">Abrir Admin de Capas</a>
         <button class="btn btn-ghost" type="button" onclick="syncFromStorage()">Atualizar Vitrine</button>
       </div>
     </header>
@@ -329,7 +328,7 @@
       const localData = readLocalCatalog();
       if (localData) {
         currentBooks = localData;
-        setStatus('Sincronizado com admin-galeria.html (localStorage)');
+        setStatus('Catálogo sincronizado');
         renderStorefront();
         return;
       }
@@ -351,7 +350,7 @@
       }
 
       currentBooks = [...FALLBACK_BOOKS];
-      setStatus('Catálogo padrão (edite no admin-galeria.html)');
+      setStatus('Catálogo atualizado');
       renderStorefront();
     }
 
