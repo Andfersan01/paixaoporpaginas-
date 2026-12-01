@@ -6,19 +6,24 @@
   <title>Paixão Por Páginas</title>
   <style>
     :root {
-      --bg-outer: #0d1326;
-      --bg-canvas: #2c355c;
-      --bg-dark: #151129;
-      --header-bg: #261447;
+      --bg-dark: #131126;
+      --bg-main: #232a4d;
+      --header-bg: #1c1033;
       --accent: #3d1e6d;
       --accent-hover: #532b91;
       --highlight: #9d6bff;
-      --badge-pink: #e11d74;
+      --pink-badge: #e91e63;
+      --green-card: #1b3b36;
+      --green-border: #2e6f5e;
       --text-main: #ffffff;
-      --text-muted: #c7c2e4;
-      --card-bg: #1a1733;
-      --border-subtle: rgba(157, 107, 255, 0.35);
-      --frame-blue: #1644b8;
+      --text-muted: #c4bfe0;
+      --card-bg: #1b1836;
+      --border-subtle: rgba(157, 107, 255, 0.3);
+      --base-font-size: 16px;
+    }
+
+    html {
+      font-size: var(--base-font-size);
     }
 
     * {
@@ -29,33 +34,24 @@
     }
 
     body {
-      background-color: var(--bg-outer);
+      background-color: var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .app-frame {
       width: 100%;
-      max-width: 960px;
-      min-height: 100vh;
-      background-color: var(--bg-canvas);
-      border-left: 3px solid var(--frame-blue);
-      border-right: 3px solid var(--frame-blue);
+      overflow-x: hidden;
       display: flex;
       flex-direction: column;
-      position: relative;
     }
 
+    /* Topo */
     header {
       background-color: var(--header-bg);
       padding: 10px 12px;
       position: sticky;
       top: 0;
-      z-index: 100;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+      z-index: 120;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .top-bar {
@@ -63,23 +59,21 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 10px;
-      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       text-decoration: none;
       color: var(--text-main);
     }
 
     .brand-icon {
       width: 34px;
-      height: 30px;
-      border-radius: 5px;
-      background-color: var(--accent);
-      border: 1px solid var(--border-subtle);
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #6c3ce9, #a463f2);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -87,205 +81,225 @@
     }
 
     .brand-icon svg {
-      width: 18px;
-      height: 18px;
-      fill: #ffffff;
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: #ffffff;
     }
 
     .brand-title {
       font-size: 1.05rem;
       font-weight: 700;
-      letter-spacing: 0.2px;
     }
 
-    .header-actions {
+    .btn-perfil-top {
+      background-color: #2b174d;
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .btn-sync {
-      background-color: var(--accent);
-      color: var(--text-main);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 5px 9px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-perfil {
-      background-color: var(--accent);
-      color: var(--text-main);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-    }
-
-    .perfil-badge {
-      background-color: var(--badge-pink);
-      color: #ffffff;
+    .badge-count {
+      background-color: var(--pink-badge);
+      color: #fff;
       font-size: 0.72rem;
       font-weight: 800;
-      min-width: 18px;
-      height: 18px;
+      padding: 1px 6px;
       border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 5px;
     }
 
+    /* Linha 1: Barra de pesquisa PESQUISAR LIVROS + Lupa */
     .search-row {
-      display: grid;
-      grid-template-columns: 1fr 56px;
+      display: flex;
       gap: 6px;
       margin-bottom: 8px;
     }
 
     .search-input {
-      width: 100%;
+      flex: 1;
       background-color: var(--accent);
-      color: var(--text-main);
       border: 1px solid var(--border-subtle);
-      border-radius: 5px;
-      padding: 9px 12px;
+      border-radius: 6px;
+      padding: 10px 12px;
+      color: var(--text-main);
       font-size: 0.92rem;
+      font-weight: 600;
       outline: none;
     }
 
     .search-input::placeholder {
-      color: var(--text-muted);
+      color: #d8d0f2;
       text-align: center;
+      letter-spacing: 0.5px;
     }
 
     .search-btn {
       background-color: var(--accent);
-      color: var(--text-main);
       border: 1px solid var(--border-subtle);
-      border-radius: 5px;
+      border-radius: 6px;
+      width: 52px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      color: var(--text-main);
+      font-size: 1.05rem;
     }
 
-    .search-btn svg {
-      width: 18px;
-      height: 18px;
-      fill: #e8b65c;
-    }
-
+    /* Linha 2: Filtros CATEGORIA e LOJAS + Seta lateral direita */
     .filters-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 56px;
+      display: flex;
       gap: 6px;
+      align-items: stretch;
     }
 
     .filter-select {
-      width: 100%;
+      flex: 1;
+      min-width: 0;
       background-color: var(--accent);
       color: var(--text-main);
       border: 1px solid var(--border-subtle);
-      border-radius: 5px;
-      padding: 8px 8px;
+      border-radius: 6px;
+      padding: 9px 8px;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
       text-align: center;
       appearance: none;
       cursor: pointer;
-      outline: none;
+      text-overflow: ellipsis;
     }
 
-    .toggle-rail-btn {
-      background-color: var(--accent);
+    .drawer-toggle-btn {
+      background-color: #2b174d;
       color: var(--text-main);
-      border: 1px solid var(--border-subtle);
-      border-radius: 5px;
+      border: 1px solid var(--highlight);
+      border-radius: 6px;
+      width: 52px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.95rem;
+      transition: background-color 0.15s ease;
     }
 
-    .workspace {
-      flex: 1;
+    .drawer-toggle-btn.active {
+      background-color: var(--accent-hover);
+    }
+
+    /* Painel flutuante direito com 4 blocos */
+    .right-drawer {
+      position: fixed;
+      top: 138px;
+      right: 10px;
+      width: 64px;
+      background-color: #1f1238;
+      border: 1px solid var(--highlight);
+      border-radius: 8px;
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      z-index: 150;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.6);
+    }
+
+    .right-drawer.open {
       display: flex;
-      position: relative;
     }
 
+    .drawer-block {
+      background-color: #2b174d;
+      color: #ffffff;
+      border: none;
+      border-bottom: 1px solid var(--border-subtle);
+      height: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .drawer-block:last-child {
+      border-bottom: none;
+    }
+
+    .drawer-block:active, .drawer-block:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .drawer-block svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .drawer-block-label {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Grade Principal (3 colunas) */
     main {
+      padding: 12px;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
       flex: 1;
-      padding: 14px;
-      min-width: 0;
     }
 
-    .status-strip {
+    .status-bar {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .status-pill {
-      background-color: rgba(38, 20, 71, 0.75);
-      border: 1px solid var(--border-subtle);
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
     }
 
     .books-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
     }
 
-    @media (min-width: 640px) {
-      .books-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    @media (min-width: 860px) {
+    @media (min-width: 768px) {
       .books-grid {
         grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
       }
     }
 
     .book-card {
-      background-color: var(--card-bg);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(180deg, #1b3b36 0%, #16292d 100%);
+      border: 1.5px solid #2e6f5e;
       border-radius: 8px;
       overflow: hidden;
-      cursor: pointer;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
-      transition: transform 0.15s ease;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
 
     .book-card:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
 
     .book-cover-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 2 / 3;
-      background-color: #141226;
+      background-color: #132224;
     }
 
     .book-cover {
@@ -295,109 +309,58 @@
       display: block;
     }
 
-    .book-footer {
-      padding: 8px 10px;
-      background-color: #18142e;
-      border-top: 1px solid rgba(157, 107, 255, 0.18);
+    .book-rating-pill {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      background: rgba(19, 17, 38, 0.88);
+      color: #fbbf24;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 4px;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .book-info {
+      padding: 7px 6px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      text-align: center;
     }
 
     .book-title {
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      line-height: 1.25;
+      line-height: 1.2;
       color: #ffffff;
-      margin-bottom: 2px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
-    .book-sub {
-      font-size: 0.72rem;
-      color: var(--text-muted);
+    .book-genre-tag {
+      font-size: 0.64rem;
+      color: #8ee3c8;
+      margin-top: 4px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .side-rail {
-      width: 56px;
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      padding-top: 2px;
-      background-color: rgba(15, 19, 41, 0.35);
-      border-left: 1px solid rgba(157, 107, 255, 0.2);
-    }
-
-    .side-rail.collapsed {
-      display: none;
-    }
-
-    .rail-btn {
-      width: 100%;
-      height: 66px;
-      background-color: var(--accent);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .rail-btn.active-up {
-      background-color: #090b14;
-      border: 2px solid #9db4ff;
-    }
-
-    .rail-btn.black-down {
-      background-color: #08090f;
-      border-color: #1a1d2e;
-    }
-
-    .rail-btn svg {
-      width: 22px;
-      height: 22px;
-      fill: #ffffff;
-    }
-
-    .rail-aa {
-      font-size: 1.15rem;
-      letter-spacing: -0.5px;
-    }
-
-    body.large-text .book-title {
-      font-size: 0.98rem;
-    }
-
-    body.large-text .book-sub {
-      font-size: 0.84rem;
-    }
-
-    footer {
-      padding: 14px;
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      background-color: rgba(19, 17, 38, 0.7);
-      border-top: 1px solid rgba(157, 107, 255, 0.2);
-    }
-
-    .admin-link {
-      color: #dfd4ff;
-      text-decoration: none;
-      border-bottom: 1px dotted rgba(223, 212, 255, 0.5);
-    }
-
+    /* Modais */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(8, 7, 18, 0.86);
+      background: rgba(10, 8, 22, 0.86);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      z-index: 300;
+      padding: 14px;
+      z-index: 250;
     }
 
     .modal-backdrop.open {
@@ -409,7 +372,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       width: 100%;
-      max-width: 450px;
+      max-width: 460px;
       max-height: 88vh;
       overflow-y: auto;
       padding: 18px;
@@ -421,43 +384,53 @@
       top: 12px;
       right: 12px;
       background: var(--accent);
-      color: #ffffff;
       border: none;
+      color: #fff;
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      font-size: 0.95rem;
+      font-size: 1rem;
       cursor: pointer;
     }
 
     .modal-header {
       display: flex;
-      gap: 14px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-right: 28px;
     }
 
     .modal-cover {
-      width: 92px;
-      height: 138px;
+      width: 88px;
+      height: 132px;
       object-fit: cover;
       border-radius: 6px;
       flex-shrink: 0;
-      background-color: #141226;
+      border: 1px solid #2e6f5e;
     }
 
-    .modal-genre {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      color: var(--highlight);
+    .rating-stars {
+      color: #fbbf24;
+      font-size: 0.95rem;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin: 4px 0;
     }
 
-    .modal-desc {
+    .modal-synopsis {
       font-size: 0.88rem;
       line-height: 1.45;
       color: var(--text-muted);
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+    }
+
+    .modal-review-box {
+      background-color: #1b1836;
+      border-left: 3px solid var(--highlight);
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      color: #e6e0fa;
+      margin-bottom: 14px;
     }
 
     .store-links {
@@ -474,7 +447,7 @@
       text-decoration: none;
       font-weight: 700;
       font-size: 0.9rem;
-      color: #ffffff;
+      color: #fff;
     }
 
     .store-amazon { background-color: #d97706; }
@@ -482,160 +455,230 @@
     .store-tiktok { background-color: #db2777; }
     .store-shopee { background-color: #ea580c; }
 
-    .note-list {
+    /* Formulários dos blocos laterais */
+    .field-group {
+      margin-bottom: 10px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .field-group input, .field-group textarea, .field-group select {
+      width: 100%;
+      background-color: #1b1836;
+      color: #fff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 9px 10px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-hover);
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .comment-card {
+      background-color: #1b1836;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    .comment-header {
       display: flex;
-      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--highlight);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .comment-text {
+      font-size: 0.85rem;
+      color: #e5e0f7;
+      line-height: 1.4;
+    }
+
+    .font-controls {
+      display: flex;
       gap: 8px;
       margin-top: 12px;
     }
 
-    .note-item {
-      background-color: var(--card-bg);
+    .font-btn {
+      flex: 1;
+      background-color: var(--accent);
+      color: #fff;
       border: 1px solid var(--border-subtle);
+      padding: 12px;
       border-radius: 8px;
-      padding: 10px;
-      font-size: 0.84rem;
-      line-height: 1.35;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 14px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+
+    .admin-shortcut {
+      color: var(--text-muted);
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(196, 191, 224, 0.45);
     }
 
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 40px 14px;
+      padding: 36px 12px;
       color: var(--text-muted);
     }
   </style>
 </head>
 <body>
-  <div id="topoPagina" class="app-frame">
-    <header>
-      <div class="top-bar">
-        <a href="#topoPagina" class="brand" onclick="resetarFiltros(); return false;">
-          <div class="brand-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 5c-1.8-1.1-4.3-1.4-7-1.4-1.1 0-2 .9-2 2v12.2c0 .6.5 1.1 1.1 1.1 2.5 0 4.9.3 6.9 1.4 2-1.1 4.4-1.4 6.9-1.4.6 0 1.1-.5 1.1-1.1V5.6c0-1.1-.9-2-2-2-2.7 0-5.2.3-7 1.4zm0 12.6c-1.8-.9-3.9-1.2-6-1.3V6.5c2.1.1 4.2.4 6 1.3v9.8zm7-1.3c-2.1.1-4.2.4-6 1.3V7.8c1.8-.9 3.9-1.2 6-1.3v9.8z"/>
-            </svg>
-          </div>
-          <span class="brand-title">Paixão Por Páginas</span>
-        </a>
 
-        <div class="header-actions">
-          <button type="button" class="btn-sync" onclick="iniciarCatalogo(true)" title="Sincronizar planilha">↻</button>
-          <button type="button" class="btn-perfil" onclick="abrirModal('modalPerfil')">
-            <span>Perfil</span>
-            <span id="contadorPerfil" class="perfil-badge">2</span>
-          </button>
+  <header>
+    <div class="top-bar">
+      <a href="#" class="brand" onclick="resetarFiltros(); return false;">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </div>
-      </div>
-
-      <div class="search-row">
-        <input type="text" id="campoBusca" class="search-input" placeholder="Buscar" oninput="filtrarLivros()">
-        <button type="button" class="search-btn" onclick="filtrarLivros()" aria-label="Buscar">
-          <svg viewBox="0 0 24 24">
-            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="filters-row">
-        <select id="filtroGenero" class="filter-select" onchange="filtrarLivros()">
-          <option value="">Gêneros</option>
-        </select>
-        <select id="filtroLoja" class="filter-select" onchange="filtrarLivros()">
-          <option value="">Lojas</option>
-          <option value="amazon">Amazon</option>
-          <option value="mercadolivre">Mercado Livre</option>
-          <option value="tiktokshop">TikTok Shop</option>
-          <option value="shopee">Shopee</option>
-        </select>
-        <button type="button" id="btnToggleDirecao" class="toggle-rail-btn" onclick="alternarDirecao()" title="Inverter ordem">▲</button>
-      </div>
-    </header>
-
-    <div class="workspace">
-      <main>
-        <div class="status-strip">
-          <span id="contadorLivros">Carregando...</span>
-          <span id="statusPlanilha" class="status-pill">Conectando...</span>
-        </div>
-        <section id="gradeLivros" class="books-grid"></section>
-      </main>
-
-      <aside id="barraLateral" class="side-rail">
-        <button type="button" class="rail-btn active-up" onclick="rolarTopo()" title="Voltar ao topo">▲</button>
-        <button type="button" class="rail-btn" onclick="abrirModal('modalComunidade')" title="Recomendações e notas">
-          <svg viewBox="0 0 24 24">
-            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
-          </svg>
-        </button>
-        <button type="button" class="rail-btn" onclick="abrirModal('modalAnotacoes')" title="Anotações de leitura">
-          <svg viewBox="0 0 24 24">
-            <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
-          </svg>
-        </button>
-        <button type="button" class="rail-btn" onclick="alternarTamanhoFonte()" title="Ajustar tamanho da fonte">
-          <span class="rail-aa">Aa</span>
-        </button>
-        <button type="button" class="rail-btn black-down" onclick="rolarBaixo()" title="Ir para o rodapé">▼</button>
-      </aside>
+        <span class="brand-title">Paixão Por Páginas</span>
+      </a>
+      <button type="button" class="btn-perfil-top" onclick="abrirPainelLateral('perfil')">
+        <span>Perfil</span>
+        <span id="badgeTotalLivros" class="badge-count">2</span>
+      </button>
     </div>
 
-    <footer id="rodapePagina">
-      <span>Paixão Por Páginas</span> • <a href="admin.html" class="admin-link">Administração</a>
-    </footer>
-  </div>
+    <!-- Topo: Barra de pesquisa PESQUISAR LIVROS + Lupa -->
+    <div class="search-row">
+      <input type="text" id="campoBusca" class="search-input" placeholder="PESQUISAR LIVROS" oninput="filtrarLivros()">
+      <button type="button" class="search-btn" onclick="filtrarLivros()" aria-label="Pesquisar">
+        🔍
+      </button>
+    </div>
 
-  <div id="modalLivro" class="modal-backdrop" onclick="fecharModais()">
+    <!-- Segunda linha: Filtros CATEGORIA e LOJAS + Seta lateral direita -->
+    <div class="filters-row">
+      <select id="filtroCategoria" class="filter-select" onchange="filtrarLivros()">
+        <option value="">CATEGORIA</option>
+      </select>
+      <select id="filtroLoja" class="filter-select" onchange="filtrarLivros()">
+        <option value="">LOJAS</option>
+        <option value="amazon">Amazon</option>
+        <option value="mercadolivre">Mercado Livre</option>
+        <option value="tiktokshop">TikTok Shop</option>
+        <option value="shopee">Shopee</option>
+      </select>
+      <button type="button" id="btnSetaLateral" class="drawer-toggle-btn" onclick="toggleDrawer()" aria-label="Menu rápido">
+        ▼
+      </button>
+    </div>
+  </header>
+
+  <!-- 4 blocos ao clicar na seta lateral direita -->
+  <aside id="menuLateral" class="right-drawer" aria-label="Ferramentas da comunidade">
+    <!-- 1. Balão de fala branco -->
+    <button type="button" class="drawer-block" onclick="abrirPainelLateral('comentarios')" title="Comentários e resenhas">
+      <svg viewBox="0 0 24 24" fill="#ffffff">
+        <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h14l4 4V4c0-1.1-.9-2-2-2z"/>
+      </svg>
+      <span class="drawer-block-label">Resenhas</span>
+    </button>
+
+    <!-- 2. Folha com caneta -->
+    <button type="button" class="drawer-block" onclick="abrirPainelLateral('sugestoes')" title="Sugerir leitura">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#c4bfe0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+      </svg>
+      <span class="drawer-block-label">Sugerir</span>
+    </button>
+
+    <!-- 3. Silhueta de pessoa -->
+    <button type="button" class="drawer-block" onclick="abrirPainelLateral('perfil')" title="Perfil e usuários">
+      <svg viewBox="0 0 24 24" fill="#c4bfe0">
+        <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+      </svg>
+      <span class="drawer-block-label">Perfil</span>
+    </button>
+
+    <!-- 4. Aa: Ajuste do tamanho da fonte -->
+    <button type="button" class="drawer-block" onclick="abrirPainelLateral('fonte')" title="Tamanho da fonte">
+      <span style="font-size:1.15rem; font-weight:800; color:#ffffff;">Aa</span>
+      <span class="drawer-block-label">Fonte</span>
+    </button>
+  </aside>
+
+  <!-- Grade Principal (3 colunas) -->
+  <main>
+    <div class="status-bar">
+      <span id="contadorLivros">Carregando vitrine...</span>
+      <span id="statusPlanilha">Sincronizando...</span>
+    </div>
+    <section id="gradeLivros" class="books-grid"></section>
+  </main>
+
+  <footer>
+    <span>Paixão Por Páginas</span> • <a href="admin.html" class="admin-shortcut">Administração</a>
+  </footer>
+
+  <!-- Modal da Ficha do Livro -->
+  <div id="modalLivro" class="modal-backdrop" onclick="fecharModal('modalLivro')">
     <div class="modal-box" onclick="event.stopPropagation()">
-      <button type="button" class="modal-close" onclick="fecharModais()">✕</button>
+      <button type="button" class="modal-close" onclick="fecharModal('modalLivro')">✕</button>
       <div class="modal-header">
         <img id="modalCapa" class="modal-cover" src="" alt="">
         <div>
-          <div id="modalGenero" class="modal-genre"></div>
-          <h2 id="modalTitulo" style="font-size:1.05rem; margin-bottom:4px;"></h2>
-          <p id="modalAutor" style="font-size:0.84rem; color:var(--text-muted);"></p>
+          <div id="modalGenero" style="font-size:0.72rem; color:var(--highlight); font-weight:700; text-transform:uppercase;"></div>
+          <h2 id="modalTitulo" style="font-size:1.05rem; margin-top:2px;"></h2>
+          <p id="modalAutor" style="font-size:0.82rem; color:var(--text-muted);"></p>
+          <div id="modalNota" class="rating-stars">★★★★★ 5.0/5</div>
         </div>
       </div>
-      <p id="modalDescricao" class="modal-desc"></p>
+      <p id="modalSinopse" class="modal-synopsis"></p>
+      <div id="modalAvaliacao" class="modal-review-box"></div>
       <div id="modalLojas" class="store-links"></div>
     </div>
   </div>
 
-  <div id="modalPerfil" class="modal-backdrop" onclick="fecharModais()">
+  <!-- Modal Dinâmico dos 4 Blocos Laterais -->
+  <div id="modalLateral" class="modal-backdrop" onclick="fecharModal('modalLateral')">
     <div class="modal-box" onclick="event.stopPropagation()">
-      <button type="button" class="modal-close" onclick="fecharModais()">✕</button>
-      <h2 style="font-size:1.08rem; margin-bottom:8px;">Perfil — Paixão Por Páginas</h2>
-      <p class="modal-desc">Curadoria de livros com links de afiliado para Amazon, Mercado Livre, TikTok Shop e Shopee.</p>
-      <div class="note-item" id="resumoCatalogoModal">Carregando resumo...</div>
-    </div>
-  </div>
-
-  <div id="modalComunidade" class="modal-backdrop" onclick="fecharModais()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <button type="button" class="modal-close" onclick="fecharModais()">✕</button>
-      <h2 style="font-size:1.08rem; margin-bottom:8px;">Indicações e Curadoria</h2>
-      <p class="modal-desc">Toque em qualquer capa na grade principal para ver a sinopse completa e acessar os links disponíveis nas lojas.</p>
-    </div>
-  </div>
-
-  <div id="modalAnotacoes" class="modal-backdrop" onclick="fecharModais()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <button type="button" class="modal-close" onclick="fecharModais()">✕</button>
-      <h2 style="font-size:1.08rem; margin-bottom:8px;">Anotações de Leitura</h2>
-      <form onsubmit="adicionarAnotacao(event)">
-        <input type="text" id="textoAnotacao" placeholder="Escreva uma nota ou indicação..." required style="width:100%; padding:9px 11px; border-radius:6px; border:1px solid var(--border-subtle); background:#1a1733; color:#fff; margin-bottom:8px;">
-        <button type="submit" class="store-btn store-ml" style="border:none; cursor:pointer; width:100%;">Salvar Nota</button>
-      </form>
-      <div id="listaAnotacoes" class="note-list"></div>
+      <button type="button" class="modal-close" onclick="fecharModal('modalLateral')">✕</button>
+      <div id="conteudoModalLateral"></div>
     </div>
   </div>
 
   <script>
     const GOOGLE_SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR6YEb2NDWlwBg6ZTioFi2uO-_CQY0J6dHCXMU3GXjlarCCPOzev7VHkPuGGt1x2uduUjnnUL4cLUch/pub?output=csv";
 
-    const CATALOGO_520_GENEROS = ["Fantasia", "Fantasia épica", "Alta fantasia (High Fantasy)", "Baixa fantasia (Low Fantasy)", "Fantasia medieval", "Fantasia urbana", "Fantasia sombria (Dark Fantasy)", "Fantasia heroica", "Fantasia histórica", "Fantasia contemporânea", "Fantasia romântica", "Fantasia erótica", "Fantasia mitológica", "Fantasia folclórica", "Fantasia de aventura", "Fantasia de guerra", "Fantasia política", "Fantasia oriental", "Fantasia ocidental", "Fantasia portal", "Fantasia de mundos paralelos", "Fantasia de academia mágica", "Fantasia de criaturas", "Fantasia de dragões", "Fantasia de fadas", "Fantasia de bruxas", "Fantasia de magia elemental", "Fantasia de magia proibida", "Fantasia de reencarnação", "Fantasia de progressão (Progression Fantasy)", "LitRPG Fantasy", "Ficção científica", "Ficção científica clássica", "Ficção científica hard", "Ficção científica soft", "Ficção científica militar", "Ficção científica filosófica", "Ficção científica social", "Ficção científica especulativa", "Ficção científica distópica", "Ficção científica utópica", "Pós-apocalíptico", "Apocalíptico", "Cyberpunk", "Biopunk", "Nanopunk", "Solarpunk", "Steampunk", "Dieselpunk", "Clockpunk", "Atompunk", "Retrofuturismo", "Space Opera", "Space Western", "Ópera espacial militar", "Colonização espacial", "Exploração espacial", "Primeiro contato alienígena", "Invasão extraterrestre", "Ficção de inteligência artificial", "Ficção robótica", "Ficção de ciborgues", "Viagem no tempo", "Universos paralelos", "Multiverso", "Realidade virtual", "Simulação", "Transumanismo", "Ficção genética", "Ficção de clonagem", "Ficção sobre singularidade tecnológica", "Ficção científica pós-humanista", "Romance", "Romance contemporâneo", "Romance histórico", "Romance de época", "Romance dramático", "Romance de aventura", "Romance juvenil", "Romance adulto", "Romance LGBTQ+", "Romance sáfico", "Romance gay", "Romance lésbico", "Romance bissexual", "Romance trans", "Romance paranormal", "Romance sobrenatural", "Romance fantástico", "Romance de fantasia", "Romance de ficção científica", "Romance de suspense", "Romance policial", "Romance de mistério", "Romance de guerra", "Romance de viagem", "Romance rural", "Romance urbano", "Romance familiar", "Romance psicológico", "Romance epistolar", "Romance de formação", "Romance de reencontro", "Subgêneros românticos", "Romance proibido", "Amor à primeira vista", "Amigos que se apaixonam (Friends to Lovers)", "Inimigos que se apaixonam (Enemies to Lovers)", "Rivais que se apaixonam (Rivals to Lovers)", "De desconhecidos a amantes (Strangers to Lovers)", "Segunda chance no amor", "Casamento arranjado", "Casamento por conveniência", "Casamento falso", "Romance de contrato", "Romance de diferença de idade", "Romance de celebridades", "Romance de bilionários", "Romance de mafiosos", "Romance de atletas", "Romance de escritório", "Romance universitário", "Romance de férias", "Romance de cidade pequena", "Romance de triângulo amoroso", "Romance poliamoroso", "Romance de harém", "Romance de amor obsessivo", "Terror", "Terror psicológico", "Terror sobrenatural", "Terror paranormal", "Terror gótico", "Terror cósmico", "Terror lovecraftiano", "Terror folclórico (Folk Horror)", "Terror rural", "Terror urbano", "Terror religioso", "Terror demoníaco", "Terror de possessão", "Terror de fantasmas", "Terror de vampiros", "Terror de lobisomens", "Terror de bruxas", "Terror de zumbis", "Terror de monstros", "Terror de criaturas", "Terror de sobrevivência", "Terror apocalíptico", "Terror pós-apocalíptico", "Terror corporal (Body Horror)", "Terror biológico", "Terror tecnológico", "Terror espacial", "Terror de epidemia", "Terror de experimentos", "Terror de seitas", "Terror de casas assombradas", "Suspense e thriller", "Suspense psicológico", "Thriller psicológico", "Thriller criminal", "Thriller policial", "Thriller político", "Thriller jurídico", "Thriller médico", "Thriller tecnológico", "Thriller cibernético", "Thriller de espionagem", "Thriller de conspiração", "Thriller de ação", "Thriller de sobrevivência", "Thriller sobrenatural", "Thriller doméstico", "Thriller erótico", "Thriller histórico", "Thriller militar", "Thriller financeiro", "Thriller de investigação", "Crime, investigação e mistério", "Mistério clássico", "Mistério de assassinato", "Mistério de quarto fechado", "Mistério sobrenatural", "Mistério histórico", "Mistério policial", "Mistério psicológico", "Mistério juvenil", "Mistério de desaparecimento", "Mistério de identidade", "Mistério familiar", "Mistério de cidade pequena", "Detetive particular", "Detetive amador", "Investigação criminal", "Ficção policial", "Policial procedural", "Crime organizado", "Mafia fiction", "Gangster fiction", "Noir", "Neo-noir", "True crime", "Crime de colarinho branco", "Crime financeiro", "Aventura e ação", "Aventura clássica", "Aventura épica", "Aventura marítima", "Aventura pirata", "Aventura arqueológica", "Aventura de exploração", "Aventura de sobrevivência", "Aventura na selva", "Aventura no deserto", "Aventura polar", "Aventura em montanhas", "Aventura subterrânea", "Aventura espacial", "Aventura fantástica", "Aventura histórica", "Aventura militar", "Aventura de caça ao tesouro", "Aventura de expedição", "Aventura de fuga", "Aventura de jornada", "Drama e tragédia", "Drama psicológico", "Drama familiar", "Drama social", "Drama histórico", "Drama romântico", "Drama criminal", "Drama político", "Drama de guerra", "Drama adolescente", "Drama escolar", "Drama universitário", "Drama médico", "Drama jurídico", "Drama de época", "Drama rural", "Drama urbano", "Drama existencial", "Drama de superação", "Tragédia clássica", "Tragédia moderna", "Comédia e humor", "Comédia romântica", "Comédia dramática", "Comédia de costumes", "Comédia de situação", "Comédia absurda", "Comédia surreal", "Humor negro", "Sátira", "Paródia", "Farsa", "Comédia pastelão", "Comédia adolescente", "Comédia familiar", "Comédia política", "Comédia fantástica", "Comédia de fantasia", "Comédia de ficção científica", "Comédia de erros", "Humor irônico", "Humor sarcástico", "História, guerra e ficção histórica", "Ficção histórica", "História alternativa", "História contrafactual", "Ficção medieval", "Ficção renascentista", "Ficção da Antiguidade", "Ficção vitoriana", "Ficção do século XIX", "Ficção do século XX", "Ficção da Segunda Guerra Mundial", "Ficção da Primeira Guerra Mundial", "Ficção da Guerra Fria", "Ficção de guerras antigas", "Ficção de guerras futuristas", "Ficção de revoluções", "Ficção de impérios", "Ficção de reinos", "Ficção de civilizações antigas", "Ficção de samurais", "Ficção de vikings", "Mitologia, folclore e lendas", "Mitologia grega", "Mitologia romana", "Mitologia nórdica", "Mitologia egípcia", "Mitologia celta", "Mitologia hindu", "Mitologia chinesa", "Mitologia japonesa", "Mitologia africana", "Mitologia indígena", "Folclore brasileiro", "Folclore europeu", "Folclore asiático", "Lendas arturianas", "Lendas medievais", "Lendas urbanas", "Reconto de mitos", "Reconto de contos de fadas", "Fantasia baseada em folclore", "Ficção de deuses e divindades", "Literatura erótica e sensual", "Romance sensual", "Romance erótico", "Erotismo contemporâneo", "Erotismo histórico", "Erotismo paranormal", "Erotismo fantástico", "Erotismo sobrenatural", "Erotismo LGBTQ+", "Erotismo psicológico", "Erotismo romântico", "Erotismo de suspense", "Erotismo de fantasia", "Erotismo de ficção científica", "Literatura de desejo", "Literatura infantil", "Contos infantis", "Fábulas", "Contos de fadas", "Histórias de animais", "Histórias educativas", "Histórias de aventura infantil", "Fantasia infantil", "Ficção científica infantil", "Mistério infantil", "Humor infantil", "Literatura ilustrada", "Livros de alfabetização", "Livros de imaginação", "Livros de amizade", "Livros de valores e comportamento", "Literatura juvenil e Young Adult", "Fantasia juvenil", "Drama juvenil", "Terror juvenil", "Suspense juvenil", "Aventura juvenil", "Ficção científica juvenil", "Distopia juvenil", "Coming of Age", "Academia fantástica", "Academia sombria (Dark Academia)", "Academia romântica", "Ficção escolar", "Ficção universitária", "Super-heróis juvenis", "Slice of Life juvenil", "Ficção adolescente", "Juventude e amadurecimento", "Literatura New Adult", "Não ficção", "Biografia", "Autobiografia", "Memórias", "História real", "Jornalismo literário", "Reportagem investigativa", "Documentário literário", "Ensaio", "Crônicas reais", "Relatos de viagem", "Relatos de sobrevivência", "Testemunhos", "Histórias de crimes reais", "História militar", "História política", "História cultural", "História da ciência", "História da humanidade", "História das religiões", "História das civilizações", "Filosofia, psicologia e conhecimento", "Filosofia", "Filosofia política", "Filosofia moral", "Filosofia existencial", "Ética", "Psicologia", "Psicanálise", "Neurociência", "Sociologia", "Antropologia", "Ciência popular", "Física", "Astronomia", "Biologia", "Tecnologia", "Inteligência artificial", "Educação", "Linguística", "Economia", "Política", "Desenvolvimento pessoal e espiritualidade", "Autoajuda", "Autoconhecimento", "Desenvolvimento pessoal", "Motivação", "Produtividade", "Liderança", "Inteligência emocional", "Relacionamentos", "Comunicação", "Espiritualidade", "Religiosidade", "Meditação", "Mindfulness", "Filosofia de vida", "Finanças pessoais", "Empreendedorismo", "Sucesso profissional", "Hábitos", "Disciplina", "Bem-estar", "Poesia e literatura lírica", "Poesia lírica", "Poesia épica", "Poesia dramática", "Poesia romântica", "Poesia simbolista", "Poesia modernista", "Poesia contemporânea", "Poesia experimental", "Poesia visual", "Poesia concreta", "Haicai", "Soneto", "Elegia", "Ode", "Balada poética", "Poema narrativo", "Poesia filosófica", "Poesia de amor", "Poesia de luto", "Poesia de natureza", "Formatos literários", "Romance (livro longo)", "Novela literária", "Conto", "Conto curto", "Microconto", "Crônica", "Antologia", "Coletânea", "Série de livros", "Saga", "Trilogia", "Tetralogia", "Série episódica", "Livro interativo", "Livro epistolar", "Diário ficcional", "Narrativa em primeira pessoa", "Narrativa em terceira pessoa", "Narrativa experimental", "Quadrinhos, mangás e narrativas gráficas", "Mangá", "Shonen", "Shojo", "Seinen", "Josei", "Kodomo", "Webtoon", "Manhwa", "Manhua", "Graphic novel", "HQ de super-heróis", "HQ de fantasia", "HQ de terror", "HQ policial", "HQ de ficção científica", "HQ autobiográfica", "HQ histórica", "HQ independente", "HQ underground", "Quadrinhos de humor", "Super-heróis e superpoderes", "Super-heróis", "Supervilões", "Anti-heróis", "Superpoderes", "Mutantes", "Vigilantes", "Heróis urbanos", "Heróis cósmicos", "Heróis mitológicos", "Academia de super-heróis", "Origem de heróis", "Equipes de heróis", "Guerra entre super-heróis", "Universo de super-heróis", "Ficção de poderes sobrenaturais", "Gêneros alternativos e experimentais", "Literatura experimental", "Metaficção", "Ficção metafísica", "Ficção existencial", "Ficção filosófica", "Realismo mágico", "Surrealismo literário", "Absurdismo", "Alegoria", "Ficção alegórica", "Narrativa fragmentada", "Narrativa não linear", "Ficção minimalista", "Ficção maximalista", "Literatura pós-moderna", "Outros nichos e subgêneros", "Western", "Weird Fiction", "New Weird", "Slipstream", "Cli-fi (ficção climática)", "Ecoficção", "Ficção de catástrofes", "Ficção de pandemias", "Ficção de seitas", "Ficção de sociedades secretas", "Ficção de viagens", "Ficção de mundos perdidos", "Ficção de civilizações desaparecidas", "Ficção de gladiadores", "Ficção de ninjas", "Ficção de piratas", "Ficção de caçadores", "Ficção de mercenários", "Ficção de espionagem internacional"];
+    // Catálogo completo extraído do PDF (520 categorias e subgêneros literários)
+    const CATALOGO_GENEROS = [{"categoria": "Fantasia", "itens": ["Fantasia épica", "Alta fantasia (High Fantasy)", "Baixa fantasia (Low Fantasy)", "Fantasia medieval", "Fantasia urbana", "Fantasia sombria (Dark Fantasy)", "Fantasia heroica", "Fantasia histórica", "Fantasia contemporânea", "Fantasia romântica", "Fantasia erótica", "Fantasia mitológica", "Fantasia folclórica", "Fantasia de aventura", "Fantasia de guerra", "Fantasia política", "Fantasia oriental", "Fantasia ocidental", "Fantasia portal", "Fantasia de mundos paralelos", "Fantasia de academia mágica", "Fantasia de criaturas", "Fantasia de dragões", "Fantasia de fadas", "Fantasia de bruxas", "Fantasia de magia elemental", "Fantasia de magia proibida", "Fantasia de reencarnação", "Fantasia de progressão (Progression Fantasy)", "LitRPG Fantasy"]}, {"categoria": "Ficção científica", "itens": ["Ficção científica clássica", "Ficção científica hard", "Ficção científica soft", "Ficção científica militar", "Ficção científica filosófica", "Ficção científica social", "Ficção científica especulativa", "Ficção científica distópica", "Ficção científica utópica", "Pós-apocalíptico", "Apocalíptico", "Cyberpunk", "Biopunk", "Nanopunk", "Solarpunk", "Steampunk", "Dieselpunk", "Clockpunk", "Atompunk", "Retrofuturismo", "Space Opera", "Space Western", "Ópera espacial militar", "Colonização espacial", "Exploração espacial", "Primeiro contato alienígena", "Invasão extraterrestre", "Ficção de inteligência artificial", "Ficção robótica", "Ficção de ciborgues", "Viagem no tempo", "Universos paralelos", "Multiverso", "Realidade virtual", "Simulação", "Transumanismo", "Ficção genética", "Ficção de clonagem", "Ficção sobre singularidade tecnológica", "Ficção científica pós-humanista"]}, {"categoria": "Romance", "itens": ["Romance contemporâneo", "Romance histórico", "Romance de época", "Romance dramático", "Romance de aventura", "Romance juvenil", "Romance adulto", "Romance LGBTQ+", "Romance sáfico", "Romance gay", "Romance lésbico", "Romance bissexual", "Romance trans", "Romance paranormal", "Romance sobrenatural", "Romance fantástico", "Romance de fantasia", "Romance de ficção científica", "Romance de suspense", "Romance policial", "Romance de mistério", "Romance de guerra", "Romance de viagem", "Romance rural", "Romance urbano", "Romance familiar", "Romance psicológico", "Romance epistolar", "Romance de formação", "Romance de reencontro"]}, {"categoria": "Subgêneros românticos", "itens": ["Romance proibido", "Amor à primeira vista", "Amigos que se apaixonam (Friends to Lovers)", "Inimigos que se apaixonam (Enemies to Lovers)", "Rivais que se apaixonam (Rivals to Lovers)", "De desconhecidos a amantes (Strangers to Lovers)", "Segunda chance no amor", "Casamento arranjado", "Casamento por conveniência", "Casamento falso", "Romance de contrato", "Romance de diferença de idade", "Romance de celebridades", "Romance de bilionários", "Romance de mafiosos", "Romance de atletas", "Romance de escritório", "Romance universitário", "Romance de férias", "Romance de cidade pequena", "Romance de viagem", "Romance de triângulo amoroso", "Romance poliamoroso", "Romance de harém", "Romance de amor obsessivo"]}, {"categoria": "Terror", "itens": ["Terror psicológico", "Terror sobrenatural", "Terror paranormal", "Terror gótico", "Terror cósmico", "Terror lovecraftiano", "Terror folclórico (Folk Horror)", "Terror rural", "Terror urbano", "Terror religioso", "Terror demoníaco", "Terror de possessão", "Terror de fantasmas", "Terror de vampiros", "Terror de lobisomens", "Terror de bruxas", "Terror de zumbis", "Terror de monstros", "Terror de criaturas", "Terror de sobrevivência", "Terror apocalíptico", "Terror pós-apocalíptico", "Terror corporal (Body Horror)", "Terror biológico", "Terror tecnológico", "Terror espacial", "Terror de epidemia", "Terror de experimentos", "Terror de seitas", "Terror de casas assombradas"]}, {"categoria": "Suspense e thriller", "itens": ["Suspense psicológico", "Thriller psicológico", "Thriller criminal", "Thriller policial", "Thriller político", "Thriller jurídico", "Thriller médico", "Thriller tecnológico", "Thriller cibernético", "Thriller de espionagem", "Thriller de conspiração", "Thriller de ação", "Thriller de sobrevivência", "Thriller sobrenatural", "Thriller doméstico", "Thriller erótico", "Thriller histórico", "Thriller militar", "Thriller financeiro", "Thriller de investigação"]}, {"categoria": "Crime, investigação e mistério", "itens": ["Mistério clássico", "Mistério de assassinato", "Mistério de quarto fechado", "Mistério sobrenatural", "Mistério histórico", "Mistério policial", "Mistério psicológico", "Mistério juvenil", "Mistério de desaparecimento", "Mistério de identidade", "Mistério familiar", "Mistério de cidade pequena", "Detetive particular", "Detetive amador", "Investigação criminal", "Ficção policial", "Policial procedural", "Crime organizado", "Mafia fiction", "Gangster fiction", "Noir", "Neo-noir", "True crime", "Crime de colarinho branco", "Crime financeiro"]}, {"categoria": "Aventura e ação", "itens": ["Aventura clássica", "Aventura épica", "Aventura marítima", "Aventura pirata", "Aventura arqueológica", "Aventura de exploração", "Aventura de sobrevivência", "Aventura na selva", "Aventura no deserto", "Aventura polar", "Aventura em montanhas", "Aventura subterrânea", "Aventura espacial", "Aventura fantástica", "Aventura histórica", "Aventura militar", "Aventura de caça ao tesouro", "Aventura de expedição", "Aventura de fuga", "Aventura de jornada"]}, {"categoria": "Drama e tragédia", "itens": ["Drama psicológico", "Drama familiar", "Drama social", "Drama histórico", "Drama romântico", "Drama criminal", "Drama político", "Drama de guerra", "Drama adolescente", "Drama escolar", "Drama universitário", "Drama médico", "Drama jurídico", "Drama de época", "Drama rural", "Drama urbano", "Drama existencial", "Drama de superação", "Tragédia clássica", "Tragédia moderna"]}, {"categoria": "Comédia e humor", "itens": ["Comédia romântica", "Comédia dramática", "Comédia de costumes", "Comédia de situação", "Comédia absurda", "Comédia surreal", "Humor negro", "Sátira", "Paródia", "Farsa", "Comédia pastelão", "Comédia adolescente", "Comédia familiar", "Comédia política", "Comédia fantástica", "Comédia de fantasia", "Comédia de ficção científica", "Comédia de erros", "Humor irônico", "Humor sarcástico"]}, {"categoria": "História, guerra e ficção histórica", "itens": ["Ficção histórica", "História alternativa", "História contrafactual", "Ficção medieval", "Ficção renascentista", "Ficção da Antiguidade", "Ficção vitoriana", "Ficção do século XIX", "Ficção do século XX", "Ficção da Segunda Guerra Mundial", "Ficção da Primeira Guerra Mundial", "Ficção da Guerra Fria", "Ficção de guerras antigas", "Ficção de guerras futuristas", "Ficção de revoluções", "Ficção de impérios", "Ficção de reinos", "Ficção de civilizações antigas", "Ficção de samurais", "Ficção de vikings"]}, {"categoria": "Mitologia, folclore e lendas", "itens": ["Mitologia grega", "Mitologia romana", "Mitologia nórdica", "Mitologia egípcia", "Mitologia celta", "Mitologia hindu", "Mitologia chinesa", "Mitologia japonesa", "Mitologia africana", "Mitologia indígena", "Folclore brasileiro", "Folclore europeu", "Folclore asiático", "Lendas arturianas", "Lendas medievais", "Lendas urbanas", "Reconto de mitos", "Reconto de contos de fadas", "Fantasia baseada em folclore", "Ficção de deuses e divindades"]}, {"categoria": "Literatura erótica e sensual", "itens": ["Romance sensual", "Romance erótico", "Erotismo contemporâneo", "Erotismo histórico", "Erotismo paranormal", "Erotismo fantástico", "Erotismo sobrenatural", "Erotismo LGBTQ+", "Erotismo psicológico", "Erotismo romântico", "Erotismo de suspense", "Erotismo de fantasia", "Erotismo de ficção científica", "Literatura de desejo", "Romance adulto"]}, {"categoria": "Literatura infantil", "itens": ["Contos infantis", "Fábulas", "Contos de fadas", "Histórias de animais", "Histórias educativas", "Histórias de aventura infantil", "Fantasia infantil", "Ficção científica infantil", "Mistério infantil", "Humor infantil", "Literatura ilustrada", "Livros de alfabetização", "Livros de imaginação", "Livros de amizade", "Livros de valores e comportamento"]}, {"categoria": "Literatura juvenil e Young Adult", "itens": ["Fantasia juvenil", "Romance juvenil", "Drama juvenil", "Terror juvenil", "Suspense juvenil", "Mistério juvenil", "Aventura juvenil", "Ficção científica juvenil", "Distopia juvenil", "Coming of Age", "Academia fantástica", "Academia sombria (Dark Academia)", "Academia romântica", "Ficção escolar", "Ficção universitária", "Super-heróis juvenis", "Slice of Life juvenil", "Ficção adolescente", "Juventude e amadurecimento", "Literatura New Adult"]}, {"categoria": "Não ficção", "itens": ["Biografia", "Autobiografia", "Memórias", "História real", "Jornalismo literário", "Reportagem investigativa", "Documentário literário", "Ensaio", "Crônicas reais", "Relatos de viagem", "Relatos de sobrevivência", "Testemunhos", "Histórias de crimes reais", "História militar", "História política", "História cultural", "História da ciência", "História da humanidade", "História das religiões", "História das civilizações"]}, {"categoria": "Filosofia, psicologia e conhecimento", "itens": ["Filosofia", "Filosofia política", "Filosofia moral", "Filosofia existencial", "Ética", "Psicologia", "Psicanálise", "Neurociência", "Sociologia", "Antropologia", "Ciência popular", "Física", "Astronomia", "Biologia", "Tecnologia", "Inteligência artificial", "Educação", "Linguística", "Economia", "Política"]}, {"categoria": "Desenvolvimento pessoal e espiritualidade", "itens": ["Autoajuda", "Autoconhecimento", "Desenvolvimento pessoal", "Motivação", "Produtividade", "Liderança", "Inteligência emocional", "Relacionamentos", "Comunicação", "Espiritualidade", "Religiosidade", "Meditação", "Mindfulness", "Filosofia de vida", "Finanças pessoais", "Empreendedorismo", "Sucesso profissional", "Hábitos", "Disciplina", "Bem-estar"]}, {"categoria": "Poesia e literatura lírica", "itens": ["Poesia lírica", "Poesia épica", "Poesia dramática", "Poesia romântica", "Poesia simbolista", "Poesia modernista", "Poesia contemporânea", "Poesia experimental", "Poesia visual", "Poesia concreta", "Haicai", "Soneto", "Elegia", "Ode", "Balada poética", "Poema narrativo", "Poesia filosófica", "Poesia de amor", "Poesia de luto", "Poesia de natureza"]}, {"categoria": "Formatos literários", "itens": ["Romance (livro longo)", "Novela literária", "Conto", "Conto curto", "Microconto", "Crônica", "Ensaio", "Antologia", "Coletânea", "Série de livros", "Saga", "Trilogia", "Tetralogia", "Série episódica", "Livro interativo", "Livro epistolar", "Diário ficcional", "Narrativa em primeira pessoa", "Narrativa em terceira pessoa", "Narrativa experimental"]}, {"categoria": "Quadrinhos, mangás e narrativas gráficas", "itens": ["Mangá", "Shonen", "Shojo", "Seinen", "Josei", "Kodomo", "Webtoon", "Manhwa", "Manhua", "Graphic novel", "HQ de super-heróis", "HQ de fantasia", "HQ de terror", "HQ policial", "HQ de ficção científica", "HQ autobiográfica", "HQ histórica", "HQ independente", "HQ underground", "Quadrinhos de humor"]}, {"categoria": "Super-heróis e superpoderes", "itens": ["Super-heróis", "Supervilões", "Anti-heróis", "Superpoderes", "Mutantes", "Vigilantes", "Heróis urbanos", "Heróis cósmicos", "Heróis mitológicos", "Academia de super-heróis", "Origem de heróis", "Equipes de heróis", "Guerra entre super-heróis", "Universo de super-heróis", "Ficção de poderes sobrenaturais"]}, {"categoria": "Gêneros alternativos e experimentais", "itens": ["Literatura experimental", "Metaficção", "Ficção metafísica", "Ficção existencial", "Ficção filosófica", "Realismo mágico", "Surrealismo literário", "Absurdismo", "Alegoria", "Ficção alegórica", "Narrativa fragmentada", "Narrativa não linear", "Ficção minimalista", "Ficção maximalista", "Literatura pós-moderna"]}, {"categoria": "Outros nichos e subgêneros", "itens": ["Western", "Weird Fiction", "New Weird", "Slipstream", "Cli-fi (ficção climática)", "Ecoficção", "Ficção de catástrofes", "Ficção de pandemias", "Ficção de seitas", "Ficção de sociedades secretas", "Ficção de viagens", "Ficção de mundos perdidos", "Ficção de civilizações desaparecidas", "Ficção de gladiadores", "Ficção de ninjas", "Ficção de samurais", "Ficção de piratas", "Ficção de caçadores", "Ficção de mercenários", "Ficção de espionagem internacional"]}];
 
-    const CAPA_PLACEHOLDER = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360" viewBox="0 0 240 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%23261447"/><stop offset="100%" stop-color="%23131126"/></linearGradient></defs><rect width="240" height="360" fill="url(%23g)"/><rect x="14" y="14" width="212" height="332" rx="8" fill="none" stroke="%239d6bff" stroke-opacity="0.4" stroke-width="2"/><text x="120" y="172" fill="%23ffffff" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Paixão Por Páginas</text><text x="120" y="196" fill="%23c7c2e4" font-family="sans-serif" font-size="12" text-anchor="middle">Capa em breve</text></svg>';
+    const CAPA_PLACEHOLDER = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360" viewBox="0 0 240 360"><rect width="240" height="360" fill="%231b3b36"/><rect x="12" y="12" width="216" height="336" rx="8" fill="none" stroke="%232e6f5e" stroke-width="2"/><text x="120" y="175" fill="%23ffffff" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Paixão Por Páginas</text><text x="120" y="198" fill="%238ee3c8" font-family="sans-serif" font-size="11" text-anchor="middle">Capa em breve</text></svg>';
 
     const LIVROS_RESERVA = [
       {
@@ -644,6 +687,8 @@
         genero: "Drama psicológico",
         capa: "https://images-na.ssl-images-amazon.com/images/P/8542220536.01.LZZZZZZZ.jpg",
         descricao: "Obra poética e reflexiva de Sabrine Cantele sobre saúde emocional, vulnerabilidade e recomeços.",
+        nota: "4.9",
+        avaliacao: "Leitura sensível, acolhedora e necessária para quem busca compreender sentimentos profundos com delicadeza.",
         amazon: "",
         mercadolivre: "",
         tiktokshop: "https://vt.tiktok.com/ZS9PcvxEFEoGc-W9L1Y/",
@@ -655,6 +700,8 @@
         genero: "Fantasia sombria (Dark Fantasy)",
         capa: "https://covers.openlibrary.org/b/isbn/9788551006757-L.jpg",
         descricao: "Clássico de fantasia sombria sobre uma garota que descobre uma porta secreta para uma versão alternativa e misteriosa de sua casa.",
+        nota: "5.0",
+        avaliacao: "Atmosfera envolvente do começo ao fim, com ilustrações marcantes e narrativa inesquecível.",
         amazon: "",
         mercadolivre: "",
         tiktokshop: "https://collshp.com/coldcoffee57542?linkId=48045443&view=storefront",
@@ -663,158 +710,157 @@
     ];
 
     let catalogo = [];
-    let ordemInvertida = false;
-    let anotacoes = JSON.parse(localStorage.getItem("paixao_notas_v1") || "[]");
+    let tamanhoFonteAtual = parseInt(localStorage.getItem("ppp_font_size") || "16", 10);
+    document.documentElement.style.setProperty("--base-font-size", tamanhoFonteAtual + "px");
 
-    function normalizar(str) {
-      return (str || "")
-        .toString()
-        .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
-        .toLowerCase()
-        .trim();
+    function normalizarTexto(str) {
+      return (str || "").toString().normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+    }
+
+    function popularCategorias() {
+      const select = document.getElementById("filtroCategoria");
+      select.innerHTML = '<option value="">CATEGORIA (520+)</option>';
+      CATALOGO_GENEROS.forEach(grupo => {
+        const optGroup = document.createElement("optgroup");
+        optGroup.label = grupo.categoria;
+
+        const optMain = document.createElement("option");
+        optMain.value = grupo.categoria;
+        optMain.textContent = "★ " + grupo.categoria + " (Todos)";
+        optGroup.appendChild(optMain);
+
+        grupo.itens.forEach(item => {
+          const opt = document.createElement("option");
+          opt.value = item;
+          opt.textContent = item;
+          optGroup.appendChild(opt);
+        });
+
+        select.appendChild(optGroup);
+      });
     }
 
     function parseCSVLinha(linha) {
       const res = [];
-      let cur = "";
-      let quotes = false;
+      let atual = "";
+      let emAspas = false;
       for (let i = 0; i < linha.length; i++) {
         const ch = linha[i];
         if (ch === '"') {
-          if (quotes && linha[i + 1] === '"') {
-            cur += '"';
-            i++;
-          } else {
-            quotes = !quotes;
-          }
-        } else if (ch === "," && !quotes) {
-          res.push(cur.trim());
-          cur = "";
+          if (emAspas && linha[i + 1] === '"') { atual += '"'; i++; }
+          else { emAspas = !emAspas; }
+        } else if (ch === "," && !emAspas) {
+          res.push(atual.trim());
+          atual = "";
         } else {
-          cur += ch;
+          atual += ch;
         }
       }
-      res.push(cur.trim());
+      res.push(atual.trim());
       return res;
     }
 
     function parseCSV(texto) {
-      const linhas = texto.split(/?
-/).filter(l => l.trim() !== "");
+      const linhas = texto.split(/\r?\n/).filter(l => l.trim() !== "");
       if (linhas.length < 2) return [];
-      const cols = parseCSVLinha(linhas[0]).map(c => normalizar(c));
-      return linhas.slice(1).map(l => {
-        const vals = parseCSVLinha(l);
-        const obj = {};
-        cols.forEach((c, i) => obj[c] = vals[i] || "");
+      const cols = parseCSVLinha(linhas[0]).map(h => normalizarTexto(h));
+      return linhas.slice(1).map(linha => {
+        const vals = parseCSVLinha(linha);
+        const item = {};
+        cols.forEach((col, i) => item[col] = vals[i] || "");
         return {
-          titulo: obj.titulo || obj.nome || "",
-          autor: obj.autor || "",
-          genero: obj.genero || "Geral",
-          capa: obj.capa || obj.imagem || "",
-          descricao: obj.descricao || obj.sinopse || "",
-          amazon: obj.amazon || "",
-          mercadolivre: obj.mercadolivre || obj.ml || "",
-          tiktokshop: obj.tiktokshop || obj.tiktok || "",
-          shopee: obj.shopee || ""
+          titulo: item.titulo || item.nome || "",
+          autor: item.autor || "",
+          genero: item.genero || item.categoria || "Geral",
+          capa: item.capa || item.imagem || "",
+          descricao: item.descricao || item.sinopse || "",
+          nota: item.nota || "4.9",
+          avaliacao: item.avaliacao || item.resenha || "Recomendação oficial Paixão Por Páginas.",
+          amazon: item.amazon || "",
+          mercadolivre: item.mercadolivre || item.ml || "",
+          tiktokshop: item.tiktokshop || item.tiktok || "",
+          shopee: item.shopee || ""
         };
-      }).filter(item => item.titulo);
+      }).filter(l => l.titulo);
     }
 
-    function popularGeneros() {
-      const select = document.getElementById("filtroGenero");
-      const atual = select.value;
-      const generosPlanilha = catalogo.map(l => l.genero).filter(Boolean);
-      const combinados = [...new Set([...generosPlanilha, ...CATALOGO_520_GENEROS])];
-
-      select.innerHTML = '<option value="">Gêneros</option>';
-      combinados.forEach(g => {
-        const opt = document.createElement("option");
-        opt.value = g;
-        opt.textContent = g;
-        select.appendChild(opt);
-      });
-      if (combinados.includes(atual)) select.value = atual;
-    }
-
-    function atualizarContadores() {
-      document.getElementById("contadorPerfil").textContent = catalogo.length;
-      document.getElementById("resumoCatalogoModal").textContent =
-        "Total no catálogo: " + catalogo.length + " livros • " + CATALOGO_520_GENEROS.length + " gêneros e subgêneros disponíveis no filtro.";
-    }
-
-    async function iniciarCatalogo(forcar = false) {
+    async function iniciarCatalogo() {
       const statusEl = document.getElementById("statusPlanilha");
-      statusEl.textContent = "Sincronizando...";
-
       try {
-        const url = forcar ? `${GOOGLE_SHEETS_CSV_URL}&t=${Date.now()}` : GOOGLE_SHEETS_CSV_URL;
-        const resp = await fetch(url, { cache: "no-store" });
+        const resp = await fetch(`${GOOGLE_SHEETS_CSV_URL}&t=${Date.now()}`, { cache: "no-store" });
         if (!resp.ok) throw new Error("HTTP");
         const csv = await resp.text();
         const dados = parseCSV(csv);
         if (dados.length > 0) {
           catalogo = dados;
-          statusEl.textContent = "Planilha online";
+          statusEl.textContent = "Catálogo online";
         } else {
           catalogo = LIVROS_RESERVA;
-          statusEl.textContent = "Catálogo local";
+          statusEl.textContent = "Vitrine local";
         }
       } catch (e) {
         catalogo = LIVROS_RESERVA;
-        statusEl.textContent = "Modo offline";
+        statusEl.textContent = "Vitrine local";
       }
-
-      popularGeneros();
-      atualizarContadores();
+      document.getElementById("badgeTotalLivros").textContent = catalogo.length;
       filtrarLivros();
     }
 
     function renderizarLivros(lista) {
       const grade = document.getElementById("gradeLivros");
       const contador = document.getElementById("contadorLivros");
-      const exibidos = ordemInvertida ? [...lista].reverse() : lista;
+      contador.textContent = `${lista.length} ${lista.length === 1 ? "livro" : "livros"}`;
 
-      contador.textContent = `${exibidos.length} ${exibidos.length === 1 ? "livro" : "livros"}`;
-
-      if (!exibidos.length) {
-        grade.innerHTML = '<div class="empty-state">Nenhum livro encontrado para este filtro.</div>';
-        window._listaExibida = [];
+      if (!lista.length) {
+        grade.innerHTML = '<div class="empty-state">Nenhum livro encontrado para esta pesquisa ou categoria.</div>';
         return;
       }
 
-      grade.innerHTML = exibidos.map((livro, idx) => {
-        const srcCapa = livro.capa ? livro.capa : CAPA_PLACEHOLDER;
+      grade.innerHTML = lista.map((livro, idx) => {
+        const srcCapa = livro.capa || CAPA_PLACEHOLDER;
         return `
-          <article class="book-card" onclick="abrirLivro(${idx})">
+          <article class="book-card" onclick="abrirFichaLivro(${idx})">
             <div class="book-cover-wrap">
               <img class="book-cover" src="${srcCapa}" alt="${livro.titulo}" onerror="this.onerror=null;this.src='${CAPA_PLACEHOLDER}'">
+              <span class="book-rating-pill">★ ${livro.nota}</span>
             </div>
-            <div class="book-footer">
-              <div class="book-title">${livro.titulo}</div>
-              <div class="book-sub">${livro.autor || livro.genero}</div>
+            <div class="book-info">
+              <h3 class="book-title">${livro.titulo}</h3>
+              <div class="book-genre-tag">${livro.genero}</div>
             </div>
           </article>
         `;
       }).join("");
 
-      window._listaExibida = exibidos;
+      window._listaAtual = lista;
     }
 
     function filtrarLivros() {
-      const termo = normalizar(document.getElementById("campoBusca").value);
-      const genero = document.getElementById("filtroGenero").value;
+      const termo = normalizarTexto(document.getElementById("campoBusca").value);
+      const cat = normalizarTexto(document.getElementById("filtroCategoria").value);
       const loja = document.getElementById("filtroLoja").value;
 
       const filtrados = catalogo.filter(livro => {
+        const genLivro = normalizarTexto(livro.genero);
         const bateBusca = !termo ||
-          normalizar(livro.titulo).includes(termo) ||
-          normalizar(livro.autor).includes(termo) ||
-          normalizar(livro.genero).includes(termo);
-        const bateGenero = !genero || normalizar(livro.genero) === normalizar(genero) || normalizar(livro.genero).includes(normalizar(genero));
+          normalizarTexto(livro.titulo).includes(termo) ||
+          normalizarTexto(livro.autor).includes(termo) ||
+          genLivro.includes(termo);
+
+        let bateCat = !cat;
+        if (cat) {
+          if (genLivro.includes(cat) || cat.includes(genLivro)) {
+            bateCat = true;
+          } else {
+            const grupoObj = CATALOGO_GENEROS.find(g => normalizarTexto(g.categoria) === cat);
+            if (grupoObj) {
+              bateCat = grupoObj.itens.some(sub => genLivro.includes(normalizarTexto(sub)));
+            }
+          }
+        }
+
         const bateLoja = !loja || Boolean(livro[loja]);
-        return bateBusca && bateGenero && bateLoja;
+        return bateBusca && bateCat && bateLoja;
       });
 
       renderizarLivros(filtrados);
@@ -822,91 +868,207 @@
 
     function resetarFiltros() {
       document.getElementById("campoBusca").value = "";
-      document.getElementById("filtroGenero").value = "";
+      document.getElementById("filtroCategoria").value = "";
       document.getElementById("filtroLoja").value = "";
-      ordemInvertida = false;
-      document.getElementById("btnToggleDirecao").textContent = "▲";
       renderizarLivros(catalogo);
     }
 
-    function alternarDirecao() {
-      ordemInvertida = !ordemInvertida;
-      document.getElementById("btnToggleDirecao").textContent = ordemInvertida ? "▼" : "▲";
-      filtrarLivros();
-    }
-
-    function abrirLivro(index) {
-      const livro = (window._listaExibida || [])[index];
+    function abrirFichaLivro(idx) {
+      const livro = (window._listaAtual || catalogo)[idx];
       if (!livro) return;
 
-      const img = document.getElementById("modalCapa");
-      img.onerror = function() { this.onerror = null; this.src = CAPA_PLACEHOLDER; };
-      img.src = livro.capa ? livro.capa : CAPA_PLACEHOLDER;
+      const modalCapa = document.getElementById("modalCapa");
+      modalCapa.onerror = function() { this.onerror = null; this.src = CAPA_PLACEHOLDER; };
+      modalCapa.src = livro.capa || CAPA_PLACEHOLDER;
 
       document.getElementById("modalGenero").textContent = livro.genero;
       document.getElementById("modalTitulo").textContent = livro.titulo;
       document.getElementById("modalAutor").textContent = livro.autor;
-      document.getElementById("modalDescricao").textContent = livro.descricao || "Sinopse não informada.";
+      document.getElementById("modalNota").textContent = `★★★★★ ${livro.nota}/5`;
+      document.getElementById("modalSinopse").textContent = livro.descricao || "Sinopse não informada.";
+      document.getElementById("modalAvaliacao").innerHTML = `<strong>Avaliação:</strong> ${livro.avaliacao}`;
 
+      const lojasDiv = document.getElementById("modalLojas");
       let botoes = "";
-      if (livro.amazon) {
-        botoes += `<a href="${livro.amazon}" target="_blank" rel="noopener noreferrer" class="store-btn store-amazon">Comprar na Amazon</a>`;
+      if (livro.amazon) botoes += `<a href="${livro.amazon}" target="_blank" rel="noopener noreferrer" class="store-btn store-amazon">Comprar na Amazon</a>`;
+      if (livro.mercadolivre) botoes += `<a href="${livro.mercadolivre}" target="_blank" rel="noopener noreferrer" class="store-btn store-ml">Comprar no Mercado Livre</a>`;
+      if (livro.tiktokshop) botoes += `<a href="${livro.tiktokshop}" target="_blank" rel="noopener noreferrer" class="store-btn store-tiktok">Comprar no TikTok Shop</a>`;
+      if (livro.shopee) botoes += `<a href="${livro.shopee}" target="_blank" rel="noopener noreferrer" class="store-btn store-shopee">Comprar na Shopee</a>`;
+      lojasDiv.innerHTML = botoes || '<p style="font-size:0.85rem; color:var(--text-muted);">Nenhum link de afiliado cadastrado.</p>';
+
+      document.getElementById("modalLivro").classList.add("open");
+    }
+
+    function toggleDrawer() {
+      const drawer = document.getElementById("menuLateral");
+      const btn = document.getElementById("btnSetaLateral");
+      const aberto = drawer.classList.toggle("open");
+      btn.classList.toggle("active", aberto);
+      btn.textContent = aberto ? "▲" : "▼";
+    }
+
+    function fecharModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function abrirPainelLateral(tipo) {
+      const drawer = document.getElementById("menuLateral");
+      const btn = document.getElementById("btnSetaLateral");
+      drawer.classList.remove("open");
+      btn.classList.remove("active");
+      btn.textContent = "▼";
+
+      const box = document.getElementById("conteudoModalLateral");
+
+      if (tipo === "comentarios") {
+        const comentarios = JSON.parse(localStorage.getItem("ppp_comentarios") || "[]");
+        if (comentarios.length === 0) {
+          comentarios.push(
+            { nome: "Leitor(a) da Comunidade", livro: "Coraline", texto: "Um clássico sombrio maravilhoso! A edição ilustrada deixa tudo ainda mais imersivo." },
+            { nome: "Ana Clara", livro: "A depressão é uma borboleta azul", texto: "Texto muito sensível, li em uma tarde e me emocionou bastante." }
+          );
+        }
+
+        box.innerHTML = `
+          <h2 style="font-size:1.1rem; margin-bottom:10px; padding-right:28px;">💬 Comentários e Resenhas</h2>
+          <form onsubmit="enviarComentario(event)" style="margin-bottom:14px;">
+            <div class="field-group">
+              <label>Seu nome</label>
+              <input type="text" id="comNome" required placeholder="Como quer ser chamado(a)">
+            </div>
+            <div class="field-group">
+              <label>Livro avaliado</label>
+              <input type="text" id="comLivro" required placeholder="Nome do livro">
+            </div>
+            <div class="field-group">
+              <label>Sua resenha ou comentário</label>
+              <textarea id="comTexto" rows="3" required placeholder="O que achou da leitura?"></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Publicar Comentário</button>
+          </form>
+          <div id="listaComentarios">
+            ${comentarios.map(c => `
+              <div class="comment-card">
+                <div class="comment-header"><span>${c.nome}</span><span>📖 ${c.livro}</span></div>
+                <p class="comment-text">${c.texto}</p>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (tipo === "sugestoes") {
+        const sugestoes = JSON.parse(localStorage.getItem("ppp_sugestoes") || "[]");
+        box.innerHTML = `
+          <h2 style="font-size:1.1rem; margin-bottom:10px; padding-right:28px;">✍️ Sugerir Leitura e Autor</h2>
+          <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:12px;">Indique seu livro ou autor favorito para entrar nas próximas curadorias do Paixão Por Páginas.</p>
+          <form onsubmit="enviarSugestao(event)">
+            <div class="field-group">
+              <label>Seu nome</label>
+              <input type="text" id="sugNome" required placeholder="Seu nome">
+            </div>
+            <div class="field-group">
+              <label>Título do livro sugerido *</label>
+              <input type="text" id="sugLivro" required placeholder="Ex.: O Nome do Vento">
+            </div>
+            <div class="field-group">
+              <label>Autor(a) favorito(a) *</label>
+              <input type="text" id="sugAutor" required placeholder="Ex.: Patrick Rothfuss">
+            </div>
+            <div class="field-group">
+              <label>Por que você recomenda?</label>
+              <textarea id="sugMotivo" rows="2" placeholder="Conte brevemente o que mais gosta nessa obra..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary">Enviar Sugestão</button>
+          </form>
+          ${sugestoes.length ? `<div style="margin-top:14px;"><strong style="font-size:0.82rem; color:var(--highlight);">Suas sugestões enviadas:</strong>${sugestoes.map(s => `<div class="comment-card" style="margin-top:6px;"><div class="comment-header"><span>${s.livro}</span><span>${s.autor}</span></div><p class="comment-text">${s.motivo || "Sugestão registrada"}</p></div>`).join("")}</div>` : ""}
+        `;
+      } else if (tipo === "perfil") {
+        const perfil = JSON.parse(localStorage.getItem("ppp_user_profile") || '{"nome":"Visitante Leitor","bio":"Apaixonado(a) por histórias, mangás e boas recomendações literárias.","favGenero":"Fantasia"}');
+        box.innerHTML = `
+          <h2 style="font-size:1.1rem; margin-bottom:10px; padding-right:28px;">👤 Perfil & Comunidade</h2>
+          <div class="comment-card" style="margin-bottom:12px;">
+            <div class="comment-header"><span>Curadoria Oficial</span><span>dr Andy lee</span></div>
+            <p class="comment-text">Bem-vindo(a) ao <strong>Paixão Por Páginas</strong>! Explore livros selecionados com links oficiais na Amazon, Mercado Livre, TikTok Shop e Shopee.</p>
+          </div>
+          <form onsubmit="salvarPerfilUsuario(event)">
+            <div class="field-group">
+              <label>Seu nome de leitor(a)</label>
+              <input type="text" id="perfNome" value="${perfil.nome}" required>
+            </div>
+            <div class="field-group">
+              <label>Gênero literário favorito</label>
+              <input type="text" id="perfGenero" value="${perfil.favGenero}">
+            </div>
+            <div class="field-group">
+              <label>Sobre você</label>
+              <textarea id="perfBio" rows="2">${perfil.bio}</textarea>
+            </div>
+            <button type="submit" class="btn-primary">Salvar Meu Perfil</button>
+          </form>
+        `;
+      } else if (tipo === "fonte") {
+        box.innerHTML = `
+          <h2 style="font-size:1.1rem; margin-bottom:8px; padding-right:28px;">Aa Ajuste do Tamanho da Fonte</h2>
+          <p style="font-size:0.85rem; color:var(--text-muted);">Escolha o tamanho ideal para facilitar a leitura no seu aparelho. Tamanho atual: <strong id="labelTamanhoFonte">${tamanhoFonteAtual}px</strong></p>
+          <div class="font-controls">
+            <button type="button" class="font-btn" onclick="alterarFonte(-2)">A-</button>
+            <button type="button" class="font-btn" onclick="alterarFonte(0)">Padrão</button>
+            <button type="button" class="font-btn" onclick="alterarFonte(2)">A+</button>
+          </div>
+        `;
       }
-      if (livro.mercadolivre) {
-        botoes += `<a href="${livro.mercadolivre}" target="_blank" rel="noopener noreferrer" class="store-btn store-ml">Comprar no Mercado Livre</a>`;
-      }
-      if (livro.tiktokshop) {
-        botoes += `<a href="${livro.tiktokshop}" target="_blank" rel="noopener noreferrer" class="store-btn store-tiktok">Comprar no TikTok Shop</a>`;
-      }
-      if (livro.shopee) {
-        botoes += `<a href="${livro.shopee}" target="_blank" rel="noopener noreferrer" class="store-btn store-shopee">Comprar na Shopee</a>`;
-      }
-      document.getElementById("modalLojas").innerHTML = botoes || '<p style="font-size:0.84rem; color:var(--text-muted);">Nenhum link cadastrado.</p>';
 
-      abrirModal("modalLivro");
+      document.getElementById("modalLateral").classList.add("open");
     }
 
-    function abrirModal(id) {
-      if (id === "modalAnotacoes") renderizarAnotacoes();
-      document.getElementById(id).classList.add("open");
-    }
-
-    function fecharModais() {
-      document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
-    }
-
-    function rolarTopo() {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function rolarBaixo() {
-      window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
-    }
-
-    function alternarTamanhoFonte() {
-      document.body.classList.toggle("large-text");
-    }
-
-    function renderizarAnotacoes() {
-      const el = document.getElementById("listaAnotacoes");
-      if (!anotacoes.length) {
-        el.innerHTML = '<div class="note-item" style="color:var(--text-muted);">Nenhuma anotação salva ainda.</div>';
-        return;
-      }
-      el.innerHTML = anotacoes.map(n => `<div class="note-item">${n}</div>`).join("");
-    }
-
-    function adicionarAnotacao(e) {
+    function enviarComentario(e) {
       e.preventDefault();
-      const input = document.getElementById("textoAnotacao");
-      const val = input.value.trim();
-      if (!val) return;
-      anotacoes.unshift(val);
-      localStorage.setItem("paixao_notas_v1", JSON.stringify(anotacoes));
-      input.value = "";
-      renderizarAnotacoes();
+      const lista = JSON.parse(localStorage.getItem("ppp_comentarios") || "[]");
+      lista.unshift({
+        nome: document.getElementById("comNome").value.trim(),
+        livro: document.getElementById("comLivro").value.trim(),
+        texto: document.getElementById("comTexto").value.trim()
+      });
+      localStorage.setItem("ppp_comentarios", JSON.stringify(lista));
+      abrirPainelLateral("comentarios");
     }
 
+    function enviarSugestao(e) {
+      e.preventDefault();
+      const lista = JSON.parse(localStorage.getItem("ppp_sugestoes") || "[]");
+      lista.unshift({
+        nome: document.getElementById("sugNome").value.trim(),
+        livro: document.getElementById("sugLivro").value.trim(),
+        autor: document.getElementById("sugAutor").value.trim(),
+        motivo: document.getElementById("sugMotivo").value.trim()
+      });
+      localStorage.setItem("ppp_sugestoes", JSON.stringify(lista));
+      abrirPainelLateral("sugestoes");
+    }
+
+    function salvarPerfilUsuario(e) {
+      e.preventDefault();
+      const perfil = {
+        nome: document.getElementById("perfNome").value.trim(),
+        favGenero: document.getElementById("perfGenero").value.trim(),
+        bio: document.getElementById("perfBio").value.trim()
+      };
+      localStorage.setItem("ppp_user_profile", JSON.stringify(perfil));
+      fecharModal("modalLateral");
+    }
+
+    function alterarFonte(delta) {
+      if (delta === 0) {
+        tamanhoFonteAtual = 16;
+      } else {
+        tamanhoFonteAtual = Math.min(22, Math.max(13, tamanhoFonteAtual + delta));
+      }
+      localStorage.setItem("ppp_font_size", String(tamanhoFonteAtual));
+      document.documentElement.style.setProperty("--base-font-size", tamanhoFonteAtual + "px");
+      const lbl = document.getElementById("labelTamanhoFonte");
+      if (lbl) lbl.textContent = tamanhoFonteAtual + "px";
+    }
+
+    popularCategorias();
     iniciarCatalogo();
   </script>
 </body>
