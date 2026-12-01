@@ -16,7 +16,6 @@
       --text: #f2f3fa;
       --muted: #989bb8;
       --border: rgba(255, 255, 255, 0.1);
-      --success: #16a34a;
       --danger: #dc2626;
     }
 
@@ -37,6 +36,34 @@
     .container {
       max-width: 960px;
       margin: 0 auto;
+    }
+
+    .lock-screen {
+      max-width: 420px;
+      margin: 48px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .lock-screen h1 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .lock-screen p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .lock-error {
+      color: #fca5a5;
+      font-size: 0.82rem;
+      margin-top: 8px;
+      min-height: 18px;
     }
 
     header {
@@ -131,6 +158,7 @@
 
     input[type="text"],
     input[type="url"],
+    input[type="password"],
     textarea {
       width: 100%;
       background: var(--surface-2);
@@ -218,6 +246,10 @@
       font-size: 0.9rem;
       cursor: pointer;
       transition: 0.2s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn:hover {
@@ -381,18 +413,46 @@
   </style>
 </head>
 <body>
-  <div class="container">
+  <!-- TELA DE BLOQUEIO DO ADMINISTRADOR -->
+  <div id="lockScreen" class="lock-screen">
+    <h1>Acesso Restrito — Admin</h1>
+    <p>
+      Área exclusiva de gerenciamento do catálogo <strong>Paixão Por Páginas</strong>.
+      No primeiro acesso, crie sua chave/senha local neste navegador (ou valide a senha configurada).
+    </p>
+    <form id="authForm" onsubmit="handleAuth(event)">
+      <div class="field">
+        <label for="pinInput" id="pinLabel">Crie sua senha de administrador</label>
+        <input type="password" id="pinInput" required minlength="4" placeholder="Mínimo 4 caracteres" autocomplete="current-password" />
+      </div>
+      <div class="field" id="confirmPinField" style="display:none;">
+        <label for="confirmPinInput">Confirme a senha</label>
+        <input type="password" id="confirmPinInput" minlength="4" placeholder="Repita a senha" autocomplete="new-password" />
+      </div>
+      <div class="actions">
+        <button type="submit" class="btn" id="authSubmitBtn">Definir Senha e Entrar</button>
+        <a href="./index.html" class="btn btn-secondary">Voltar para a Vitrine</a>
+      </div>
+      <div id="lockError" class="lock-error"></div>
+    </form>
+  </div>
+
+  <!-- PAINEL ADMINISTRATIVO -->
+  <div id="adminApp" class="container" style="display:none;">
     <header>
       <div>
         <h1>Paixão Por Páginas — Admin de Capas</h1>
         <p>Adicione imagens direto da galeria do celular, gerencie livros e exporte o CSV atualizado.</p>
       </div>
       <div class="actions" style="margin-top:0;">
-        <button class="btn btn-secondary" onclick="exportCSV()">Exportar CSV</button>
+        <a href="./index.html" class="btn btn-secondary">Ver Vitrine</a>
+        <button class="btn btn-secondary" type="button" onclick="exportCSV()">Exportar CSV</button>
         <label class="btn btn-secondary" style="margin:0; cursor:pointer;">
           Importar CSV
           <input type="file" id="csvInput" accept=".csv" style="display:none;" onchange="importCSV(event)" />
         </label>
+        <button class="btn btn-secondary" type="button" onclick="resetAdminPin()">Trocar Senha</button>
+        <button class="btn btn-danger" type="button" onclick="lockAdmin()">Sair</button>
       </div>
     </header>
 
@@ -402,7 +462,6 @@
       <button class="tab-btn" onclick="switchTab('preview', this)">3. Prévia da Vitrine</button>
     </div>
 
-    <!-- PAINEL EDITOR -->
     <section id="panel-editor" class="panel active">
       <div class="card">
         <form id="bookForm" onsubmit="saveBook(event)">
@@ -483,18 +542,16 @@
       </div>
     </section>
 
-    <!-- PAINEL CATÁLOGO -->
     <section id="panel-catalog" class="panel">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
           <h2 style="font-size:1.1rem;">Livros Cadastrados</h2>
-          <button class="btn btn-secondary" onclick="testAllCovers()">Testar Carregamento das Capas</button>
+          <button class="btn btn-secondary" type="button" onclick="testAllCovers()">Testar Carregamento das Capas</button>
         </div>
         <div id="bookList" class="book-list"></div>
       </div>
     </section>
 
-    <!-- PAINEL PRÉVIA -->
     <section id="panel-preview" class="panel">
       <div class="card">
         <h2 style="font-size:1.1rem; margin-bottom:14px;">Pré-visualização da Vitrine (Paixão Por Páginas)</h2>
@@ -507,6 +564,104 @@
 
   <script>
     const STORAGE_KEY = 'paixao_por_paginas_catalogo_v2';
+    const AUTH_HASH_KEY = 'paixao_por_paginas_admin_hash_v1';
+    const SESSION_KEY = 'paixao_por_paginas_admin_session_v1';
+
+    async function sha256Hex(text) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(text);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function setupAuthUI() {
+      const savedHash = localStorage.getItem(AUTH_HASH_KEY);
+      const label = document.getElementById('pinLabel');
+      const confirmField = document.getElementById('confirmPinField');
+      const confirmInput = document.getElementById('confirmPinInput');
+      const submitBtn = document.getElementById('authSubmitBtn');
+
+      if (!savedHash) {
+        label.textContent = 'Crie sua senha de administrador (salva apenas neste navegador)';
+        confirmField.style.display = 'block';
+        confirmInput.required = true;
+        submitBtn.textContent = 'Salvar Senha e Entrar';
+      } else {
+        label.textContent = 'Digite sua senha de administrador';
+        confirmField.style.display = 'none';
+        confirmInput.required = false;
+        submitBtn.textContent = 'Entrar no Admin';
+      }
+    }
+
+    async function handleAuth(event) {
+      event.preventDefault();
+      const pin = document.getElementById('pinInput').value;
+      const errEl = document.getElementById('lockError');
+      errEl.textContent = '';
+
+      if (pin.length < 4) {
+        errEl.textContent = 'Use pelo menos 4 caracteres.';
+        return;
+      }
+
+      const savedHash = localStorage.getItem(AUTH_HASH_KEY);
+      if (!savedHash) {
+        const confirmPin = document.getElementById('confirmPinInput').value;
+        if (pin !== confirmPin) {
+          errEl.textContent = 'As senhas não coincidem.';
+          return;
+        }
+        const hash = await sha256Hex(pin);
+        localStorage.setItem(AUTH_HASH_KEY, hash);
+        sessionStorage.setItem(SESSION_KEY, '1');
+        unlockAdmin();
+        showToast('Senha de administrador criada!');
+        return;
+      }
+
+      const inputHash = await sha256Hex(pin);
+      if (inputHash === savedHash) {
+        sessionStorage.setItem(SESSION_KEY, '1');
+        unlockAdmin();
+      } else {
+        errEl.textContent = 'Senha incorreta.';
+      }
+    }
+
+    function unlockAdmin() {
+      document.getElementById('lockScreen').style.display = 'none';
+      document.getElementById('adminApp').style.display = 'block';
+      document.getElementById('pinInput').value = '';
+      document.getElementById('confirmPinInput').value = '';
+      renderAll();
+    }
+
+    function lockAdmin() {
+      sessionStorage.removeItem(SESSION_KEY);
+      document.getElementById('adminApp').style.display = 'none';
+      document.getElementById('lockScreen').style.display = 'block';
+      setupAuthUI();
+      showToast('Sessão bloqueada.');
+    }
+
+    async function resetAdminPin() {
+      const currentPin = prompt('Digite sua senha atual para alterar:');
+      if (!currentPin) return;
+      const savedHash = localStorage.getItem(AUTH_HASH_KEY);
+      if (savedHash && (await sha256Hex(currentPin)) !== savedHash) {
+        showToast('Senha atual incorreta.');
+        return;
+      }
+      const newPin = prompt('Digite a nova senha (mínimo 4 caracteres):');
+      if (!newPin || newPin.length < 4) {
+        showToast('Nova senha inválida (mínimo 4 caracteres).');
+        return;
+      }
+      localStorage.setItem(AUTH_HASH_KEY, await sha256Hex(newPin));
+      showToast('Senha atualizada com sucesso!');
+    }
 
     const DEFAULT_BOOKS = [
       {
@@ -694,8 +849,8 @@
             <span class="badge" id="status-${i}">${b.capa ? (b.capa.startsWith('data:') ? 'Imagem da Galeria (Base64)' : 'Link Externo') : 'Sem Capa'}</span>
           </div>
           <div class="actions" style="margin:0;">
-            <button class="btn btn-secondary" style="padding:8px 12px;" onclick="editBook(${i})">Editar / Trocar Capa</button>
-            <button class="btn btn-danger" style="padding:8px 12px;" onclick="deleteBook(${i})">Excluir</button>
+            <button class="btn btn-secondary" type="button" style="padding:8px 12px;" onclick="editBook(${i})">Editar / Trocar Capa</button>
+            <button class="btn btn-danger" type="button" style="padding:8px 12px;" onclick="deleteBook(${i})">Excluir</button>
           </div>
         </div>
       `).join('');
@@ -833,7 +988,10 @@
       return rows;
     }
 
-    renderAll();
+    setupAuthUI();
+    if (sessionStorage.getItem(SESSION_KEY) === '1' && localStorage.getItem(AUTH_HASH_KEY)) {
+      unlockAdmin();
+    }
   </script>
 </body>
 </html>
