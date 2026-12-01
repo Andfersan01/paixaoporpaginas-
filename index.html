@@ -11,8 +11,8 @@
       --purple-bar: #2b1256;
       --purple-bar-hover: #3c1b75;
       --purple-modal: #220e47;
-      --purple-text: #8b72be;
-      --purple-text-bright: #c5b1f0;
+      --purple-text: #a58cd9;
+      --purple-text-bright: #dcd0f8;
       --border-black: #030306;
       --font-scale: 1;
     }
@@ -29,7 +29,7 @@
       background-color: var(--bg-outer);
       color: #f3efff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-size: calc(16px * var(--font-scale));
+      font-size: calc(15px * var(--font-scale));
       display: flex;
       justify-content: center;
     }
@@ -39,17 +39,16 @@
       max-width: 520px;
       min-height: 100vh;
       background-color: #0b0b12;
-      border-left: 7px solid var(--blue-edge);
-      border-right: 7px solid var(--blue-edge);
+      border-left: 5px solid var(--blue-edge);
+      border-right: 5px solid var(--blue-edge);
       display: flex;
       flex-direction: column;
       position: relative;
-      overflow-x: hidden;
     }
 
     .brand-header {
       background: linear-gradient(180deg, #120829 0%, #1c0c40 100%);
-      border-bottom: 5px solid var(--border-black);
+      border-bottom: 4px solid var(--border-black);
       padding: 8px 10px;
       display: flex;
       align-items: center;
@@ -67,13 +66,14 @@
     .brand-logo-wrap {
       width: 34px;
       height: 34px;
-      border: 3px solid var(--border-black);
+      border: 2px solid var(--border-black);
       background: #170a33;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       overflow: hidden;
+      border-radius: 4px;
     }
 
     .brand-logo-wrap img {
@@ -85,37 +85,78 @@
     .brand-title {
       font-size: 0.95rem;
       font-weight: 800;
-      letter-spacing: 0.03em;
-      color: #e6dcff;
+      letter-spacing: 0.02em;
+      color: #ede6ff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
     .sync-badge {
       font-size: 0.68rem;
       font-weight: 700;
-      padding: 3px 7px;
+      padding: 4px 7px;
       border: 2px solid var(--border-black);
       background: var(--purple-bar);
       color: var(--purple-text-bright);
       white-space: nowrap;
       cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .profile-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border: 2px solid var(--border-black);
+      background: var(--purple-bar);
+      color: #ffffff;
+      cursor: pointer;
+      border-radius: 4px;
+      white-space: nowrap;
+      position: relative;
+    }
+
+    .profile-chip-btn:hover {
+      background: var(--purple-bar-hover);
+    }
+
+    .notif-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #ff477e;
+      color: #ffffff;
+      font-size: 0.65rem;
+      font-weight: 900;
     }
 
     .top-search-row {
       display: flex;
       align-items: stretch;
-      border-top: 4px solid var(--border-black);
-      border-bottom: 5px solid var(--border-black);
+      border-bottom: 4px solid var(--border-black);
       background: var(--border-black);
-      height: 52px;
+      height: 48px;
     }
 
     .search-input-box {
       flex: 1;
       background-color: var(--purple-bar);
-      border-right: 5px solid var(--border-black);
+      border-right: 4px solid var(--border-black);
       display: flex;
       align-items: center;
       padding: 0 12px;
@@ -127,7 +168,7 @@
       border: none;
       outline: none;
       text-align: center;
-      font-size: 1.25rem;
+      font-size: 1.05rem;
       font-weight: 800;
       color: #ffffff;
       letter-spacing: 0.02em;
@@ -139,7 +180,7 @@
     }
 
     .search-btn {
-      width: 56px;
+      width: 52px;
       background-color: var(--purple-bar);
       border: none;
       display: flex;
@@ -158,36 +199,37 @@
       display: flex;
       align-items: stretch;
       background-color: #0e1026;
+      min-height: 0;
     }
 
     .left-column {
       flex: 1;
       display: flex;
       flex-direction: column;
-      border-right: 5px solid var(--border-black);
+      border-right: 4px solid var(--border-black);
       min-width: 0;
     }
 
     .filter-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      border-bottom: 5px solid var(--border-black);
+      border-bottom: 4px solid var(--border-black);
       background-color: var(--border-black);
-      gap: 5px;
-      height: 44px;
+      gap: 4px;
+      height: 42px;
     }
 
     .filter-btn {
       background-color: var(--purple-bar);
       border: none;
-      color: var(--purple-text);
-      font-size: 0.95rem;
+      color: var(--purple-text-bright);
+      font-size: 0.88rem;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
-      padding: 0 6px;
+      padding: 0 8px;
       cursor: pointer;
       white-space: nowrap;
       overflow: hidden;
@@ -196,7 +238,7 @@
 
     .filter-btn.has-active {
       color: #ffffff;
-      background-color: #3d1a78;
+      background-color: #461e8a;
     }
 
     .filter-btn:active {
@@ -206,7 +248,7 @@
     .active-filter-strip {
       display: none;
       background: #170a33;
-      border-bottom: 4px solid var(--border-black);
+      border-bottom: 3px solid var(--border-black);
       padding: 6px 10px;
       font-size: 0.78rem;
       color: #dfd4ff;
@@ -225,8 +267,9 @@
       color: #fff;
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 2px 8px;
+      padding: 3px 8px;
       cursor: pointer;
+      border-radius: 3px;
       flex-shrink: 0;
     }
 
@@ -234,10 +277,9 @@
       flex: 1;
       padding: 10px;
       background:
-        radial-gradient(circle at 20% 25%, rgba(84, 98, 150, 0.28) 0%, transparent 45%),
-        radial-gradient(circle at 80% 60%, rgba(110, 124, 175, 0.24) 0%, transparent 50%),
+        radial-gradient(circle at 20% 25%, rgba(84, 98, 150, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 80% 60%, rgba(110, 124, 175, 0.22) 0%, transparent 50%),
         linear-gradient(155deg, #1b2244 0%, #2b345c 48%, #151b38 100%);
-      position: relative;
     }
 
     .books-grid {
@@ -247,12 +289,13 @@
     }
 
     .book-card {
-      aspect-ratio: 3 / 4.1;
-      border: 4px solid var(--border-black);
+      aspect-ratio: 3 / 4.2;
+      border: 3px solid var(--border-black);
       background-color: #130b29;
       position: relative;
       cursor: pointer;
       overflow: hidden;
+      border-radius: 4px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -275,7 +318,7 @@
     .book-card-caption {
       position: relative;
       z-index: 2;
-      background: linear-gradient(180deg, rgba(6, 4, 14, 0.15) 0%, rgba(6, 4, 14, 0.92) 65%);
+      background: linear-gradient(180deg, rgba(6, 4, 14, 0.12) 0%, rgba(6, 4, 14, 0.94) 68%);
       padding: 14px 5px 5px;
       font-size: 0.68rem;
       font-weight: 700;
@@ -290,21 +333,23 @@
 
     .empty-state {
       grid-column: 1 / -1;
-      background: rgba(15, 8, 34, 0.9);
-      border: 4px solid var(--border-black);
+      background: rgba(15, 8, 34, 0.92);
+      border: 3px solid var(--border-black);
+      border-radius: 4px;
       padding: 20px 14px;
       text-align: center;
       color: #dfd4ff;
-      font-size: 0.9rem;
-      line-height: 1.4;
+      font-size: 0.88rem;
+      line-height: 1.45;
     }
 
+    /* Barra lateral limpa, com altura equilibrada */
     .right-sidebar {
-      width: 58px;
+      width: 54px;
       background-color: var(--border-black);
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
@@ -312,64 +357,52 @@
       background-color: var(--purple-bar);
       border: none;
       width: 100%;
+      flex: 1;
+      min-height: 54px;
+      max-height: 92px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      color: #07050f;
+      color: #f3efff;
       padding: 8px 4px;
+      position: relative;
     }
 
     .side-btn:active {
       background-color: var(--purple-bar-hover);
     }
 
-    .side-btn-chat {
-      height: 62px;
-    }
-
-    .side-btn-notes {
-      flex: 1.15;
-      min-height: 110px;
-    }
-
-    .side-btn-profile {
-      flex: 1.25;
-      min-height: 120px;
-    }
-
     .side-btn-font {
-      flex: 1.1;
-      min-height: 105px;
-      font-size: 1.65rem;
+      font-size: 1.35rem;
       font-weight: 900;
-      color: #05040a;
-      letter-spacing: -0.03em;
+      color: #ede6ff;
+      letter-spacing: -0.02em;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 2, 6, 0.72);
-      z-index: 50;
+      background: rgba(2, 2, 6, 0.78);
+      z-index: 60;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
     }
 
     .modal-backdrop.open {
       display: flex;
     }
 
-    /* Janela de Gêneros fiel à imagem 95571.jpg */
     .genre-modal-box {
       width: 100%;
       max-width: 440px;
-      height: 84vh;
-      max-height: 720px;
+      height: 82vh;
+      max-height: 680px;
       background-color: var(--purple-modal);
-      border: 8px solid var(--border-black);
+      border: 5px solid var(--border-black);
+      border-radius: 6px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -379,8 +412,8 @@
     .genre-modal-top {
       display: flex;
       align-items: stretch;
-      height: 52px;
-      border-bottom: 6px solid var(--border-black);
+      height: 48px;
+      border-bottom: 4px solid var(--border-black);
       background: var(--border-black);
       flex-shrink: 0;
     }
@@ -388,7 +421,7 @@
     .genre-search-wrap {
       flex: 1;
       background-color: var(--purple-bar);
-      border-right: 6px solid var(--border-black);
+      border-right: 4px solid var(--border-black);
       display: flex;
       align-items: center;
       padding: 0 10px;
@@ -400,18 +433,18 @@
       border: none;
       outline: none;
       text-align: center;
-      font-size: 1.18rem;
+      font-size: 1.05rem;
       font-weight: 800;
       color: #ffffff;
     }
 
     .genre-search-wrap input::placeholder {
-      color: #6a4fa3;
+      color: #876bc2;
       opacity: 1;
     }
 
     .genre-search-icon-btn {
-      width: 54px;
+      width: 50px;
       background-color: var(--purple-bar);
       border: none;
       display: flex;
@@ -424,19 +457,18 @@
       flex: 1;
       overflow-y: auto;
       padding: 10px 14px 18px;
-      scrollbar-width: thin;
-      scrollbar-color: #5b3c99 #170933;
     }
 
     .genre-all-btn {
       width: 100%;
       text-align: left;
       background: #331666;
-      border: 3px solid var(--border-black);
+      border: 2px solid var(--border-black);
+      border-radius: 4px;
       color: #ffffff;
       font-family: "Courier New", Courier, monospace;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       padding: 8px 10px;
       margin-bottom: 10px;
       cursor: pointer;
@@ -445,12 +477,12 @@
     .genre-section-header {
       font-family: "Courier New", Courier, monospace;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: #c2aef0;
       margin-top: 12px;
       margin-bottom: 6px;
       padding-bottom: 3px;
-      border-bottom: 2px solid rgba(154, 126, 219, 0.25);
+      border-bottom: 1px solid rgba(154, 126, 219, 0.25);
     }
 
     .genre-item-btn {
@@ -462,8 +494,8 @@
       padding: 6px 4px;
       font-family: "Courier New", Courier, monospace;
       font-weight: 700;
-      font-size: 0.9rem;
-      color: #9e84d6;
+      font-size: 0.86rem;
+      color: #b098e6;
       cursor: pointer;
       line-height: 1.3;
     }
@@ -471,7 +503,7 @@
     .genre-item-btn:hover,
     .genre-item-btn.selected {
       color: #ffffff;
-      background: rgba(124, 88, 199, 0.24);
+      background: rgba(124, 88, 199, 0.25);
     }
 
     .standard-modal-box {
@@ -479,7 +511,8 @@
       max-width: 440px;
       max-height: 86vh;
       background-color: var(--purple-modal);
-      border: 7px solid var(--border-black);
+      border: 5px solid var(--border-black);
+      border-radius: 6px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -488,7 +521,7 @@
 
     .modal-header {
       background: var(--purple-bar);
-      border-bottom: 5px solid var(--border-black);
+      border-bottom: 4px solid var(--border-black);
       padding: 10px 12px;
       display: flex;
       align-items: center;
@@ -497,17 +530,18 @@
     }
 
     .modal-title {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       color: #ffffff;
     }
 
     .modal-close-btn {
       background: #14072b;
-      border: 3px solid var(--border-black);
+      border: 2px solid var(--border-black);
+      border-radius: 4px;
       color: #ffffff;
       font-weight: 900;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       padding: 4px 10px;
       cursor: pointer;
     }
@@ -527,16 +561,17 @@
     }
 
     .detail-cover {
-      width: 108px;
+      width: 104px;
       aspect-ratio: 3 / 4.2;
-      border: 4px solid var(--border-black);
+      border: 3px solid var(--border-black);
+      border-radius: 4px;
       object-fit: cover;
       background: #120829;
       flex-shrink: 0;
     }
 
     .detail-meta h3 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       line-height: 1.25;
       margin-bottom: 4px;
       color: #ffffff;
@@ -552,6 +587,7 @@
       display: inline-block;
       background: var(--purple-bar);
       border: 2px solid var(--border-black);
+      border-radius: 4px;
       padding: 3px 8px;
       font-size: 0.74rem;
       font-weight: 700;
@@ -559,11 +595,12 @@
     }
 
     .detail-desc {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       line-height: 1.45;
       color: #ede6ff;
       background: rgba(10, 5, 24, 0.55);
-      border: 3px solid var(--border-black);
+      border: 2px solid var(--border-black);
+      border-radius: 4px;
       padding: 10px;
     }
 
@@ -579,16 +616,16 @@
       justify-content: center;
       text-decoration: none;
       font-weight: 800;
-      font-size: 0.92rem;
-      padding: 11px 12px;
-      border: 4px solid var(--border-black);
+      font-size: 0.9rem;
+      padding: 10px 12px;
+      border: 3px solid var(--border-black);
+      border-radius: 4px;
       color: #ffffff;
       text-align: center;
     }
 
     .store-tiktok {
       background: #14141f;
-      border-color: #000000;
       box-shadow: inset 3px 0 0 #25f4ee, inset -3px 0 0 #fe2c55;
     }
 
@@ -603,11 +640,12 @@
     .store-option-btn {
       width: 100%;
       background: var(--purple-bar);
-      border: 4px solid var(--border-black);
+      border: 3px solid var(--border-black);
+      border-radius: 4px;
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.92rem;
-      padding: 11px;
+      font-size: 0.9rem;
+      padding: 10px;
       cursor: pointer;
       text-align: left;
     }
@@ -632,34 +670,69 @@
     .form-field textarea {
       width: 100%;
       background: #120726;
-      border: 3px solid var(--border-black);
+      border: 2px solid var(--border-black);
+      border-radius: 4px;
       color: #ffffff;
       padding: 8px 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-family: inherit;
     }
 
     .action-btn {
-      background: #3d1a78;
-      border: 3px solid var(--border-black);
+      background: #471f8c;
+      border: 2px solid var(--border-black);
+      border-radius: 4px;
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       padding: 9px 12px;
       cursor: pointer;
     }
 
+    .action-btn.secondary {
+      background: #1d0c3b;
+    }
+
     .comment-card {
       background: #130829;
-      border: 3px solid var(--border-black);
+      border: 2px solid var(--border-black);
+      border-radius: 4px;
       padding: 8px 10px;
       font-size: 0.82rem;
     }
 
     .comment-card strong {
       display: block;
-      color: #cbbaf2;
-      margin-bottom: 2px;
+      color: #d7c7ff;
+      margin-bottom: 3px;
+    }
+
+    .notif-item {
+      background: #14082c;
+      border: 2px solid var(--border-black);
+      border-radius: 4px;
+      padding: 9px 10px;
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+
+    .notif-item.unread {
+      border-left: 4px solid #ff477e;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #ede6ff;
+      cursor: pointer;
+    }
+
+    .check-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: #9e6bff;
     }
   </style>
 </head>
@@ -672,9 +745,15 @@
         </div>
         <div class="brand-title" id="siteTitleText">Paixão Por Páginas</div>
       </div>
-      <button type="button" class="sync-badge" id="syncStatusBtn" title="Atualizar catálogo da planilha" style="display:none;">
-        Planilha conectada
-      </button>
+      <div class="header-actions">
+        <button type="button" class="sync-badge" id="syncStatusBtn" title="Atualizar catálogo da planilha" style="display:none;">
+          Planilha conectada
+        </button>
+        <button type="button" class="profile-chip-btn" id="openReaderProfileBtn" title="Perfil opcional do leitor (notificações e comentários)">
+          <span id="readerProfileLabel">Perfil</span>
+          <span class="notif-dot" id="notifBadgeCount" style="display:none;">0</span>
+        </button>
+      </div>
     </header>
 
     <div class="top-search-row">
@@ -804,7 +883,56 @@
     </div>
   </div>
 
-  <!-- Sugerir Livro -->
+  <!-- Perfil Opcional do Leitor (Notificações e Comentários) -->
+  <div class="modal-backdrop" id="readerProfileBackdrop">
+    <div class="standard-modal-box" role="dialog" aria-modal="true" aria-label="Perfil do Leitor">
+      <div class="modal-header">
+        <span class="modal-title" id="readerModalTitle">Perfil do Leitor (Opcional)</span>
+        <button type="button" class="modal-close-btn" data-close="readerProfileBackdrop">X</button>
+      </div>
+      <div class="modal-body" id="readerProfileBody">
+        <p style="font-size:0.82rem;line-height:1.4;color:#dfd4ff;">
+          O perfil é <strong>opcional</strong>. Você pode navegar livremente sem conta ou criar um perfil rápido para receber avisos de livros/produtos novos e comentar.
+        </p>
+
+        <div class="form-field">
+          <label for="readerNameInput">Nome ou apelido (opcional)</label>
+          <input type="text" id="readerNameInput" placeholder="Ex.: Ana Clara ou @leitora" />
+        </div>
+
+        <div class="form-field">
+          <label for="readerGenrePrefInput">Gênero ou tema favorito para avisos (opcional)</label>
+          <input type="text" id="readerGenrePrefInput" placeholder="Ex.: Fantasia, Romance, Drama..." />
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="readerNotifyBooks" checked />
+          <span>Receber notificações de livros novos no catálogo</span>
+        </label>
+
+        <label class="check-row">
+          <input type="checkbox" id="readerNotifyProducts" checked />
+          <span>Receber notificações de novos produtos e ofertas nas lojas</span>
+        </label>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="action-btn" id="saveReaderProfileBtn">Salvar Perfil</button>
+          <button type="button" class="action-btn secondary" id="clearReaderProfileBtn" style="display:none;">Sair do Perfil</button>
+        </div>
+        <p id="readerProfileFeedback" style="font-size:0.8rem;color:#8ef58e;display:none;"></p>
+
+        <hr style="border:none;border-top:2px solid #030306;margin:2px 0;" />
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <strong style="font-size:0.88rem;color:#ffffff;">Notificações</strong>
+          <button type="button" class="clear-filter-btn" id="markNotifsReadBtn">Marcar lidas</button>
+        </div>
+        <div id="readerNotificationsList" style="display:flex;flex-direction:column;gap:7px;"></div>
+      </div>
+    </div>
+  </div>
+
+    <!-- Sugerir Livro -->
   <div class="modal-backdrop" id="suggestBackdrop">
     <div class="standard-modal-box" role="dialog" aria-modal="true" aria-label="Sugerir leitura">
       <div class="modal-header">
@@ -1286,6 +1414,136 @@
       renderizarLivros();
     });
 
+    function obterPerfilLeitor() {
+      try {
+        return JSON.parse(localStorage.getItem("ppp_reader_profile") || "null");
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function obterNotificacoes() {
+      const perfil = obterPerfilLeitor();
+      const baseNotifs = [
+        {
+          id: "notif-1",
+          tipo: "livro",
+          titulo: "Novo livro no catálogo",
+          texto: "Confira \"A depressão é uma borboleta azul\" de Sabrine Cantele na vitrine."
+        },
+        {
+          id: "notif-2",
+          tipo: "produto",
+          titulo: "Dica de leitura e afiliados",
+          texto: "Toque em qualquer capa para abrir a sinopse e os links oficiais disponíveis."
+        }
+      ];
+
+      return baseNotifs.filter(n => {
+        if (!perfil) return true;
+        if (n.tipo === "livro" && perfil.notifyBooks === false) return false;
+        if (n.tipo === "produto" && perfil.notifyProducts === false) return false;
+        return true;
+      });
+    }
+
+    function atualizarBadgePerfil() {
+      const perfil = obterPerfilLeitor();
+      const labelEl = document.getElementById("readerProfileLabel");
+      const badgeEl = document.getElementById("notifBadgeCount");
+      const lidas = JSON.parse(localStorage.getItem("ppp_notifs_read") || "[]");
+      const notifs = obterNotificacoes();
+      const naoLidas = notifs.filter(n => !lidas.includes(n.id)).length;
+
+      if (perfil && perfil.nome) {
+        labelEl.textContent = perfil.nome.length > 10 ? perfil.nome.slice(0, 10) + "…" : perfil.nome;
+      } else {
+        labelEl.textContent = "Perfil";
+      }
+
+      if (naoLidas > 0) {
+        badgeEl.textContent = String(naoLidas);
+        badgeEl.style.display = "inline-flex";
+      } else {
+        badgeEl.style.display = "none";
+      }
+    }
+
+    function renderizarModalPerfilLeitor() {
+      const perfil = obterPerfilLeitor();
+      document.getElementById("readerNameInput").value = (perfil && perfil.nome) || "";
+      document.getElementById("readerGenrePrefInput").value = (perfil && perfil.generoFav) || "";
+      document.getElementById("readerNotifyBooks").checked = perfil ? perfil.notifyBooks !== false : true;
+      document.getElementById("readerNotifyProducts").checked = perfil ? perfil.notifyProducts !== false : true;
+      document.getElementById("clearReaderProfileBtn").style.display = perfil ? "inline-block" : "none";
+      document.getElementById("readerProfileFeedback").style.display = "none";
+
+      const lidas = JSON.parse(localStorage.getItem("ppp_notifs_read") || "[]");
+      const notifs = obterNotificacoes();
+      const listEl = document.getElementById("readerNotificationsList");
+
+      if (notifs.length === 0) {
+        listEl.innerHTML = `<div class="notif-item">Nenhuma notificação ativa para as suas preferências atuais.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = notifs.map(n => {
+        const isUnread = !lidas.includes(n.id);
+        return `<div class="notif-item ${isUnread ? "unread" : ""}">
+          <strong>${n.titulo}</strong><br />
+          <span>${n.texto}</span>
+        </div>`;
+      }).join("");
+    }
+
+    document.getElementById("openReaderProfileBtn").addEventListener("click", () => {
+      renderizarModalPerfilLeitor();
+      abrirModal("readerProfileBackdrop");
+    });
+
+    document.getElementById("saveReaderProfileBtn").addEventListener("click", () => {
+      const nome = document.getElementById("readerNameInput").value.trim();
+      const generoFav = document.getElementById("readerGenrePrefInput").value.trim();
+      const notifyBooks = document.getElementById("readerNotifyBooks").checked;
+      const notifyProducts = document.getElementById("readerNotifyProducts").checked;
+
+      const novoPerfil = {
+        nome: nome || "Leitor(a)",
+        generoFav,
+        notifyBooks,
+        notifyProducts
+      };
+      localStorage.setItem("ppp_reader_profile", JSON.stringify(novoPerfil));
+
+      const nameField = document.getElementById("commentNameInput");
+      if (nameField && !nameField.value.trim()) {
+        nameField.value = novoPerfil.nome;
+      }
+
+      const fb = document.getElementById("readerProfileFeedback");
+      fb.textContent = "Perfil salvo! Suas preferências de notificação foram atualizadas.";
+      fb.style.display = "block";
+      document.getElementById("clearReaderProfileBtn").style.display = "inline-block";
+      atualizarBadgePerfil();
+      renderizarModalPerfilLeitor();
+    });
+
+    document.getElementById("clearReaderProfileBtn").addEventListener("click", () => {
+      localStorage.removeItem("ppp_reader_profile");
+      const fb = document.getElementById("readerProfileFeedback");
+      fb.textContent = "Perfil removido. Você continua navegando livremente sem perfil.";
+      fb.style.display = "block";
+      atualizarBadgePerfil();
+      renderizarModalPerfilLeitor();
+    });
+
+    document.getElementById("markNotifsReadBtn").addEventListener("click", () => {
+      const todosIds = obterNotificacoes().map(n => n.id);
+      localStorage.setItem("ppp_notifs_read", JSON.stringify(todosIds));
+      atualizarBadgePerfil();
+      renderizarModalPerfilLeitor();
+    });
+
     function carregarComentarios() {
       const lista = document.getElementById("commentsList");
       const salvos = JSON.parse(localStorage.getItem("ppp_comments") || "[]");
@@ -1297,12 +1555,18 @@
     }
 
     document.getElementById("openCommentsBtn").addEventListener("click", () => {
+      const perfil = obterPerfilLeitor();
+      const nameField = document.getElementById("commentNameInput");
+      if (perfil && perfil.nome && !nameField.value.trim()) {
+        nameField.value = perfil.nome;
+      }
       carregarComentarios();
       abrirModal("commentsBackdrop");
     });
 
     document.getElementById("saveCommentBtn").addEventListener("click", () => {
-      const nome = document.getElementById("commentNameInput").value.trim() || "Leitor(a)";
+      const perfil = obterPerfilLeitor();
+      const nome = document.getElementById("commentNameInput").value.trim() || (perfil && perfil.nome) || "Leitor(a)";
       const texto = document.getElementById("commentTextInput").value.trim();
       if (!texto) return;
       const salvos = JSON.parse(localStorage.getItem("ppp_comments") || "[]");
@@ -1311,6 +1575,8 @@
       document.getElementById("commentTextInput").value = "";
       carregarComentarios();
     });
+
+    atualizarBadgePerfil();
 
     document.getElementById("openSuggestBtn").addEventListener("click", () => {
       document.getElementById("suggestFeedback").style.display = "none";
