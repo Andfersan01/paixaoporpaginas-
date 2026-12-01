@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Galeria — Paixão Por Páginas</title>
+  <style>
+    :root {
+      --bg: #05050a;
+      --surface: #0d0d18;
+      --surface-2: #141426;
+      --primary: #0c18b8;
+      --primary-hover: #1727e6;
+      --accent: #2b1256;
+      --accent-light: #6e35d1;
+      --text: #f2f3fa;
+      --muted: #989bb8;
+      --border: rgba(255, 255, 255, 0.1);
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, var(--accent) 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px;
+      background: rgba(13, 13, 24, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      border-color: var(--accent-light);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .grid-form {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent-light);
+    }
+
+    textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .gallery-box {
+      border: 2px dashed rgba(110, 53, 209, 0.55);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: rgba(43, 18, 86, 0.22);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .gallery-box:hover {
+      border-color: #9e6eff;
+      background: rgba(43, 18, 86, 0.38);
+    }
+
+    .cover-preview {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      max-width: 180px;
+      margin: 0 auto 10px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #090912;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .cover-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 540px) {
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #1d1d36;
+    }
+
+    .btn-danger {
+      background: rgba(220, 38, 38, 0.2);
+      border: 1px solid rgba(220, 38, 38, 0.5);
+      color: #fca5a5;
+    }
+
+    .book-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .book-item {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .book-item img {
+      width: 54px;
+      height: 81px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #080810;
+      flex-shrink: 0;
+    }
+
+    .book-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .book-meta h3 {
+      font-size: 1rem;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .book-meta p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-top: 5px;
+      background: rgba(12, 24, 184, 0.25);
+      border: 1px solid rgba(99, 115, 255, 0.4);
+      color: #c7d2fe;
+    }
+
+    .storefront-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 16px;
+    }
+
+    .store-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .store-card img {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      background: #07070e;
+    }
+
+    .store-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .store-body h4 {
+      font-size: 0.95rem;
+    }
+
+    .store-body small {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .links-row a {
+      font-size: 0.75rem;
+      text-decoration: none;
+      color: #fff;
+      background: var(--primary);
+      padding: 5px 9px;
+      border-radius: 6px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #13152b;
+      border: 1px solid var(--accent-light);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.25s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .checkbox-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Paixão Por Páginas — Admin de Capas</h1>
+        <p>Adicione imagens direto da galeria do celular, gerencie livros e exporte o CSV atualizado.</p>
+      </div>
+      <div class="actions" style="margin-top:0;">
+        <button class="btn btn-secondary" onclick="exportCSV()">Exportar CSV</button>
+        <label class="btn btn-secondary" style="margin:0; cursor:pointer;">
+          Importar CSV
+          <input type="file" id="csvInput" accept=".csv" style="display:none;" onchange="importCSV(event)" />
+        </label>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('editor', this)">1. Cadastrar / Editar Livro</button>
+      <button class="tab-btn" onclick="switchTab('catalog', this)">2. Catálogo Salvo (<span id="countBadge">0</span>)</button>
+      <button class="tab-btn" onclick="switchTab('preview', this)">3. Prévia da Vitrine</button>
+    </div>
+
+    <!-- PAINEL EDITOR -->
+    <section id="panel-editor" class="panel active">
+      <div class="card">
+        <form id="bookForm" onsubmit="saveBook(event)">
+          <input type="hidden" id="editIndex" value="-1" />
+          <div class="grid-form">
+            <div>
+              <div class="row-2">
+                <div class="field">
+                  <label for="titulo">Título do Livro *</label>
+                  <input type="text" id="titulo" required placeholder="Ex: A depressão é uma borboleta azul" />
+                </div>
+                <div class="field">
+                  <label for="autor">Autor(a) *</label>
+                  <input type="text" id="autor" required placeholder="Ex: Sabrine Cantele" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="genero">Gênero</label>
+                <input type="text" id="genero" placeholder="Ex: Drama psicológico, Fantasia / Terror" />
+              </div>
+
+              <div class="field">
+                <label for="descricao">Sinopse / Descrição</label>
+                <textarea id="descricao" placeholder="Resumo curto para aparecer no card da vitrine..."></textarea>
+              </div>
+
+              <div class="field">
+                <label for="capaUrl">Link da Capa (preenchido automaticamente ao escolher da galeria ou cole uma URL)</label>
+                <input type="text" id="capaUrl" placeholder="Selecione uma imagem da galeria ou cole https://..." oninput="updatePreviewFromInput()" />
+              </div>
+
+              <div class="row-2">
+                <div class="field">
+                  <label for="tiktokshop">Link TikTok Shop</label>
+                  <input type="url" id="tiktokshop" placeholder="https://vt.tiktok.com/..." />
+                </div>
+                <div class="field">
+                  <label for="amazon">Link Amazon</label>
+                  <input type="url" id="amazon" placeholder="https://amzn.to/..." />
+                </div>
+              </div>
+
+              <div class="row-2">
+                <div class="field">
+                  <label for="mercadolivre">Link Mercado Livre</label>
+                  <input type="url" id="mercadolivre" placeholder="https://mercadolivre.com/..." />
+                </div>
+                <div class="field">
+                  <label for="shopee">Link Shopee</label>
+                  <input type="url" id="shopee" placeholder="https://s.shopee.com.br/..." />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label>Capa da Galeria</label>
+              <div class="gallery-box" onclick="document.getElementById('galleryInput').click()">
+                <div class="cover-preview" id="coverPreview">
+                  <span>Toque para abrir a galeria</span>
+                </div>
+                <strong style="font-size:0.88rem; display:block; margin-bottom:4px;">Escolher foto da galeria</strong>
+                <span style="font-size:0.76rem; color:var(--muted);">JPG, PNG ou WEBP</span>
+                <input type="file" id="galleryInput" accept="image/*" style="display:none;" onchange="handleGalleryImage(event)" />
+              </div>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="compressCheck" checked />
+                Otimizar imagem (leve para CSV/Site)
+              </label>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn" id="submitBtn">Salvar Livro no Catálogo</button>
+            <button type="button" class="btn btn-secondary" onclick="resetForm()">Limpar Campos</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PAINEL CATÁLOGO -->
+    <section id="panel-catalog" class="panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+          <h2 style="font-size:1.1rem;">Livros Cadastrados</h2>
+          <button class="btn btn-secondary" onclick="testAllCovers()">Testar Carregamento das Capas</button>
+        </div>
+        <div id="bookList" class="book-list"></div>
+      </div>
+    </section>
+
+    <!-- PAINEL PRÉVIA -->
+    <section id="panel-preview" class="panel">
+      <div class="card">
+        <h2 style="font-size:1.1rem; margin-bottom:14px;">Pré-visualização da Vitrine (Paixão Por Páginas)</h2>
+        <div id="storefrontGrid" class="storefront-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'paixao_por_paginas_catalogo_v2';
+
+    const DEFAULT_BOOKS = [
+      {
+        titulo: 'A depressão é uma borboleta azul',
+        autor: 'Sabrine Cantele',
+        genero: 'Drama psicológico',
+        capa: 'https://lh3.googleusercontent.com/d/15kbh6VNQO_WJL7ncQXMhZ7gLUZYu1iot',
+        descricao: 'Obra poética e reflexiva de Sabrine Cantele sobre saúde emocional, vulnerabilidade e recomeços.',
+        amazon: '',
+        mercadolivre: '',
+        tiktokshop: 'https://vt.tiktok.com/ZS9PcvxEFEoGc-W9L1Y/',
+        shopee: ''
+      },
+      {
+        titulo: 'Coraline',
+        autor: 'Neil Gaiman',
+        genero: 'Fantasia / Terror',
+        capa: 'https://covers.openlibrary.org/b/isbn/9788551006757-L.jpg',
+        descricao: 'Clássico de fantasia sombria sobre uma garota que descobre uma porta secreta para uma versão alternativa e misteriosa de sua casa.',
+        amazon: '',
+        mercadolivre: 'https://collshp.com/coldcoffee57542?linkId=48045443&view=storefront',
+        tiktokshop: '',
+        shopee: 'https://s.shopee.com.br/114ucnci4u'
+      }
+    ];
+
+    let books = loadBooks();
+
+    function loadBooks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return [...DEFAULT_BOOKS];
+    }
+
+    function persistBooks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+      } catch (e) {
+        showToast('Aviso: armazenamento local cheio. Exporte o CSV para não perder alterações.');
+      }
+      renderAll();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + name).classList.add('active');
+      renderAll();
+    }
+
+    function handleGalleryImage(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const compress = document.getElementById('compressCheck').checked;
+      const reader = new FileReader();
+
+      reader.onload = function(e) {
+        if (!compress) {
+          setCoverData(e.target.result);
+          showToast('Imagem carregada da galeria!');
+          return;
+        }
+
+        const img = new Image();
+        img.onload = function() {
+          const maxW = 480;
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          setCoverData(dataUrl);
+          showToast('Capa otimizada e carregada da galeria!');
+        };
+        img.src = e.target.result;
+      };
+
+      reader.readAsDataURL(file);
+    }
+
+    function setCoverData(src) {
+      document.getElementById('capaUrl').value = src;
+      const preview = document.getElementById('coverPreview');
+      if (src) {
+        preview.innerHTML = `<img src="${src}" alt="Prévia da capa" onerror="this.parentElement.innerHTML='<span>Erro ao carregar imagem</span>'" />`;
+      } else {
+        preview.innerHTML = '<span>Toque para abrir a galeria</span>';
+      }
+    }
+
+    function updatePreviewFromInput() {
+      const val = document.getElementById('capaUrl').value.trim();
+      setCoverData(val);
+    }
+
+    function saveBook(event) {
+      event.preventDefault();
+      const idx = parseInt(document.getElementById('editIndex').value, 10);
+      const book = {
+        titulo: document.getElementById('titulo').value.trim(),
+        autor: document.getElementById('autor').value.trim(),
+        genero: document.getElementById('genero').value.trim(),
+        capa: document.getElementById('capaUrl').value.trim(),
+        descricao: document.getElementById('descricao').value.trim(),
+        amazon: document.getElementById('amazon').value.trim(),
+        mercadolivre: document.getElementById('mercadolivre').value.trim(),
+        tiktokshop: document.getElementById('tiktokshop').value.trim(),
+        shopee: document.getElementById('shopee').value.trim()
+      };
+
+      if (idx >= 0 && idx < books.length) {
+        books[idx] = book;
+        showToast('Livro atualizado com sucesso!');
+      } else {
+        books.unshift(book);
+        showToast('Novo livro adicionado ao catálogo!');
+      }
+
+      resetForm();
+      persistBooks();
+    }
+
+    function editBook(index) {
+      const b = books[index];
+      if (!b) return;
+      document.getElementById('editIndex').value = index;
+      document.getElementById('titulo').value = b.titulo || '';
+      document.getElementById('autor').value = b.autor || '';
+      document.getElementById('genero').value = b.genero || '';
+      document.getElementById('descricao').value = b.descricao || '';
+      document.getElementById('amazon').value = b.amazon || '';
+      document.getElementById('mercadolivre').value = b.mercadolivre || '';
+      document.getElementById('tiktokshop').value = b.tiktokshop || '';
+      document.getElementById('shopee').value = b.shopee || '';
+      setCoverData(b.capa || '');
+      document.getElementById('submitBtn').textContent = 'Atualizar Livro';
+
+      const firstTab = document.querySelectorAll('.tab-btn')[0];
+      switchTab('editor', firstTab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteBook(index) {
+      if (!confirm('Remover "' + books[index].titulo + '" do catálogo?')) return;
+      books.splice(index, 1);
+      persistBooks();
+      showToast('Livro removido.');
+    }
+
+    function resetForm() {
+      document.getElementById('bookForm').reset();
+      document.getElementById('editIndex').value = '-1';
+      document.getElementById('submitBtn').textContent = 'Salvar Livro no Catálogo';
+      setCoverData('');
+    }
+
+    function renderAll() {
+      document.getElementById('countBadge').textContent = books.length;
+      const listEl = document.getElementById('bookList');
+      const gridEl = document.getElementById('storefrontGrid');
+
+      listEl.innerHTML = books.map((b, i) => `
+        <div class="book-item">
+          <img src="${b.capa || ''}" alt="${escapeHtml(b.titulo)}" onerror="this.style.opacity='0.25'" />
+          <div class="book-meta">
+            <h3>${escapeHtml(b.titulo)}</h3>
+            <p>${escapeHtml(b.autor)} ${b.genero ? '• ' + escapeHtml(b.genero) : ''}</p>
+            <span class="badge" id="status-${i}">${b.capa ? (b.capa.startsWith('data:') ? 'Imagem da Galeria (Base64)' : 'Link Externo') : 'Sem Capa'}</span>
+          </div>
+          <div class="actions" style="margin:0;">
+            <button class="btn btn-secondary" style="padding:8px 12px;" onclick="editBook(${i})">Editar / Trocar Capa</button>
+            <button class="btn btn-danger" style="padding:8px 12px;" onclick="deleteBook(${i})">Excluir</button>
+          </div>
+        </div>
+      `).join('');
+
+      gridEl.innerHTML = books.map(b => `
+        <div class="store-card">
+          <img src="${b.capa || ''}" alt="${escapeHtml(b.titulo)}" />
+          <div class="store-body">
+            <h4>${escapeHtml(b.titulo)}</h4>
+            <small>${escapeHtml(b.autor)}</small>
+            <div class="links-row">
+              ${b.tiktokshop ? `<a href="${b.tiktokshop}" target="_blank">TikTok Shop</a>` : ''}
+              ${b.amazon ? `<a href="${b.amazon}" target="_blank">Amazon</a>` : ''}
+              ${b.mercadolivre ? `<a href="${b.mercadolivre}" target="_blank">Mercado Livre</a>` : ''}
+              ${b.shopee ? `<a href="${b.shopee}" target="_blank">Shopee</a>` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function testAllCovers() {
+      books.forEach((b, i) => {
+        const badge = document.getElementById('status-' + i);
+        if (!badge) return;
+        if (!b.capa) {
+          badge.textContent = 'Sem capa definida';
+          return;
+        }
+        const img = new Image();
+        img.onload = () => { badge.textContent = 'Capa OK (' + img.width + 'x' + img.height + ')'; };
+        img.onerror = () => { badge.textContent = 'Falha ao carregar imagem'; };
+        img.src = b.capa;
+      });
+      showToast('Teste de carregamento concluído!');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function csvEscape(val) {
+      const s = String(val || '');
+      if (s.includes(',') || s.includes('"') || s.includes('\n')) {
+        return '"' + s.replace(/"/g, '""') + '"';
+      }
+      return s;
+    }
+
+    function exportCSV() {
+      const headers = ['titulo', 'autor', 'genero', 'capa', 'descricao', 'amazon', 'mercadolivre', 'tiktokshop', 'shopee'];
+      const rows = [headers.join(',')];
+      books.forEach(b => {
+        rows.push(headers.map(h => csvEscape(b[h])).join(','));
+      });
+      const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'catalogo-paixao-por-paginas.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('CSV exportado com sucesso!');
+    }
+
+    function importCSV(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const lines = parseCSV(e.target.result);
+        if (lines.length < 2) {
+          showToast('Arquivo CSV inválido ou vazio.');
+          return;
+        }
+        const headers = lines[0].map(h => h.trim().toLowerCase());
+        const imported = [];
+        for (let i = 1; i < lines.length; i++) {
+          if (!lines[i].some(cell => cell.trim() !== '')) continue;
+          const obj = {};
+          headers.forEach((h, idx) => { obj[h] = (lines[i][idx] || '').trim(); });
+          if (obj.titulo) imported.push(obj);
+        }
+        if (imported.length > 0) {
+          books = imported;
+          persistBooks();
+          showToast(imported.length + ' livros importados do CSV!');
+        }
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cur += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cur += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(cur);
+            cur = '';
+          } else if (ch === '\n' || (ch === '\r' && next === '\n')) {
+            if (ch === '\r') i++;
+            row.push(cur);
+            rows.push(row);
+            row = [];
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+      }
+      if (cur.length > 0 || row.length > 0) {
+        row.push(cur);
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
