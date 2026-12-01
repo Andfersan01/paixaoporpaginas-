@@ -31,6 +31,8 @@
       min-height: 100vh;
       width: 100%;
       overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
     }
 
     header {
@@ -157,7 +159,9 @@
     main {
       padding: 16px;
       max-width: 1100px;
+      width: 100%;
       margin: 0 auto;
+      flex: 1;
     }
 
     .status-bar {
@@ -256,6 +260,25 @@
       border-radius: 6px;
       font-size: 0.8rem;
       font-weight: 600;
+    }
+
+    footer {
+      padding: 16px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      opacity: 0.75;
+    }
+
+    .admin-shortcut {
+      color: var(--text-muted);
+      text-decoration: none;
+      border-bottom: 1px dotted rgba(196, 191, 224, 0.45);
+      padding-bottom: 1px;
+    }
+
+    .admin-shortcut:hover {
+      color: var(--text-main);
     }
 
     .modal-backdrop {
@@ -398,6 +421,10 @@
     <section id="gradeLivros" class="books-grid"></section>
   </main>
 
+  <footer>
+    <span>Paixão Por Páginas</span> • <a href="admin.html" class="admin-shortcut">Administração</a>
+  </footer>
+
   <div id="modalLivro" class="modal-backdrop" onclick="fecharModal()">
     <div class="modal-box" onclick="event.stopPropagation()">
       <button class="modal-close" onclick="fecharModal()">✕</button>
@@ -419,13 +446,12 @@
 
     const CAPA_PLACEHOLDER = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360" viewBox="0 0 240 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%23261447"/><stop offset="100%" stop-color="%23131126"/></linearGradient></defs><rect width="240" height="360" fill="url(%23g)"/><rect x="16" y="16" width="208" height="328" rx="8" fill="none" stroke="%239d6bff" stroke-opacity="0.35" stroke-width="2"/><text x="120" y="175" fill="%23dcd0f8" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">Paixão Por Páginas</text><text x="120" y="198" fill="%23a58cd9" font-family="sans-serif" font-size="12" text-anchor="middle">Capa em breve</text></svg>';
 
-    // Fallback offline com os livros atuais da sua planilha caso a rede bloqueie o fetch
     const LIVROS_RESERVA = [
       {
         titulo: "A depressão é uma borboleta azul",
         autor: "Sabrine Cantele",
         genero: "Drama psicológico",
-        capa: "95568.jpg",
+        capa: "https://images-na.ssl-images-amazon.com/images/P/8542220536.01.LZZZZZZZ.jpg",
         descricao: "Obra poética e reflexiva de Sabrine Cantele sobre saúde emocional, vulnerabilidade e recomeços.",
         amazon: "",
         mercadolivre: "",
@@ -436,11 +462,11 @@
         titulo: "Coraline",
         autor: "Neil Gaiman",
         genero: "Fantasia / Terror",
-        capa: "",
+        capa: "https://covers.openlibrary.org/b/isbn/9788551006757-L.jpg",
         descricao: "Clássico de fantasia sombria sobre uma garota que descobre uma porta secreta para uma versão alternativa e misteriosa de sua casa.",
         amazon: "",
         mercadolivre: "",
-        tiktokshop: "",
+        tiktokshop: "https://collshp.com/coldcoffee57542?linkId=48045443&view=storefront",
         shopee: "https://s.shopee.com.br/114ucnci4u"
       }
     ];
@@ -481,8 +507,7 @@
     }
 
     function parseCSV(texto) {
-      const linhas = texto.split(/?
-/).filter(l => l.trim() !== "");
+      const linhas = texto.split(/\r?\n/).filter(l => l.trim() !== "");
       if (linhas.length < 2) return [];
       const cabecalhos = parseCSVLinha(linhas[0]).map(h => normalizarTexto(h));
 
