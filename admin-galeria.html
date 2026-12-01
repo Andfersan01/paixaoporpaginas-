@@ -417,20 +417,16 @@
   <div id="lockScreen" class="lock-screen">
     <h1>Acesso Restrito — Admin</h1>
     <p>
-      Área exclusiva de gerenciamento do catálogo <strong>Paixão Por Páginas</strong>.
-      No primeiro acesso, crie sua chave/senha local neste navegador (ou valide a senha configurada).
+      Área exclusiva do proprietário do catálogo <strong>Paixão Por Páginas</strong>.
+      Digite sua senha de administrador para liberar o painel.
     </p>
     <form id="authForm" onsubmit="handleAuth(event)">
       <div class="field">
-        <label for="pinInput" id="pinLabel">Crie sua senha de administrador</label>
-        <input type="password" id="pinInput" required minlength="4" placeholder="Mínimo 4 caracteres" autocomplete="current-password" />
-      </div>
-      <div class="field" id="confirmPinField" style="display:none;">
-        <label for="confirmPinInput">Confirme a senha</label>
-        <input type="password" id="confirmPinInput" minlength="4" placeholder="Repita a senha" autocomplete="new-password" />
+        <label for="pinInput">Senha de administrador</label>
+        <input type="password" id="pinInput" required placeholder="Digite sua senha" autocomplete="current-password" />
       </div>
       <div class="actions">
-        <button type="submit" class="btn" id="authSubmitBtn">Definir Senha e Entrar</button>
+        <button type="submit" class="btn">Entrar no Admin</button>
         <a href="./index.html" class="btn btn-secondary">Voltar para a Vitrine</a>
       </div>
       <div id="lockError" class="lock-error"></div>
@@ -451,8 +447,7 @@
           Importar CSV
           <input type="file" id="csvInput" accept=".csv" style="display:none;" onchange="importCSV(event)" />
         </label>
-        <button class="btn btn-secondary" type="button" onclick="resetAdminPin()">Trocar Senha</button>
-        <button class="btn btn-danger" type="button" onclick="lockAdmin()">Sair</button>
+        <button class="btn btn-danger" type="button" onclick="lockAdmin()">Bloquear / Sair</button>
       </div>
     </header>
 
@@ -564,8 +559,15 @@
 
   <script>
     const STORAGE_KEY = 'paixao_por_paginas_catalogo_v2';
-    const AUTH_HASH_KEY = 'paixao_por_paginas_admin_hash_v1';
-    const SESSION_KEY = 'paixao_por_paginas_admin_session_v1';
+    // Hash SHA-256 exclusivo da senha do proprietário
+    const OWNER_PASSWORD_HASH = '53ca0b6a0be823ed7bf1aed3ddc287ad6ceec480bd64bdc49f32bf2384b0f489';
+    const SESSION_KEY = 'paixao_por_paginas_admin_session_v2';
+
+    // Remove qualquer senha antiga que tenha sido salva no navegador
+    try {
+      localStorage.removeItem('paixao_por_paginas_admin_hash_v1');
+      sessionStorage.removeItem('paixao_por_paginas_admin_session_v1');
+    } catch (e) {}
 
     async function sha256Hex(text) {
       const encoder = new TextEncoder();
@@ -575,58 +577,25 @@
       return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
-    function setupAuthUI() {
-      const savedHash = localStorage.getItem(AUTH_HASH_KEY);
-      const label = document.getElementById('pinLabel');
-      const confirmField = document.getElementById('confirmPinField');
-      const confirmInput = document.getElementById('confirmPinInput');
-      const submitBtn = document.getElementById('authSubmitBtn');
-
-      if (!savedHash) {
-        label.textContent = 'Crie sua senha de administrador (salva apenas neste navegador)';
-        confirmField.style.display = 'block';
-        confirmInput.required = true;
-        submitBtn.textContent = 'Salvar Senha e Entrar';
-      } else {
-        label.textContent = 'Digite sua senha de administrador';
-        confirmField.style.display = 'none';
-        confirmInput.required = false;
-        submitBtn.textContent = 'Entrar no Admin';
-      }
-    }
-
     async function handleAuth(event) {
       event.preventDefault();
       const pin = document.getElementById('pinInput').value;
       const errEl = document.getElementById('lockError');
       errEl.textContent = '';
 
-      if (pin.length < 4) {
-        errEl.textContent = 'Use pelo menos 4 caracteres.';
-        return;
-      }
-
-      const savedHash = localStorage.getItem(AUTH_HASH_KEY);
-      if (!savedHash) {
-        const confirmPin = document.getElementById('confirmPinInput').value;
-        if (pin !== confirmPin) {
-          errEl.textContent = 'As senhas não coincidem.';
-          return;
-        }
-        const hash = await sha256Hex(pin);
-        localStorage.setItem(AUTH_HASH_KEY, hash);
-        sessionStorage.setItem(SESSION_KEY, '1');
-        unlockAdmin();
-        showToast('Senha de administrador criada!');
+      if (!pin) {
+        errEl.textContent = 'Digite a senha de administrador.';
         return;
       }
 
       const inputHash = await sha256Hex(pin);
-      if (inputHash === savedHash) {
-        sessionStorage.setItem(SESSION_KEY, '1');
+      if (inputHash === OWNER_PASSWORD_HASH) {
+        sessionStorage.setItem(SESSION_KEY, OWNER_PASSWORD_HASH);
         unlockAdmin();
       } else {
-        errEl.textContent = 'Senha incorreta.';
+        sessionStorage.removeItem(SESSION_KEY);
+        errEl.textContent = 'Senha incorreta. Acesso bloqueado.';
+        document.getElementById('pinInput').value = '';
       }
     }
 
@@ -634,7 +603,6 @@
       document.getElementById('lockScreen').style.display = 'none';
       document.getElementById('adminApp').style.display = 'block';
       document.getElementById('pinInput').value = '';
-      document.getElementById('confirmPinInput').value = '';
       renderAll();
     }
 
@@ -642,25 +610,7 @@
       sessionStorage.removeItem(SESSION_KEY);
       document.getElementById('adminApp').style.display = 'none';
       document.getElementById('lockScreen').style.display = 'block';
-      setupAuthUI();
-      showToast('Sessão bloqueada.');
-    }
-
-    async function resetAdminPin() {
-      const currentPin = prompt('Digite sua senha atual para alterar:');
-      if (!currentPin) return;
-      const savedHash = localStorage.getItem(AUTH_HASH_KEY);
-      if (savedHash && (await sha256Hex(currentPin)) !== savedHash) {
-        showToast('Senha atual incorreta.');
-        return;
-      }
-      const newPin = prompt('Digite a nova senha (mínimo 4 caracteres):');
-      if (!newPin || newPin.length < 4) {
-        showToast('Nova senha inválida (mínimo 4 caracteres).');
-        return;
-      }
-      localStorage.setItem(AUTH_HASH_KEY, await sha256Hex(newPin));
-      showToast('Senha atualizada com sucesso!');
+      showToast('Painel bloqueado.');
     }
 
     const DEFAULT_BOOKS = [
@@ -776,6 +726,10 @@
 
     function saveBook(event) {
       event.preventDefault();
+      if (sessionStorage.getItem(SESSION_KEY) !== OWNER_PASSWORD_HASH) {
+        lockAdmin();
+        return;
+      }
       const idx = parseInt(document.getElementById('editIndex').value, 10);
       const book = {
         titulo: document.getElementById('titulo').value.trim(),
@@ -988,8 +942,7 @@
       return rows;
     }
 
-    setupAuthUI();
-    if (sessionStorage.getItem(SESSION_KEY) === '1' && localStorage.getItem(AUTH_HASH_KEY)) {
+    if (sessionStorage.getItem(SESSION_KEY) === OWNER_PASSWORD_HASH) {
       unlockAdmin();
     }
   </script>
