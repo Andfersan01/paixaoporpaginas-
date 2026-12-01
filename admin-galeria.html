@@ -438,10 +438,11 @@
     <header>
       <div>
         <h1>Paixão Por Páginas — Admin de Capas</h1>
-        <p>Adicione imagens direto da galeria do celular, gerencie livros e exporte o CSV atualizado.</p>
+        <p>Puxe livros da planilha, troque capas da galeria do celular e exporte o CSV atualizado.</p>
       </div>
       <div class="actions" style="margin-top:0;">
         <a href="./index.html" class="btn btn-secondary">Ver Vitrine</a>
+        <button class="btn" type="button" onclick="syncFromGoogleSheet(true)">Puxar da Planilha</button>
         <button class="btn btn-secondary" type="button" onclick="exportCSV()">Exportar CSV</button>
         <label class="btn btn-secondary" style="margin:0; cursor:pointer;">
           Importar CSV
@@ -559,11 +560,11 @@
 
   <script>
     const STORAGE_KEY = 'paixao_por_paginas_catalogo_v2';
+    const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/15jM0zGeajXyB9kPUW_SgINYgHQ89GtgWK49727l05n8/export?format=csv&gid=0';
     // Hash SHA-256 exclusivo da senha do proprietário
     const OWNER_PASSWORD_HASH = '53ca0b6a0be823ed7bf1aed3ddc287ad6ceec480bd64bdc49f32bf2384b0f489';
     const SESSION_KEY = 'paixao_por_paginas_admin_session_v2';
 
-    // Remove qualquer senha antiga que tenha sido salva no navegador
     try {
       localStorage.removeItem('paixao_por_paginas_admin_hash_v1');
       sessionStorage.removeItem('paixao_por_paginas_admin_session_v1');
@@ -591,7 +592,7 @@
       const inputHash = await sha256Hex(pin);
       if (inputHash === OWNER_PASSWORD_HASH) {
         sessionStorage.setItem(SESSION_KEY, OWNER_PASSWORD_HASH);
-        unlockAdmin();
+        await unlockAdmin();
       } else {
         sessionStorage.removeItem(SESSION_KEY);
         errEl.textContent = 'Senha incorreta. Acesso bloqueado.';
@@ -599,11 +600,14 @@
       }
     }
 
-    function unlockAdmin() {
+    async function unlockAdmin() {
       document.getElementById('lockScreen').style.display = 'none';
       document.getElementById('adminApp').style.display = 'block';
       document.getElementById('pinInput').value = '';
       renderAll();
+      if (!localStorage.getItem(STORAGE_KEY)) {
+        await syncFromGoogleSheet(false);
+      }
     }
 
     function lockAdmin() {
@@ -635,10 +639,35 @@
         mercadolivre: 'https://collshp.com/coldcoffee57542?linkId=48045443&view=storefront',
         tiktokshop: '',
         shopee: 'https://s.shopee.com.br/114ucnci4u'
+      },
+      {
+        titulo: 'O cara que estou a fim não é um cara?! - Volume 1',
+        autor: 'Sumiko Arai',
+        genero: 'Romance / Mangá Yuri',
+        capa: 'https://lh3.googleusercontent.com/d/1xYTPK4o9CwV1hHno80An147CZf9FMXsy',
+        descricao: 'Mangá de Sumiko Arai sobre Aya Osawa, uma colegial popular que se apaixona por um misterioso atendente de loja de CDs, sem saber que na verdade ele é Mitsuki Koga, sua colega de classe discreta.',
+        amazon: '',
+        mercadolivre: 'https://meli.la/1h1rKrx',
+        tiktokshop: '',
+        shopee: ''
       }
     ];
 
     let books = loadBooks();
+
+    function normalizeDriveImageUrl(url) {
+      const trimmed = String(url || '').trim();
+      if (!trimmed) return '';
+      const fileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i);
+      if (fileMatch && fileMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${fileMatch[1]}`;
+      }
+      const openMatch = trimmed.match(/drive\.google\.com\/open\?id=([^&#]+)/i);
+      if (openMatch && openMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${openMatch[1]}`;
+      }
+      return trimmed;
+    }
 
     function loadBooks() {
       try {
@@ -658,6 +687,44 @@
         showToast('Aviso: armazenamento local cheio. Exporte o CSV para não perder alterações.');
       }
       renderAll();
+    }
+
+    async function syncFromGoogleSheet(notify = true) {
+      if (!SHEET_CSV_URL) return;
+      try {
+        const url = `${SHEET_CSV_URL}&t=${Date.now()}`;
+        const resp = await fetch(url, { cache: 'no-store' });
+        if (!resp.ok) {
+          if (notify) showToast('Não foi possível acessar a planilha. Confira se ela está pública para leitura.');
+          return;
+        }
+        const csvText = await resp.text();
+        if (!csvText || csvText.trim().startsWith('<!DOCTYPE')) {
+          if (notify) showToast('A planilha ainda está privada. Ative "Qualquer pessoa com o link" no Google Sheets.');
+          return;
+        }
+        const lines = parseCSV(csvText);
+        if (lines.length < 2) {
+          if (notify) showToast('A planilha está vazia.');
+          return;
+        }
+        const headers = lines[0].map(h => h.trim().toLowerCase());
+        const imported = [];
+        for (let i = 1; i < lines.length; i++) {
+          if (!lines[i].some(cell => cell.trim() !== '')) continue;
+          const obj = {};
+          headers.forEach((h, idx) => { obj[h] = (lines[i][idx] || '').trim(); });
+          if (obj.capa) obj.capa = normalizeDriveImageUrl(obj.capa);
+          if (obj.titulo) imported.push(obj);
+        }
+        if (imported.length > 0) {
+          books = imported;
+          persistBooks();
+          if (notify) showToast(imported.length + ' livros puxados da planilha!');
+        }
+      } catch (e) {
+        if (notify) showToast('Erro de conexão ao buscar a planilha.');
+      }
     }
 
     function showToast(msg) {
@@ -710,10 +777,11 @@
     }
 
     function setCoverData(src) {
-      document.getElementById('capaUrl').value = src;
+      const normalized = normalizeDriveImageUrl(src);
+      document.getElementById('capaUrl').value = normalized;
       const preview = document.getElementById('coverPreview');
-      if (src) {
-        preview.innerHTML = `<img src="${src}" alt="Prévia da capa" onerror="this.parentElement.innerHTML='<span>Erro ao carregar imagem</span>'" />`;
+      if (normalized) {
+        preview.innerHTML = `<img src="${normalized}" alt="Prévia da capa" onerror="this.parentElement.innerHTML='<span>Erro ao carregar imagem</span>'" />`;
       } else {
         preview.innerHTML = '<span>Toque para abrir a galeria</span>';
       }
@@ -735,7 +803,7 @@
         titulo: document.getElementById('titulo').value.trim(),
         autor: document.getElementById('autor').value.trim(),
         genero: document.getElementById('genero').value.trim(),
-        capa: document.getElementById('capaUrl').value.trim(),
+        capa: normalizeDriveImageUrl(document.getElementById('capaUrl').value.trim()),
         descricao: document.getElementById('descricao').value.trim(),
         amazon: document.getElementById('amazon').value.trim(),
         mercadolivre: document.getElementById('mercadolivre').value.trim(),
@@ -890,6 +958,7 @@
           if (!lines[i].some(cell => cell.trim() !== '')) continue;
           const obj = {};
           headers.forEach((h, idx) => { obj[h] = (lines[i][idx] || '').trim(); });
+          if (obj.capa) obj.capa = normalizeDriveImageUrl(obj.capa);
           if (obj.titulo) imported.push(obj);
         }
         if (imported.length > 0) {
