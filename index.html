@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paixão Por Páginas</title>
+  <style>
+    :root {
+      --bg-dark: #131126;
+      --bg-main: #232a4d;
+      --header-bg: #261447;
+      --accent: #3d1e6d;
+      --accent-hover: #532b91;
+      --highlight: #9d6bff;
+      --text-main: #ffffff;
+      --text-muted: #c4bfe0;
+      --card-bg: #1b1836;
+      --border-subtle: rgba(157, 107, 255, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    header {
+      background-color: var(--header-bg);
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #7b42f6, #b06ab3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: #ffffff;
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .header-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-header {
+      background-color: var(--accent);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-header:active {
+      background-color: var(--accent-hover);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      flex: 1;
+      background-color: var(--accent);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 10px 14px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .search-btn {
+      background-color: var(--accent);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      width: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .filters-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filter-select {
+      flex: 1;
+      background-color: var(--accent);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 9px 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      appearance: none;
+      cursor: pointer;
+    }
+
+    main {
+      padding: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .status-bar {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sync-pill {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background-color: rgba(157, 107, 255, 0.18);
+      border: 1px solid var(--border-subtle);
+      color: #dfd4ff;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .books-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .books-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .book-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .book-card:active {
+      transform: scale(0.98);
+    }
+
+    .book-cover {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      background-color: #16132e;
+    }
+
+    .book-info {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .book-genre {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--highlight);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .book-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .book-author {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .book-cta {
+      background-color: var(--accent);
+      color: var(--text-main);
+      text-align: center;
+      padding: 7px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 8, 22, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--accent);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .modal-header {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .modal-cover {
+      width: 90px;
+      height: 135px;
+      object-fit: cover;
+      border-radius: 6px;
+      flex-shrink: 0;
+      background-color: #16132e;
+    }
+
+    .modal-synopsis {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .store-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .store-btn {
+      display: block;
+      text-align: center;
+      padding: 11px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+
+    .store-amazon { background-color: #d97706; }
+    .store-ml { background-color: #2563eb; }
+    .store-tiktok { background-color: #db2777; }
+    .store-shopee { background-color: #ea580c; }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-bar">
+      <a href="#" class="brand" onclick="resetarFiltros(); return false;">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="brand-title">Paixão Por Páginas</span>
+      </a>
+      <div class="header-btns">
+        <button class="btn-header" onclick="iniciarCatalogo(true)" title="Atualizar planilha">↻</button>
+        <button class="btn-header" onclick="abrirPerfil()">Perfil</button>
+      </div>
+    </div>
+
+    <div class="search-row">
+      <input type="text" id="campoBusca" class="search-input" placeholder="Buscar" oninput="filtrarLivros()">
+      <button class="search-btn" onclick="filtrarLivros()" aria-label="Pesquisar">
+        🔍
+      </button>
+    </div>
+
+    <div class="filters-row">
+      <select id="filtroGenero" class="filter-select" onchange="filtrarLivros()">
+        <option value="">Gêneros (Todos)</option>
+      </select>
+      <select id="filtroLoja" class="filter-select" onchange="filtrarLivros()">
+        <option value="">Lojas (Todas)</option>
+        <option value="amazon">Amazon</option>
+        <option value="mercadolivre">Mercado Livre</option>
+        <option value="tiktokshop">TikTok Shop</option>
+        <option value="shopee">Shopee</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <div class="status-bar">
+      <span id="contadorLivros">Carregando catálogo...</span>
+      <span id="statusPlanilha" class="sync-pill">Conectando...</span>
+    </div>
+    <section id="gradeLivros" class="books-grid"></section>
+  </main>
+
+  <div id="modalLivro" class="modal-backdrop" onclick="fecharModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="fecharModal()">✕</button>
+      <div class="modal-header">
+        <img id="modalCapa" class="modal-cover" src="" alt="">
+        <div>
+          <div id="modalGenero" class="book-genre"></div>
+          <h2 id="modalTitulo" style="font-size:1.1rem; margin-bottom:4px;"></h2>
+          <p id="modalAutor" style="font-size:0.85rem; color:var(--text-muted);"></p>
+        </div>
+      </div>
+      <p id="modalSinopse" class="modal-synopsis"></p>
+      <div id="modalLojas" class="store-links"></div>
+    </div>
+  </div>
+
+  <script>
+    const GOOGLE_SHEETS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR6YEb2NDWlwBg6ZTioFi2uO-_CQY0J6dHCXMU3GXjlarCCPOzev7VHkPuGGt1x2uduUjnnUL4cLUch/pub?output=csv";
+
+    const CAPA_PLACEHOLDER = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360" viewBox="0 0 240 360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="%23261447"/><stop offset="100%" stop-color="%23131126"/></linearGradient></defs><rect width="240" height="360" fill="url(%23g)"/><rect x="16" y="16" width="208" height="328" rx="8" fill="none" stroke="%239d6bff" stroke-opacity="0.35" stroke-width="2"/><text x="120" y="175" fill="%23dcd0f8" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">Paixão Por Páginas</text><text x="120" y="198" fill="%23a58cd9" font-family="sans-serif" font-size="12" text-anchor="middle">Capa em breve</text></svg>';
+
+    // Fallback offline com os livros atuais da sua planilha caso a rede bloqueie o fetch
+    const LIVROS_RESERVA = [
+      {
+        titulo: "A depressão é uma borboleta azul",
+        autor: "Sabrine Cantele",
+        genero: "Drama psicológico",
+        capa: "95568.jpg",
+        descricao: "Obra poética e reflexiva de Sabrine Cantele sobre saúde emocional, vulnerabilidade e recomeços.",
+        amazon: "",
+        mercadolivre: "",
+        tiktokshop: "https://vt.tiktok.com/ZS9PcvxEFEoGc-W9L1Y/",
+        shopee: ""
+      },
+      {
+        titulo: "Coraline",
+        autor: "Neil Gaiman",
+        genero: "Fantasia / Terror",
+        capa: "",
+        descricao: "Clássico de fantasia sombria sobre uma garota que descobre uma porta secreta para uma versão alternativa e misteriosa de sua casa.",
+        amazon: "",
+        mercadolivre: "",
+        tiktokshop: "",
+        shopee: "https://s.shopee.com.br/114ucnci4u"
+      }
+    ];
+
+    let catalogo = [];
+
+    function normalizarTexto(str) {
+      return (str || "")
+        .toString()
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function parseCSVLinha(linha) {
+      const resultado = [];
+      let atual = "";
+      let emAspas = false;
+      for (let i = 0; i < linha.length; i++) {
+        const char = linha[i];
+        if (char === '"') {
+          if (emAspas && linha[i + 1] === '"') {
+            atual += '"';
+            i++;
+          } else {
+            emAspas = !emAspas;
+          }
+        } else if (char === "," && !emAspas) {
+          resultado.push(atual.trim());
+          atual = "";
+        } else {
+          atual += char;
+        }
+      }
+      resultado.push(atual.trim());
+      return resultado;
+    }
+
+    function parseCSV(texto) {
+      const linhas = texto.split(/?
+/).filter(l => l.trim() !== "");
+      if (linhas.length < 2) return [];
+      const cabecalhos = parseCSVLinha(linhas[0]).map(h => normalizarTexto(h));
+
+      return linhas.slice(1).map(linha => {
+        const valores = parseCSVLinha(linha);
+        const item = {};
+        cabecalhos.forEach((col, i) => {
+          item[col] = valores[i] || "";
+        });
+        return {
+          titulo: item.titulo || item.nome || "Sem título",
+          autor: item.autor || "",
+          genero: item.genero || "Geral",
+          capa: item.capa || item.imagem || "",
+          descricao: item.descricao || item.sinopse || "",
+          amazon: item.amazon || "",
+          mercadolivre: item.mercadolivre || item.ml || "",
+          tiktokshop: item.tiktokshop || item.tiktok || "",
+          shopee: item.shopee || ""
+        };
+      }).filter(l => l.titulo && l.titulo !== "Sem título");
+    }
+
+    async function iniciarCatalogo(forcarAtualizacao = false) {
+      const statusEl = document.getElementById("statusPlanilha");
+      statusEl.textContent = "Sincronizando...";
+
+      try {
+        const url = forcarAtualizacao
+          ? `${GOOGLE_SHEETS_CSV_URL}&t=${Date.now()}`
+          : GOOGLE_SHEETS_CSV_URL;
+        const resp = await fetch(url, { cache: "no-store" });
+        if (!resp.ok) throw new Error("Falha HTTP");
+        const csv = await resp.text();
+        const dados = parseCSV(csv);
+
+        if (dados.length > 0) {
+          catalogo = dados;
+          statusEl.textContent = "Planilha online";
+        } else {
+          catalogo = LIVROS_RESERVA;
+          statusEl.textContent = "Catálogo local";
+        }
+      } catch (e) {
+        catalogo = LIVROS_RESERVA;
+        statusEl.textContent = "Modo offline";
+      }
+
+      popularGeneros();
+      filtrarLivros();
+    }
+
+    function popularGeneros() {
+      const select = document.getElementById("filtroGenero");
+      const valorAtual = select.value;
+      const generos = [...new Set(catalogo.map(l => l.genero).filter(Boolean))].sort();
+      select.innerHTML = '<option value="">Gêneros (Todos)</option>';
+      generos.forEach(g => {
+        const opt = document.createElement("option");
+        opt.value = g;
+        opt.textContent = g;
+        select.appendChild(opt);
+      });
+      if (generos.includes(valorAtual)) select.value = valorAtual;
+    }
+
+    function renderizarLivros(lista) {
+      const grade = document.getElementById("gradeLivros");
+      const contador = document.getElementById("contadorLivros");
+      contador.textContent = `${lista.length} ${lista.length === 1 ? "livro encontrado" : "livros encontrados"}`;
+
+      if (!lista.length) {
+        grade.innerHTML = '<div class="empty-state">Nenhum livro encontrado para este filtro.</div>';
+        return;
+      }
+
+      grade.innerHTML = lista.map((livro, idx) => {
+        const srcCapa = livro.capa ? livro.capa : CAPA_PLACEHOLDER;
+        return `
+          <article class="book-card" onclick="abrirModal(${idx})">
+            <img class="book-cover" src="${srcCapa}" alt="${livro.titulo}" onerror="this.onerror=null;this.src='${CAPA_PLACEHOLDER}'">
+            <div class="book-info">
+              <div>
+                <div class="book-genre">${livro.genero}</div>
+                <h3 class="book-title">${livro.titulo}</h3>
+                <p class="book-author">${livro.autor}</p>
+              </div>
+              <div class="book-cta">Ver ofertas</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      window._listaAtual = lista;
+    }
+
+    function filtrarLivros() {
+      const termo = normalizarTexto(document.getElementById("campoBusca").value);
+      const genero = document.getElementById("filtroGenero").value;
+      const loja = document.getElementById("filtroLoja").value;
+
+      const filtrados = catalogo.filter(livro => {
+        const bateBusca = !termo ||
+          normalizarTexto(livro.titulo).includes(termo) ||
+          normalizarTexto(livro.autor).includes(termo) ||
+          normalizarTexto(livro.genero).includes(termo);
+        const bateGenero = !genero || livro.genero === genero;
+        const bateLoja = !loja || Boolean(livro[loja]);
+        return bateBusca && bateGenero && bateLoja;
+      });
+
+      renderizarLivros(filtrados);
+    }
+
+    function resetarFiltros() {
+      document.getElementById("campoBusca").value = "";
+      document.getElementById("filtroGenero").value = "";
+      document.getElementById("filtroLoja").value = "";
+      renderizarLivros(catalogo);
+    }
+
+    function abrirModal(index) {
+      const livro = (window._listaAtual || catalogo)[index];
+      if (!livro) return;
+
+      const modalCapa = document.getElementById("modalCapa");
+      modalCapa.onerror = function() { this.onerror = null; this.src = CAPA_PLACEHOLDER; };
+      modalCapa.src = livro.capa ? livro.capa : CAPA_PLACEHOLDER;
+
+      document.getElementById("modalGenero").textContent = livro.genero;
+      document.getElementById("modalTitulo").textContent = livro.titulo;
+      document.getElementById("modalAutor").textContent = livro.autor;
+      document.getElementById("modalSinopse").textContent = livro.descricao || "Sinopse não informada.";
+
+      const lojasDiv = document.getElementById("modalLojas");
+      let botoes = "";
+      if (livro.amazon) {
+        botoes += `<a href="${livro.amazon}" target="_blank" rel="noopener noreferrer" class="store-btn store-amazon">Comprar na Amazon</a>`;
+      }
+      if (livro.mercadolivre) {
+        botoes += `<a href="${livro.mercadolivre}" target="_blank" rel="noopener noreferrer" class="store-btn store-ml">Comprar no Mercado Livre</a>`;
+      }
+      if (livro.tiktokshop) {
+        botoes += `<a href="${livro.tiktokshop}" target="_blank" rel="noopener noreferrer" class="store-btn store-tiktok">Comprar no TikTok Shop</a>`;
+      }
+      if (livro.shopee) {
+        botoes += `<a href="${livro.shopee}" target="_blank" rel="noopener noreferrer" class="store-btn store-shopee">Comprar na Shopee</a>`;
+      }
+      lojasDiv.innerHTML = botoes || '<p style="font-size:0.85rem; color:var(--text-muted);">Nenhum link cadastrado.</p>';
+
+      document.getElementById("modalLivro").classList.add("open");
+    }
+
+    function fecharModal() {
+      document.getElementById("modalLivro").classList.remove("open");
+    }
+
+    function abrirPerfil() {
+      alert("Paixão Por Páginas — Curadoria oficial de livros por dr Andy lee.");
+    }
+
+    iniciarCatalogo();
+  </script>
+</body>
+</html>
