@@ -276,7 +276,7 @@
         placeholder="Buscar por título, autor ou gênero..."
         oninput="renderStorefront()"
       />
-      <span class="status-pill" id="sourceStatus">Carregando catálogo...</span>
+      <span class="status-pill" id="sourceStatus">Carregando...</span>
     </div>
 
     <main id="catalogGrid" class="catalog-grid"></main>
@@ -324,6 +324,20 @@
     ];
 
     let currentBooks = [];
+
+    function formatBookCount(count) {
+      const n = Number(count) || 0;
+      return `${n} ${n === 1 ? 'livro' : 'livros'}`;
+    }
+
+    function sortBooksAlphabetically(list) {
+      return [...list].sort((a, b) =>
+        String(a.titulo || '').trim().localeCompare(String(b.titulo || '').trim(), 'pt-BR', {
+          sensitivity: 'base',
+          numeric: true
+        })
+      );
+    }
 
     function readLocalCatalog() {
       try {
@@ -373,14 +387,14 @@
     }
 
     async function syncCatalog(forceRefresh = false) {
-      setStatus('Sincronizando planilha...');
+      setStatus('Sincronizando...');
 
       // 1. Tenta ler sempre a planilha CSV ao vivo primeiro
       const sheetBooks = await fetchSheetCSV(forceRefresh);
       if (sheetBooks) {
-        currentBooks = sheetBooks;
-        saveLocalCatalog(sheetBooks);
-        setStatus(`Planilha sincronizada (${sheetBooks.length} livros)`);
+        currentBooks = sortBooksAlphabetically(sheetBooks);
+        saveLocalCatalog(currentBooks);
+        setStatus(formatBookCount(currentBooks.length));
         renderStorefront();
         return;
       }
@@ -388,15 +402,15 @@
       // 2. Se a planilha estiver privada ou offline, usa os dados locais salvos
       const localData = readLocalCatalog();
       if (localData) {
-        currentBooks = localData;
-        setStatus(`Catálogo local (${localData.length} livros)`);
+        currentBooks = sortBooksAlphabetically(localData);
+        setStatus(formatBookCount(currentBooks.length));
         renderStorefront();
         return;
       }
 
       // 3. Fallback garantido com os livros já cadastrados
-      currentBooks = [...FALLBACK_BOOKS];
-      setStatus(`Catálogo atualizado (${currentBooks.length} livros)`);
+      currentBooks = sortBooksAlphabetically(FALLBACK_BOOKS);
+      setStatus(formatBookCount(currentBooks.length));
       renderStorefront();
     }
 
@@ -430,7 +444,7 @@
       const grid = document.getElementById('catalogGrid');
       const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
 
-      const filtered = currentBooks.filter(book => {
+      const filtered = sortBooksAlphabetically(currentBooks).filter(book => {
         if (!query) return true;
         const hay = `${book.titulo || ''} ${book.autor || ''} ${book.genero || ''}`.toLowerCase();
         return hay.includes(query);
