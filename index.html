@@ -32,6 +32,10 @@
       padding: 18px 16px 40px;
     }
 
+    body.modal-open {
+      overflow: hidden;
+    }
+
     .wrap {
       max-width: 1080px;
       margin: 0 auto;
@@ -146,12 +150,18 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      cursor: pointer;
       transition: transform 0.2s, border-color 0.2s;
     }
 
     .book-card:hover {
       transform: translateY(-3px);
       border-color: rgba(124, 77, 255, 0.55);
+    }
+
+    .book-card:focus-visible {
+      outline: 2px solid var(--accent-light);
+      outline-offset: 2px;
     }
 
     .cover-wrap {
@@ -254,6 +264,148 @@
       border-radius: 16px;
       color: var(--muted);
     }
+
+    /* Visualização expandida / tela cheia da obra */
+    .book-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(4, 4, 10, 0.94);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .book-modal.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid rgba(124, 77, 255, 0.45);
+      border-radius: 20px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: minmax(220px, 300px) 1fr;
+      gap: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      margin-left: auto;
+      grid-column: 1 / -1;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .modal-close:hover {
+      background: #232342;
+    }
+
+    .modal-cover-box {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      background: #06060c;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-cover-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .modal-details {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .modal-author {
+      font-size: 0.98rem;
+      color: var(--muted);
+    }
+
+    .modal-desc {
+      font-size: 0.94rem;
+      color: #d5d8f0;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .modal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .modal-links .aff-btn {
+      padding: 10px 14px;
+      font-size: 0.86rem;
+    }
+
+    .site-footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    @media (max-width: 720px) {
+      .book-modal {
+        padding: 0;
+        align-items: stretch;
+      }
+
+      .modal-panel {
+        max-width: 100%;
+        max-height: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+        border: none;
+        grid-template-columns: 1fr;
+        padding: 16px 18px 32px;
+        gap: 18px;
+      }
+
+      .modal-cover-box {
+        max-width: 280px;
+        margin: 0 auto;
+      }
+    }
   </style>
 </head>
 <body>
@@ -280,12 +432,31 @@
     </div>
 
     <main id="catalogGrid" class="catalog-grid"></main>
+
+    <footer class="site-footer">
+      Paixão Por Páginas • Os links de compra direcionam para lojas parceiras de afiliados.
+    </footer>
+  </div>
+
+  <div id="bookModal" class="book-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel" onclick="event.stopPropagation()">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Fechar visualização">✕ Fechar</button>
+      <div class="modal-cover-box" id="modalCoverBox"></div>
+      <div class="modal-details">
+        <span class="book-genre" id="modalGenre" style="display:none;"></span>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-author" id="modalAuthor"></p>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-links" id="modalLinks"></div>
+      </div>
+    </div>
   </div>
 
   <script>
     const STORAGE_KEY = 'paixao_por_paginas_catalogo_v2';
     // Leitura automática direta da planilha "Catálogo - Paixão Por Páginas"
     const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/15jM0zGeajXyB9kPUW_SgINYgHQ89GtgWK49727l05n8/export?format=csv&gid=0';
+    const FETCH_TIMEOUT_MS = 8000;
 
     const FALLBACK_BOOKS = [
       {
@@ -324,6 +495,7 @@
     ];
 
     let currentBooks = [];
+    let lastFocusedElement = null;
 
     function formatBookCount(count) {
       const n = Number(count) || 0;
@@ -341,7 +513,7 @@
 
     function readLocalCatalog() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = window.localStorage.getItem(STORAGE_KEY);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -351,7 +523,7 @@
 
     function saveLocalCatalog(list) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
       } catch (e) {}
     }
 
@@ -371,11 +543,13 @@
 
     async function fetchSheetCSV(bustCache = false) {
       if (!SHEET_CSV_URL) return null;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
       try {
         const url = bustCache
           ? `${SHEET_CSV_URL}&t=${Date.now()}`
           : SHEET_CSV_URL;
-        const resp = await fetch(url, { cache: 'no-store' });
+        const resp = await fetch(url, { cache: 'no-store', signal: controller.signal });
         if (!resp.ok) return null;
         const csvText = await resp.text();
         if (!csvText || csvText.trim().startsWith('<!DOCTYPE')) return null;
@@ -383,6 +557,8 @@
         return parsed.length > 0 ? parsed : null;
       } catch (e) {
         return null;
+      } finally {
+        clearTimeout(timer);
       }
     }
 
@@ -430,19 +606,76 @@
     function safeUrl(url) {
       const normalized = normalizeDriveImageUrl(url);
       if (!normalized) return '';
-      if (
-        normalized.startsWith('https://') ||
-        normalized.startsWith('http://') ||
-        normalized.startsWith('data:image/')
-      ) {
+      if (normalized.startsWith('https://') || normalized.startsWith('http://')) {
         return normalized;
       }
       return '';
     }
 
+    function getBookLinks(book) {
+      return [
+        { label: 'TikTok Shop', url: safeUrl(book.tiktokshop) },
+        { label: 'Amazon', url: safeUrl(book.amazon) },
+        { label: 'Mercado Livre', url: safeUrl(book.mercadolivre) },
+        { label: 'Shopee', url: safeUrl(book.shopee) }
+      ].filter(item => Boolean(item.url));
+    }
+
+    function openBookModal(book, triggerEl) {
+      const modal = document.getElementById('bookModal');
+      if (!modal || !book) return;
+
+      lastFocusedElement = triggerEl || document.activeElement;
+
+      const cover = safeUrl(book.capa);
+      const title = String(book.titulo || 'Sem título');
+      const author = String(book.autor || 'Autor desconhecido');
+      const genre = String(book.genero || '');
+      const desc = String(book.descricao || 'Sem descrição disponível.');
+      const links = getBookLinks(book);
+
+      const coverBox = document.getElementById('modalCoverBox');
+      coverBox.innerHTML = cover
+        ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(title)}" onerror="this.outerHTML='<div class=\'cover-fallback\'>Capa indisponível<br><small>${escapeHtml(title)}</small></div>'" />`
+        : `<div class="cover-fallback">Sem capa<br><small>${escapeHtml(title)}</small></div>`;
+
+      const genreEl = document.getElementById('modalGenre');
+      if (genre) {
+        genreEl.textContent = genre;
+        genreEl.style.display = 'inline-block';
+      } else {
+        genreEl.style.display = 'none';
+      }
+
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalAuthor').textContent = author;
+      document.getElementById('modalDesc').textContent = desc;
+
+      const linksBox = document.getElementById('modalLinks');
+      linksBox.innerHTML = links.length > 0
+        ? links.map(l => `<a class="aff-btn" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`).join('')
+        : '';
+
+      modal.classList.add('open');
+      document.body.classList.add('modal-open');
+      document.getElementById('modalCloseBtn').focus();
+    }
+
+    function closeBookModal() {
+      const modal = document.getElementById('bookModal');
+      if (!modal || !modal.classList.contains('open')) return;
+      modal.classList.remove('open');
+      document.body.classList.remove('modal-open');
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      }
+      lastFocusedElement = null;
+    }
+
     function renderStorefront() {
       const grid = document.getElementById('catalogGrid');
-      const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const searchEl = document.getElementById('searchInput');
+      const query = ((searchEl && searchEl.value) || '').trim().toLowerCase();
 
       const filtered = sortBooksAlphabetically(currentBooks).filter(book => {
         if (!query) return true;
@@ -455,43 +688,58 @@
         return;
       }
 
-      grid.innerHTML = filtered.map(book => {
+      grid.innerHTML = '';
+
+      filtered.forEach(book => {
         const cover = safeUrl(book.capa);
         const title = escapeHtml(book.titulo || 'Sem título');
         const author = escapeHtml(book.autor || 'Autor desconhecido');
         const genre = escapeHtml(book.genero || '');
         const desc = escapeHtml(book.descricao || '');
+        const links = getBookLinks(book);
 
-        const links = [
-          { label: 'TikTok Shop', url: safeUrl(book.tiktokshop) },
-          { label: 'Amazon', url: safeUrl(book.amazon) },
-          { label: 'Mercado Livre', url: safeUrl(book.mercadolivre) },
-          { label: 'Shopee', url: safeUrl(book.shopee) }
-        ].filter(item => Boolean(item.url));
+        const article = document.createElement('article');
+        article.className = 'book-card';
+        article.tabIndex = 0;
+        article.setAttribute('role', 'button');
+        article.setAttribute('aria-label', `Ver detalhes de ${book.titulo || 'livro'}`);
 
-        return `
-          <article class="book-card">
-            <div class="cover-wrap">
-              ${
-                cover
-                  ? `<img src="${cover}" alt="${title}" loading="lazy" onerror="this.outerHTML='<div class=\'cover-fallback\'>Capa indisponível<br><small>${title}</small></div>'" />`
-                  : `<div class="cover-fallback">Sem capa<br><small>${title}</small></div>`
-              }
-            </div>
-            <div class="book-body">
-              <h2 class="book-title">${title}</h2>
-              <p class="book-author">${author}</p>
-              ${genre ? `<span class="book-genre">${genre}</span>` : ''}
-              ${desc ? `<p class="book-desc">${desc}</p>` : ''}
-              ${
-                links.length > 0
-                  ? `<div class="affiliate-links">${links.map(l => `<a class="aff-btn" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`).join('')}</div>`
-                  : ''
-              }
-            </div>
-          </article>
+        article.innerHTML = `
+          <div class="cover-wrap">
+            ${
+              cover
+                ? `<img src="${cover}" alt="${title}" loading="lazy" onerror="this.outerHTML='<div class=\'cover-fallback\'>Capa indisponível<br><small>${title}</small></div>'" />`
+                : `<div class="cover-fallback">Sem capa<br><small>${title}</small></div>`
+            }
+          </div>
+          <div class="book-body">
+            <h2 class="book-title">${title}</h2>
+            <p class="book-author">${author}</p>
+            ${genre ? `<span class="book-genre">${genre}</span>` : ''}
+            ${desc ? `<p class="book-desc">${desc}</p>` : ''}
+            ${
+              links.length > 0
+                ? `<div class="affiliate-links">${links.map(l => `<a class="aff-btn" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`).join('')}</div>`
+                : ''
+            }
+          </div>
         `;
-      }).join('');
+
+        article.addEventListener('click', event => {
+          if (event.target.closest('a.aff-btn')) return;
+          openBookModal(book, article);
+        });
+
+        article.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            if (event.target.closest('a.aff-btn')) return;
+            event.preventDefault();
+            openBookModal(book, article);
+          }
+        });
+
+        grid.appendChild(article);
+      });
     }
 
     function parseCSVToBooks(text) {
@@ -545,6 +793,12 @@
       }
       return out;
     }
+
+    document.getElementById('modalCloseBtn').addEventListener('click', closeBookModal);
+    document.getElementById('bookModal').addEventListener('click', closeBookModal);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeBookModal();
+    });
 
     window.addEventListener('storage', event => {
       if (event.key === STORAGE_KEY) {
