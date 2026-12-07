@@ -674,33 +674,33 @@
               <div class="row-2">
                 <div class="field">
                   <label for="uiclap">Link UICLAP (Livro Físico Autoral)</label>
-                  <input type="url" id="uiclap" placeholder="https://loja.uiclap.com/..." />
+                  <div style="display:flex; gap:6px;"><input type="url" id="uiclap" placeholder="https://loja.uiclap.com/..." /><button type="button" class="btn btn-secondary" style="padding:8px 10px; flex-shrink:0;" onclick="openFieldPlatform('uiclap', 'https://loja.uiclap.com/')">Abrir</button></div>
                 </div>
                 <div class="field">
                   <label for="kdp">Link Amazon KDP (E-book Autoral)</label>
-                  <input type="url" id="kdp" placeholder="https://www.amazon.com.br/dp/..." />
+                  <div style="display:flex; gap:6px;"><input type="url" id="kdp" placeholder="https://www.amazon.com.br/dp/..." /><button type="button" class="btn btn-secondary" style="padding:8px 10px; flex-shrink:0;" onclick="openFieldPlatform('kdp', 'https://kdp.amazon.com/')">Abrir</button></div>
                 </div>
               </div>
 
               <div class="row-2">
                 <div class="field">
                   <label for="tiktokshop">Link TikTok Shop</label>
-                  <input type="url" id="tiktokshop" placeholder="https://vt.tiktok.com/..." />
+                  <div style="display:flex; gap:6px;"><input type="url" id="tiktokshop" placeholder="https://vt.tiktok.com/..." /><button type="button" class="btn btn-secondary" style="padding:8px 10px; flex-shrink:0;" onclick="openFieldPlatform('tiktokshop', 'https://seller-br.tiktok.com/')">Abrir</button></div>
                 </div>
                 <div class="field">
                   <label for="amazon">Link Amazon (Afiliado)</label>
-                  <input type="url" id="amazon" placeholder="https://amzn.to/..." />
+                  <div style="display:flex; gap:6px;"><input type="url" id="amazon" placeholder="https://amzn.to/..." /><button type="button" class="btn btn-secondary" style="padding:8px 10px; flex-shrink:0;" onclick="openFieldPlatform('amazon', 'https://www.amazon.com.br/s?k=')">Abrir</button></div>
                 </div>
               </div>
 
               <div class="row-2">
                 <div class="field">
                   <label for="mercadolivre">Link Mercado Livre</label>
-                  <input type="url" id="mercadolivre" placeholder="https://meli.la/..." />
+                  <div style="display:flex; gap:6px;"><input type="url" id="mercadolivre" placeholder="https://meli.la/..." /><button type="button" class="btn btn-secondary" style="padding:8px 10px; flex-shrink:0;" onclick="openFieldPlatform('mercadolivre', 'https://lista.mercadolivre.com.br/')">Abrir</button></div>
                 </div>
                 <div class="field">
                   <label for="shopee">Link Shopee</label>
-                  <input type="url" id="shopee" placeholder="https://s.shopee.com.br/..." />
+                  <div style="display:flex; gap:6px;"><input type="url" id="shopee" placeholder="https://s.shopee.com.br/..." /><button type="button" class="btn btn-secondary" style="padding:8px 10px; flex-shrink:0;" onclick="openFieldPlatform('shopee', 'https://shopee.com.br/search?keyword=')">Abrir</button></div>
                 </div>
               </div>
             </div>
@@ -1165,6 +1165,64 @@
       persistBooks();
     }
 
+    function detectBookPlatformUrl(b) {
+      if (!b) return null;
+      const nota = String(b.nota_alerta || '').toLowerCase();
+      const tituloQuery = encodeURIComponent(String(b.titulo || '').trim());
+
+      if (nota.includes('tiktok') && b.tiktokshop) return { name: 'TikTok Shop', url: b.tiktokshop, field: 'tiktokshop' };
+      if (nota.includes('amazon') && b.amazon) return { name: 'Amazon', url: b.amazon, field: 'amazon' };
+      if ((nota.includes('mercado') || nota.includes('ml')) && b.mercadolivre) return { name: 'Mercado Livre', url: b.mercadolivre, field: 'mercadolivre' };
+      if (nota.includes('shopee') && b.shopee) return { name: 'Shopee', url: b.shopee, field: 'shopee' };
+      if (nota.includes('uiclap') && b.uiclap) return { name: 'UICLAP', url: b.uiclap, field: 'uiclap' };
+      if (nota.includes('kdp') && b.kdp) return { name: 'Amazon KDP', url: b.kdp, field: 'kdp' };
+
+      if (b.tiktokshop) return { name: 'TikTok Shop', url: b.tiktokshop, field: 'tiktokshop' };
+      if (b.amazon) return { name: 'Amazon', url: b.amazon, field: 'amazon' };
+      if (b.mercadolivre) return { name: 'Mercado Livre', url: b.mercadolivre, field: 'mercadolivre' };
+      if (b.shopee) return { name: 'Shopee', url: b.shopee, field: 'shopee' };
+      if (b.uiclap) return { name: 'UICLAP', url: b.uiclap, field: 'uiclap' };
+      if (b.kdp) return { name: 'Amazon KDP', url: b.kdp, field: 'kdp' };
+
+      return {
+        name: 'Amazon (Busca)',
+        url: tituloQuery ? `https://www.amazon.com.br/s?k=${tituloQuery}` : 'https://www.amazon.com.br/',
+        field: 'amazon'
+      };
+    }
+
+    function updateLinkAndOpenPlatform(index) {
+      const b = books[index];
+      if (!b) return;
+      editBook(index);
+      const target = detectBookPlatformUrl(b);
+      if (target && target.url) {
+        const inputEl = document.getElementById(target.field);
+        if (inputEl) {
+          inputEl.focus();
+          inputEl.select();
+        }
+        window.open(target.url, '_blank', 'noopener,noreferrer');
+        showToast(`Abrindo "${b.titulo}" em ${target.name} para copiar o novo link...`);
+      }
+    }
+
+    function openFieldPlatform(fieldId, fallbackSearchBase) {
+      const currentVal = (document.getElementById(fieldId)?.value || '').trim();
+      const titulo = (document.getElementById('titulo')?.value || '').trim();
+      let dest = currentVal;
+      if (!dest) {
+        if (fieldId === 'amazon' || fieldId === 'shopee') {
+          dest = titulo ? fallbackSearchBase + encodeURIComponent(titulo) : fallbackSearchBase;
+        } else if (fieldId === 'mercadolivre') {
+          dest = titulo ? fallbackSearchBase + encodeURIComponent(titulo).replace(/%20/g, '-') : fallbackSearchBase;
+        } else {
+          dest = fallbackSearchBase;
+        }
+      }
+      window.open(dest, '_blank', 'noopener,noreferrer');
+    }
+
     function editBook(index) {
       const b = books[index];
       if (!b) return;
@@ -1272,9 +1330,11 @@
               </div>
             </div>
             <div class="actions" style="margin:0;">
-              <button class="btn ${expiry.level === 'expired' || expiry.level === 'warning' ? 'btn-warn' : 'btn-secondary'}" type="button" style="padding:8px 12px;" onclick="editBook(${i})">
-                ${expiry.level === 'expired' || expiry.level === 'warning' ? 'Atualizar Link / Editar' : 'Editar / Trocar Capa'}
-              </button>
+              ${expiry.level === 'expired' || expiry.level === 'warning'
+                ? `<button class="btn btn-warn" type="button" style="padding:8px 12px;" onclick="updateLinkAndOpenPlatform(${i})">Atualizar Link (Abrir Plataforma)</button>
+                   <button class="btn btn-secondary" type="button" style="padding:8px 12px;" onclick="editBook(${i})">Editar</button>`
+                : `<button class="btn btn-secondary" type="button" style="padding:8px 12px;" onclick="editBook(${i})">Editar / Trocar Capa</button>`
+              }
               <button class="btn btn-danger" type="button" style="padding:8px 12px;" onclick="deleteBook(${i})">Excluir</button>
             </div>
           </div>
