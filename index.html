@@ -255,6 +255,11 @@
       background: var(--primary-hover);
     }
 
+    .aff-btn.author-platform {
+      background: linear-gradient(135deg, #5b21b6, #0c18b8);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+    }
+
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
@@ -265,7 +270,6 @@
       color: var(--muted);
     }
 
-    /* Visualização expandida / tela cheia da obra */
     .book-modal {
       position: fixed;
       inset: 0;
@@ -413,7 +417,7 @@
     <header class="topbar">
       <div class="brand">
         <h1>Paixão Por Páginas</h1>
-        <p>Catálogo de livros, capas e links de afiliado</p>
+        <p>Catálogo de livros, obras autorais e recomendações</p>
       </div>
       <div class="topbar-actions">
         <button class="btn btn-ghost" type="button" onclick="syncCatalog(true)">Atualizar Vitrine</button>
@@ -434,7 +438,7 @@
     <main id="catalogGrid" class="catalog-grid"></main>
 
     <footer class="site-footer">
-      Paixão Por Páginas • Os links de compra direcionam para lojas parceiras de afiliados.
+      Paixão Por Páginas • Catálogo de obras autorais e recomendações. Os links direcionam para lojas oficiais e plataformas parceiras de afiliados.
     </footer>
   </div>
 
@@ -454,7 +458,6 @@
 
   <script>
     const STORAGE_KEY = 'paixao_por_paginas_catalogo_v2';
-    // Leitura automática direta da planilha "Catálogo - Paixão Por Páginas"
     const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/15jM0zGeajXyB9kPUW_SgINYgHQ89GtgWK49727l05n8/export?format=csv&gid=0';
     const FETCH_TIMEOUT_MS = 8000;
 
@@ -468,7 +471,9 @@
         amazon: '',
         mercadolivre: '',
         tiktokshop: 'https://vt.tiktok.com/ZS9PcvxEFEoGc-W9L1Y/',
-        shopee: ''
+        shopee: '',
+        uiclap: '',
+        kdp: ''
       },
       {
         titulo: 'Coraline',
@@ -479,7 +484,9 @@
         amazon: '',
         mercadolivre: 'https://collshp.com/coldcoffee57542?linkId=48045443&view=storefront',
         tiktokshop: '',
-        shopee: 'https://s.shopee.com.br/114ucnci4u'
+        shopee: 'https://s.shopee.com.br/114ucnci4u',
+        uiclap: '',
+        kdp: ''
       },
       {
         titulo: 'O cara que estou a fim não é um cara?! - Volume 1',
@@ -490,7 +497,9 @@
         amazon: '',
         mercadolivre: 'https://meli.la/1h1rKrx',
         tiktokshop: '',
-        shopee: ''
+        shopee: '',
+        uiclap: '',
+        kdp: ''
       }
     ];
 
@@ -565,7 +574,6 @@
     async function syncCatalog(forceRefresh = false) {
       setStatus('Sincronizando...');
 
-      // 1. Tenta ler sempre a planilha CSV ao vivo primeiro
       const sheetBooks = await fetchSheetCSV(forceRefresh);
       if (sheetBooks) {
         currentBooks = sortBooksAlphabetically(sheetBooks);
@@ -575,7 +583,6 @@
         return;
       }
 
-      // 2. Se a planilha estiver privada ou offline, usa os dados locais salvos
       const localData = readLocalCatalog();
       if (localData) {
         currentBooks = sortBooksAlphabetically(localData);
@@ -584,7 +591,6 @@
         return;
       }
 
-      // 3. Fallback garantido com os livros já cadastrados
       currentBooks = sortBooksAlphabetically(FALLBACK_BOOKS);
       setStatus(formatBookCount(currentBooks.length));
       renderStorefront();
@@ -614,10 +620,12 @@
 
     function getBookLinks(book) {
       return [
-        { label: 'TikTok Shop', url: safeUrl(book.tiktokshop) },
-        { label: 'Amazon', url: safeUrl(book.amazon) },
-        { label: 'Mercado Livre', url: safeUrl(book.mercadolivre) },
-        { label: 'Shopee', url: safeUrl(book.shopee) }
+        { label: 'UICLAP (Físico)', url: safeUrl(book.uiclap), isAuthor: true },
+        { label: 'Kindle / KDP', url: safeUrl(book.kdp), isAuthor: true },
+        { label: 'TikTok Shop', url: safeUrl(book.tiktokshop), isAuthor: false },
+        { label: 'Amazon', url: safeUrl(book.amazon), isAuthor: false },
+        { label: 'Mercado Livre', url: safeUrl(book.mercadolivre), isAuthor: false },
+        { label: 'Shopee', url: safeUrl(book.shopee), isAuthor: false }
       ].filter(item => Boolean(item.url));
     }
 
@@ -653,7 +661,7 @@
 
       const linksBox = document.getElementById('modalLinks');
       linksBox.innerHTML = links.length > 0
-        ? links.map(l => `<a class="aff-btn" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`).join('')
+        ? links.map(l => `<a class="aff-btn ${l.isAuthor ? 'author-platform' : ''}" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`).join('')
         : '';
 
       modal.classList.add('open');
@@ -719,7 +727,7 @@
             ${desc ? `<p class="book-desc">${desc}</p>` : ''}
             ${
               links.length > 0
-                ? `<div class="affiliate-links">${links.map(l => `<a class="aff-btn" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`).join('')}</div>`
+                ? `<div class="affiliate-links">${links.map(l => `<a class="aff-btn ${l.isAuthor ? 'author-platform' : ''}" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label)}</a>`).join('')}</div>`
                 : ''
             }
           </div>
