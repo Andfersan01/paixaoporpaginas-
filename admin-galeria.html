@@ -725,20 +725,26 @@
       margin-top: 4px;
     }
 
+    .book-intro-overlay.hide {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
     @keyframes bookStageFloat {
-      0% { transform: translateX(-46px) scale(0.88); }
-      35% { transform: translateX(0px) scale(1); }
-      100% { transform: translateX(0px) scale(1.03); }
+      0% { transform: translateX(-36px) scale(0.9); }
+      45% { transform: translateX(0px) scale(1); }
+      100% { transform: translateX(0px) scale(1.02); }
     }
 
     @keyframes flipPageOpen {
       0% { transform: rotateY(0deg); }
-      100% { transform: rotateY(-176deg); }
+      100% { transform: rotateY(-172deg); }
     }
 
     @keyframes revealHeartPop {
       0% { opacity: 0; transform: translate(-50%, -50%) scale(0.35); }
-      70% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+      70% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
       100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
     }
 
@@ -1775,12 +1781,22 @@
     (function runOpeningBookIntro() {
       const overlay = document.getElementById('bookIntroOverlay');
       if (!overlay) return;
+      let closed = false;
       const closeIntro = () => {
+        if (closed) return;
+        closed = true;
         overlay.classList.add('hide');
-        setTimeout(() => overlay.remove(), 700);
+        setTimeout(() => {
+          if (overlay && overlay.parentNode) overlay.remove();
+        }, 700);
       };
-      setTimeout(closeIntro, 1850);
-      overlay.addEventListener('click', closeIntro);
+      const t1 = setTimeout(closeIntro, 1850);
+      const t2 = setTimeout(closeIntro, 2600);
+      overlay.addEventListener('click', () => {
+        clearTimeout(t1);
+        clearTimeout(t2);
+        closeIntro();
+      });
     })();
 
     if (sessionStorage.getItem(SESSION_KEY) === OWNER_PASSWORD_HASH) {
