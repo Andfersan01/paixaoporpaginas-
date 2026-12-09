@@ -797,19 +797,98 @@
       } catch (e) {}
     }
 
-    function normalizeDriveImageUrl(url) {
+    function extractDriveId(url) {
       const trimmed = String(url || '').trim();
       if (!trimmed) return '';
       const fileMatch = trimmed.match(/drive\.google\.com\/file\/d\/([^/?#]+)/i);
-      if (fileMatch && fileMatch[1]) {
-        return `https://lh3.googleusercontent.com/d/${fileMatch[1]}`;
-      }
+      if (fileMatch && fileMatch[1]) return fileMatch[1];
       const openMatch = trimmed.match(/drive\.google\.com\/open\?id=([^&#]+)/i);
-      if (openMatch && openMatch[1]) {
-        return `https://lh3.googleusercontent.com/d/${openMatch[1]}`;
+      if (openMatch && openMatch[1]) return openMatch[1];
+      const ucMatch = trimmed.match(/[?&]id=([^&#]+)/i);
+      if (ucMatch && ucMatch[1] && /drive\.google\.com|docs\.google\.com/i.test(trimmed)) return ucMatch[1];
+      return '';
+    }
+
+    function normalizeDriveImageUrl(url) {
+      const trimmed = String(url || '').trim();
+      if (!trimmed) return '';
+      const driveId = extractDriveId(trimmed);
+      if (driveId) {
+        return `https://lh3.googleusercontent.com/d/${driveId}=w800`;
       }
       return trimmed;
     }
+
+    function buildCoverCandidates(rawUrl) {
+      const trimmed = String(rawUrl || '').trim();
+      if (!trimmed) return [];
+      const list = [];
+      const add = u => {
+        if (!u) return;
+        if (u.startsWith('https://') || u.startsWith('http://') || u.startsWith('data:image/')) {
+          if (!list.includes(u)) list.push(u);
+        }
+      };
+
+      const driveId = extractDriveId(trimmed);
+      if (driveId) {
+        add(`https://lh3.googleusercontent.com/d/${driveId}=w800`);
+        add(`https://lh3.googleusercontent.com/d/${driveId}`);
+        add(`https://drive.google.com/thumbnail?id=${driveId}&sz=w800`);
+        add(`https://drive.google.com/uc?export=view&id=${driveId}`);
+      } else {
+        add(normalizeDriveImageUrl(trimmed));
+        add(trimmed);
+      }
+
+      return list;
+    }
+
+    function bindCoverFallback(imgEl, rawUrl, titleText) {
+      if (!imgEl) return;
+      const candidates = buildCoverCandidates(rawUrl);
+      if (candidates.length === 0) {
+        renderCoverFallback(imgEl, titleText);
+        return;
+      }
+      let idx = 0;
+      imgEl.referrerPolicy = 'no-referrer';
+
+      const tryNext = () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          imgEl.src = candidates[idx];
+        } else {
+          renderCoverFallback(imgEl, titleText, candidates[0]);
+        }
+      };
+
+      imgEl.addEventListener('error', tryNext);
+      imgEl.src = candidates[0];
+    }
+
+    function renderCoverFallback(imgEl, titleText, retryUrl) {
+      const parent = imgEl && imgEl.parentElement;
+      if (!parent) return;
+      const safeTitle = escapeHtml(titleText || 'Sem título');
+      const safeRetry = retryUrl ? escapeHtml(retryUrl) : '';
+      parent.innerHTML = `
+        <div class="cover-fallback">
+          <span>Capa indisponível</span>
+          <small style="margin-top:4px;">${safeTitle}</small>
+          ${safeRetry ? `<button type="button" class="btn btn-ghost" style="margin-top:8px; padding:5px 9px; font-size:0.72rem;" onclick="event.stopPropagation(); retrySingleCover(this, '${safeRetry}', '${safeTitle.replace(/'/g, "\\'")}')">Tentar de novo</button>` : ''}
+        </div>
+      `;
+    }
+
+    window.retrySingleCover = function(btnEl, url, titleText) {
+      const container = btnEl && (btnEl.closest('.cover-wrap') || btnEl.closest('.modal-cover-box'));
+      if (!container) return;
+      const busted = url.includes('?') ? `${url}&retry=${Date.now()}` : `${url}?retry=${Date.now()}`;
+      container.innerHTML = `<img alt="${escapeHtml(titleText)}" />`;
+      const newImg = container.querySelector('img');
+      bindCoverFallback(newImg, busted, titleText);
+    };
 
     async function fetchSheetCSV(bustCache = false) {
       if (!SHEET_CSV_URL) return null;
@@ -904,9 +983,12 @@
       const links = getBookLinks(book);
 
       const coverBox = document.getElementById('modalCoverBox');
-      coverBox.innerHTML = cover
-        ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(title)}" onerror="this.outerHTML='<div class=\'cover-fallback\'>Capa indisponível<br><small>${escapeHtml(title)}</small></div>'" />`
-        : `<div class="cover-fallback">Sem capa<br><small>${escapeHtml(title)}</small></div>`;
+      if (cover) {
+        coverBox.innerHTML = `<img alt="${escapeHtml(title)}" />`;
+        bindCoverFallback(coverBox.querySelector('img'), book.capa, title);
+      } else {
+        coverBox.innerHTML = `<div class="cover-fallback">Sem capa<br><small>${escapeHtml(title)}</small></div>`;
+      }
 
       const genreEl = document.getElementById('modalGenre');
       if (genre) {
@@ -977,7 +1059,7 @@
           <div class="cover-wrap">
             ${
               cover
-                ? `<img src="${cover}" alt="${title}" loading="lazy" onerror="this.outerHTML='<div class=\'cover-fallback\'>Capa indisponível<br><small>${title}</small></div>'" />`
+                ? `<img alt="${title}" />`
                 : `<div class="cover-fallback">Sem capa<br><small>${title}</small></div>`
             }
           </div>
@@ -1007,6 +1089,9 @@
           }
         });
 
+        if (cover) {
+          bindCoverFallback(article.querySelector('.cover-wrap img'), book.capa, book.titulo || 'Sem título');
+        }
         grid.appendChild(article);
       });
     }
