@@ -8,9 +8,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Admin Páginas" />
   <title>Admin Galeria — Paixão Por Páginas</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 88'%3E%3Cpath d='M12 24C28 24 46 28 60 36C74 28 92 24 108 24L113 70C94 69 75 73 60 80C45 73 26 69 7 70L12 24Z' fill='%230c18b8'/%3E%3Cpath d='M22 11C37 13 50 20 60 30V70C49 62 35 57 18 57L22 11Z' fill='%23eef0ff'/%3E%3Cpath d='M98 11C83 13 70 20 60 30V70C71 62 85 57 102 57L98 11Z' fill='%23c4b5fd'/%3E%3Cpath d='M60 56C60 56 41 44.5 41 32.5C41 26.8 45.4 22.8 50.6 22.8C54.4 22.8 57.9 24.9 60 28.1C62.1 24.9 65.6 22.8 69.4 22.8C74.6 22.8 79 26.8 79 32.5C79 44.5 60 56 60 56Z' fill='%23e84a67'/%3E%3C/svg%3E" />
   <script>
     (function setupPWA() {
-      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0c18b8"/><stop offset="100%" stop-color="#2b1256"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><path d="M152 128h156c24 0 44 20 44 44v212H196c-24 0-44-20-44-44V128z" fill="#fff" opacity="0.95"/><path d="M180 176h128v24H180zm0 52h128v24H180zm0 52h88v24h-88z" fill="#0c18b8"/></svg>`;
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0c18b8"/><stop offset="100%" stop-color="#2b1256"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><path d="M96 164c56 0 116 14 160 42 44-28 104-42 160-42l16 176c-64-4-126 10-176 36-50-26-112-40-176-36l16-176z" fill="#140F4B" stroke="#7c4dff" stroke-width="10"/><path d="M124 128c52 6 98 30 132 64v144c-38-28-86-44-144-44l12-164z" fill="#eef0ff"/><path d="M388 128c-52 6-98 30-132 64v144c38-28 86-44 144-44l-12-164z" fill="#c4b5fd"/><path d="M256 296s-66-40-66-82c0-20 15-34 34-34 13 0 25 7 32 18 7-11 19-18 32-18 19 0 34 14 34 34 0 42-66 82-66 82z" fill="#e84a67"/></svg>`;
       const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
       const manifest = {
         name: 'Admin Paixão Por Páginas',
@@ -557,12 +558,267 @@
       margin-top: 8px;
       justify-content: center;
     }
+
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo-wrap {
+      width: 56px;
+      height: 42px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 4px 12px rgba(124, 77, 255, 0.45));
+    }
+
+    .brand-book-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .lock-logo-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .lock-logo-header h1 {
+      margin-bottom: 0;
+    }
+
+    /* Animação de livro abrindo na abertura do Admin */
+    .book-intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: radial-gradient(circle at 50% 42%, #1d1142 0%, #05050a 72%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 24px;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .book-intro-overlay.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .book-stage {
+      perspective: 1100px;
+      width: 230px;
+      height: 158px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .book-3d {
+      position: relative;
+      width: 210px;
+      height: 142px;
+      transform-style: preserve-3d;
+      animation: bookStageFloat 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .book-base-right {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 105px;
+      height: 142px;
+      background: linear-gradient(145deg, #1b2df5, #2b1256);
+      border: 2px solid #7c4dff;
+      border-radius: 3px 12px 12px 3px;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.65);
+    }
+
+    .book-inner-right {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      width: 96px;
+      height: 132px;
+      background: linear-gradient(90deg, #c4b5fd 0%, #eef0ff 28%, #ffffff 100%);
+      border-radius: 2px 9px 9px 2px;
+    }
+
+    .book-flip-leaf {
+      position: absolute;
+      top: 4px;
+      right: 5px;
+      width: 97px;
+      height: 134px;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      animation: flipPageOpen 1.25s cubic-bezier(0.32, 0.04, 0.2, 1) 0.22s forwards;
+      z-index: 3;
+    }
+
+    .leaf-front,
+    .leaf-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 2px 10px 10px 2px;
+    }
+
+    .leaf-front {
+      background: linear-gradient(135deg, #0c18b8 0%, #2b1256 100%);
+      border: 2px solid #7c4dff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .leaf-back {
+      background: linear-gradient(270deg, #c4b5fd 0%, #eef0ff 28%, #ffffff 100%);
+      border: 1px solid rgba(111, 92, 246, 0.45);
+      transform: rotateY(180deg);
+      border-radius: 10px 2px 2px 10px;
+    }
+
+    .book-center-emblem {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 64px;
+      height: 64px;
+      transform: translate(-50%, -50%) scale(0.3);
+      opacity: 0;
+      z-index: 5;
+      filter: drop-shadow(0 4px 14px rgba(232, 74, 103, 0.65));
+      animation: revealHeartPop 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.78s forwards;
+    }
+
+    .intro-brand-text {
+      text-align: center;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: introTextFade 0.65s ease 0.7s forwards;
+    }
+
+    .intro-brand-text h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #f3f4fb;
+    }
+
+    .intro-brand-text span {
+      display: block;
+      font-size: 0.76rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #c4b5fd;
+      margin-top: 4px;
+    }
+
+    @keyframes bookStageFloat {
+      0% { transform: translateX(-46px) scale(0.88); }
+      35% { transform: translateX(0px) scale(1); }
+      100% { transform: translateX(0px) scale(1.03); }
+    }
+
+    @keyframes flipPageOpen {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(-176deg); }
+    }
+
+    @keyframes revealHeartPop {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.35); }
+      70% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    @keyframes introTextFade {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
   </style>
 </head>
 <body>
+  <!-- Animação de livro abrindo ao carregar o site -->
+  <div id="bookIntroOverlay" class="book-intro-overlay" aria-hidden="true">
+    <div class="book-stage">
+      <div class="book-3d">
+        <div class="book-base-right">
+          <div class="book-inner-right"></div>
+        </div>
+        <div class="book-flip-leaf">
+          <div class="leaf-front">
+            <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 52C32 52 12 39.5 12 26.5C12 20.5 16.7 16 22.3 16C26.3 16 29.8 18.2 32 21.6C34.2 18.2 37.7 16 41.7 16C47.3 16 52 20.5 52 26.5C52 39.5 32 52 32 52Z" fill="#e84a67" stroke="#ffd6e0" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="leaf-back"></div>
+        </div>
+        <div class="book-center-emblem">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="introHeartCenter" x1="32" y1="14" x2="32" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ff4d6d"/>
+                <stop offset="55%" stop-color="#e84a67"/>
+                <stop offset="100%" stop-color="#2b1256"/>
+              </linearGradient>
+            </defs>
+            <path d="M32 52C32 52 11 39.2 11 26C11 19.9 15.8 15.5 21.5 15.5C25.6 15.5 29.3 17.8 32 21.3C34.7 17.8 38.4 15.5 42.5 15.5C48.2 15.5 53 19.9 53 26C53 39.2 32 52 32 52Z" fill="url(#introHeartCenter)" stroke="#ffffff" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="intro-brand-text">
+      <h2>Paixão Por Páginas</h2>
+      <span>Admin Galeria</span>
+    </div>
+  </div>
+
   <!-- TELA DE BLOQUEIO DO ADMINISTRADOR -->
   <div id="lockScreen" class="lock-screen">
-    <h1>Acesso Restrito — Admin App</h1>
+    <div class="lock-logo-header">
+      <div class="brand-logo-wrap" style="width:48px; height:36px;">
+        <svg class="brand-book-svg" viewBox="0 0 120 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="pppCoverGrad" x1="8" y1="74" x2="112" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0c18b8"/>
+      <stop offset="50%" stop-color="#4b2996"/>
+      <stop offset="100%" stop-color="#2b1256"/>
+    </linearGradient>
+    <linearGradient id="pppPageLeft" x1="18" y1="16" x2="60" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eef0ff"/>
+      <stop offset="100%" stop-color="#a79bf9"/>
+    </linearGradient>
+    <linearGradient id="pppPageRight" x1="102" y1="16" x2="60" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eef0ff"/>
+      <stop offset="100%" stop-color="#9685f7"/>
+    </linearGradient>
+    <linearGradient id="pppHeartGrad" x1="60" y1="26" x2="60" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff4d6d"/>
+      <stop offset="55%" stop-color="#e84a67"/>
+      <stop offset="100%" stop-color="#3b1d8c"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 24C28 24 46 28 60 36C74 28 92 24 108 24L113 70C94 69 75 73 60 80C45 73 26 69 7 70L12 24Z" fill="url(#pppCoverGrad)" stroke="#7c4dff" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="60" cy="79" rx="9" ry="4.5" fill="#140F4B" stroke="#7c4dff" stroke-width="1.5"/>
+  <path d="M16 18C32 19 48 24 60 33C72 24 88 19 104 18L108 64C91 63 74 67 60 74C46 67 29 63 12 64L16 18Z" fill="#6F5CF6" opacity="0.85"/>
+  <path d="M22 11C37 13 50 20 60 30V70C49 62 35 57 18 57L22 11Z" fill="url(#pppPageLeft)" stroke="#1b2df5" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M98 11C83 13 70 20 60 30V70C71 62 85 57 102 57L98 11Z" fill="url(#pppPageRight)" stroke="#6F5CF6" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M60 56C60 56 41 44.5 41 32.5C41 26.8 45.4 22.8 50.6 22.8C54.4 22.8 57.9 24.9 60 28.1C62.1 24.9 65.6 22.8 69.4 22.8C74.6 22.8 79 26.8 79 32.5C79 44.5 60 56 60 56Z" fill="url(#pppHeartGrad)" stroke="#ffd6e0" stroke-width="1.4" stroke-linejoin="round"/>
+</svg>
+      </div>
+      <h1>Acesso Restrito — Admin App</h1>
+    </div>
     <p>
       Área exclusiva do proprietário do catálogo <strong>Paixão Por Páginas</strong>.
       Digite sua senha de administrador para liberar o painel.
@@ -583,9 +839,41 @@
   <!-- PAINEL ADMINISTRATIVO -->
   <div id="adminApp" class="container" style="display:none;">
     <header>
-      <div>
-        <h1>Paixão Por Páginas — Admin App</h1>
-        <p>Gerencie capas, obras autorais (UICLAP/KDP), afiliados e vencimento de links.</p>
+      <div class="admin-brand">
+        <div class="brand-logo-wrap">
+          <svg class="brand-book-svg" viewBox="0 0 120 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="pppCoverGrad" x1="8" y1="74" x2="112" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0c18b8"/>
+      <stop offset="50%" stop-color="#4b2996"/>
+      <stop offset="100%" stop-color="#2b1256"/>
+    </linearGradient>
+    <linearGradient id="pppPageLeft" x1="18" y1="16" x2="60" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eef0ff"/>
+      <stop offset="100%" stop-color="#a79bf9"/>
+    </linearGradient>
+    <linearGradient id="pppPageRight" x1="102" y1="16" x2="60" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eef0ff"/>
+      <stop offset="100%" stop-color="#9685f7"/>
+    </linearGradient>
+    <linearGradient id="pppHeartGrad" x1="60" y1="26" x2="60" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff4d6d"/>
+      <stop offset="55%" stop-color="#e84a67"/>
+      <stop offset="100%" stop-color="#3b1d8c"/>
+    </linearGradient>
+  </defs>
+  <path d="M12 24C28 24 46 28 60 36C74 28 92 24 108 24L113 70C94 69 75 73 60 80C45 73 26 69 7 70L12 24Z" fill="url(#pppCoverGrad)" stroke="#7c4dff" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="60" cy="79" rx="9" ry="4.5" fill="#140F4B" stroke="#7c4dff" stroke-width="1.5"/>
+  <path d="M16 18C32 19 48 24 60 33C72 24 88 19 104 18L108 64C91 63 74 67 60 74C46 67 29 63 12 64L16 18Z" fill="#6F5CF6" opacity="0.85"/>
+  <path d="M22 11C37 13 50 20 60 30V70C49 62 35 57 18 57L22 11Z" fill="url(#pppPageLeft)" stroke="#1b2df5" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M98 11C83 13 70 20 60 30V70C71 62 85 57 102 57L98 11Z" fill="url(#pppPageRight)" stroke="#6F5CF6" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M60 56C60 56 41 44.5 41 32.5C41 26.8 45.4 22.8 50.6 22.8C54.4 22.8 57.9 24.9 60 28.1C62.1 24.9 65.6 22.8 69.4 22.8C74.6 22.8 79 26.8 79 32.5C79 44.5 60 56 60 56Z" fill="url(#pppHeartGrad)" stroke="#ffd6e0" stroke-width="1.4" stroke-linejoin="round"/>
+</svg>
+        </div>
+        <div>
+          <h1>Paixão Por Páginas — Admin App</h1>
+          <p>Gerencie capas, obras autorais (UICLAP/KDP), afiliados e vencimento de links.</p>
+        </div>
       </div>
       <div class="actions" style="margin-top:0;">
         <button id="installAppBtn" class="btn btn-warn" type="button" style="display:none;" onclick="installPWA()">Instalar App no Celular</button>
@@ -1013,8 +1301,46 @@
       renderAll();
     }
 
+    window.applySheetCsv = function(csvText, notify = true) {
+      if (!csvText || csvText.trim().startsWith('<!DOCTYPE') || csvText.trim().startsWith('<html')) {
+        if (notify) showToast('A planilha ainda está privada. Ative "Qualquer pessoa com o link" no Google Sheets.');
+        return;
+      }
+      const lines = parseCSV(csvText);
+      if (lines.length < 2) {
+        if (notify) showToast('A planilha está vazia.');
+        return;
+      }
+      const headers = lines[0].map(h => h.trim().toLowerCase());
+      const imported = [];
+      for (let i = 1; i < lines.length; i++) {
+        if (!lines[i].some(cell => cell.trim() !== '')) continue;
+        const obj = {};
+        headers.forEach((h, idx) => { obj[h] = (lines[i][idx] || '').trim(); });
+        if (obj.capa) obj.capa = normalizeDriveImageUrl(obj.capa);
+        if (obj.titulo) imported.push(obj);
+      }
+      if (imported.length > 0) {
+        const localMap = new Map(books.map(b => [String(b.titulo || '').trim().toLowerCase(), b]));
+        imported.forEach(item => {
+          const prev = localMap.get(String(item.titulo || '').trim().toLowerCase());
+          if (prev) {
+            if (!item.expira_em && prev.expira_em) item.expira_em = prev.expira_em;
+            if (!item.nota_alerta && prev.nota_alerta) item.nota_alerta = prev.nota_alerta;
+          }
+        });
+        books = imported;
+        persistBooks();
+        if (notify) showToast(imported.length + ' livros puxados da planilha!');
+      }
+    };
+
     async function syncFromGoogleSheet(notify = true) {
       if (!SHEET_CSV_URL) return;
+      if (window.AndroidBridge && typeof window.AndroidBridge.fetchSheetCsv === 'function') {
+        window.AndroidBridge.fetchSheetCsv(SHEET_CSV_URL, Boolean(notify));
+        return;
+      }
       try {
         const url = `${SHEET_CSV_URL}&t=${Date.now()}`;
         const resp = await fetch(url, { cache: 'no-store' });
@@ -1023,38 +1349,7 @@
           return;
         }
         const csvText = await resp.text();
-        if (!csvText || csvText.trim().startsWith('<!DOCTYPE')) {
-          if (notify) showToast('A planilha ainda está privada. Ative "Qualquer pessoa com o link" no Google Sheets.');
-          return;
-        }
-        const lines = parseCSV(csvText);
-        if (lines.length < 2) {
-          if (notify) showToast('A planilha está vazia.');
-          return;
-        }
-        const headers = lines[0].map(h => h.trim().toLowerCase());
-        const imported = [];
-        for (let i = 1; i < lines.length; i++) {
-          if (!lines[i].some(cell => cell.trim() !== '')) continue;
-          const obj = {};
-          headers.forEach((h, idx) => { obj[h] = (lines[i][idx] || '').trim(); });
-          if (obj.capa) obj.capa = normalizeDriveImageUrl(obj.capa);
-          if (obj.titulo) imported.push(obj);
-        }
-        if (imported.length > 0) {
-          // Preserva datas locais de expiração caso a planilha ainda não tenha a coluna expira_em
-          const localMap = new Map(books.map(b => [String(b.titulo || '').trim().toLowerCase(), b]));
-          imported.forEach(item => {
-            const prev = localMap.get(String(item.titulo || '').trim().toLowerCase());
-            if (prev) {
-              if (!item.expira_em && prev.expira_em) item.expira_em = prev.expira_em;
-              if (!item.nota_alerta && prev.nota_alerta) item.nota_alerta = prev.nota_alerta;
-            }
-          });
-          books = imported;
-          persistBooks();
-          if (notify) showToast(imported.length + ' livros puxados da planilha!');
-        }
+        window.applySheetCsv(csvText, notify);
       } catch (e) {
         if (notify) showToast('Erro de conexão ao buscar a planilha.');
       }
@@ -1476,6 +1771,17 @@
       }
       return rows;
     }
+
+    (function runOpeningBookIntro() {
+      const overlay = document.getElementById('bookIntroOverlay');
+      if (!overlay) return;
+      const closeIntro = () => {
+        overlay.classList.add('hide');
+        setTimeout(() => overlay.remove(), 700);
+      };
+      setTimeout(closeIntro, 1850);
+      overlay.addEventListener('click', closeIntro);
+    })();
 
     if (sessionStorage.getItem(SESSION_KEY) === OWNER_PASSWORD_HASH) {
       unlockAdmin();
